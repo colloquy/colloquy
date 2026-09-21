@@ -16,7 +16,6 @@
 			dependencies = (
 				9295C9DB16784597009F9014 /* PBXTargetDependency */,
 				9295C9D316784593009F9014 /* PBXTargetDependency */,
-				9295C9D516784593009F9014 /* PBXTargetDependency */,
 				9295C9D916784593009F9014 /* PBXTargetDependency */,
 			);
 			name = "Colloquy (Aggregate)";
@@ -309,9 +308,6 @@
 			dstSubfolderSpec = 10;
 			files = (
 				C25750D91F6420E2008AE623 /* MASPreferences.framework in Copy Frameworks */,
-				1CF80310070C894100C9B54C /* libsilc.framework in Copy Frameworks */,
-				1CF80311070C894100C9B54C /* libsilcclient.framework in Copy Frameworks */,
-				1CF5F8DD07D537F70019DC13 /* Growl.framework in Copy Frameworks */,
 				C26287EF1FC1A5110085B19F /* Sparkle.framework in Copy Frameworks */,
 				C25750D61F64195B008AE623 /* ChatCore.framework in Copy Frameworks */,
 				1C386FB61032474D00660864 /* TCMPortMapper.framework in Copy Frameworks */,
@@ -887,10 +883,7 @@
 				C29FF9661F6532B80044954E /* libxml2.2.dylib in Frameworks */,
 				928FB03613EE64C700A0DF4B /* libicucore.dylib in Frameworks */,
 				C25750D51F641958008AE623 /* ChatCore.framework in Frameworks */,
-				1CF8030E070C893500C9B54C /* libsilc.framework in Frameworks */,
-				1CF8030F070C893500C9B54C /* libsilcclient.framework in Frameworks */,
 				C25750D81F64209D008AE623 /* MASPreferences.framework in Frameworks */,
-				1CF5F8D207D537E50019DC13 /* Growl.framework in Frameworks */,
 				C26287EE1FC1A4AA0085B19F /* Sparkle.framework in Frameworks */,
 				1C386FAA1032471F00660864 /* TCMPortMapper.framework in Frameworks */,
 			);
@@ -1830,7 +1823,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "cp -R \"$CONFIGURATION_BUILD_DIR/AppleScript Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/F-Script Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/JavaScript Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/Python Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/Standard Commands.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"";
+			shellScript = "for plugin in \"AppleScript Support\" \"JavaScript Support\" \"Standard Commands\"; do\n\tcp -R \"$CONFIGURATION_BUILD_DIR/$plugin.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ndone\n\n# The plug-ins land in the bundle after the app target already signed itself, so\n# the seal has to be refreshed or the signature reports missing resources. This\n# is an aggregate target, where CODE_SIGNING_ALLOWED is always NO, so key the\n# re-sign off the identity the app target itself used.\nIDENTITY=\"${EXPANDED_CODE_SIGN_IDENTITY:-$CODE_SIGN_IDENTITY}\"\nif [ -n \"$IDENTITY\" ]; then\n\tcodesign --force --sign \"$IDENTITY\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app\"\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
