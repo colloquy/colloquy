@@ -296,8 +296,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1C5A234006FA4FEE00A51F10 /* libsilcclient.framework in Frameworks */,
-				1C5A233F06FA4FEE00A51F10 /* libsilc.framework in Frameworks */,
 				C2A2CACE1FC111E100A68495 /* CocoaAsyncSocket.framework in Frameworks */,
 				C2A2CAB51FC101B400A68495 /* CocoaLumberjack.framework in Frameworks */,
 				C2A2CACF1FC111E700A68495 /* TCMPortMapper.framework in Frameworks */,
@@ -879,10 +877,6 @@
 				1C91405D07051A9100CBA5F1 /* MVChatUser.m in Sources */,
 				1C914B160705BFE100CBA5F1 /* MVIRCChatUser.m in Sources */,
 				1C914D360706148800CBA5F1 /* MVIRCChatRoom.m in Sources */,
-				1CF6B82D07122670008ABEFA /* MVSILCChatConnection.m in Sources */,
-				1CF6B82E07122672008ABEFA /* MVSILCChatRoom.m in Sources */,
-				1CF6B82F07122673008ABEFA /* MVSILCChatUser.m in Sources */,
-				431261C3072EE37A00720AD1 /* MVSILCFileTransfer.m in Sources */,
 				1C668DBA07BF9C4C008400F7 /* NSScannerAdditions.m in Sources */,
 				1C7C776A07DBBA4500FB5F83 /* NSScriptCommandAdditions.m in Sources */,
 				1CD6296709611B9100BD1DD2 /* InterThreadMessaging.m in Sources */,
@@ -984,7 +978,7 @@
 					"ENABLE_AUTO_PORT_MAPPING=1",
 					"ENABLE_SCRIPTING=1",
 					"ENABLE_PLUGINS=1",
-					"ENABLE_SILC=1",
+					"ENABLE_SILC=0",
 					"ENABLE_ICB=1",
 					"ENABLE_IRC=1",
 					"ENABLE_XMPP=1",
@@ -1028,7 +1022,7 @@
 					"ENABLE_AUTO_PORT_MAPPING=1",
 					"ENABLE_SCRIPTING=1",
 					"ENABLE_PLUGINS=1",
-					"ENABLE_SILC=1",
+					"ENABLE_SILC=0",
 					"ENABLE_ICB=1",
 					"ENABLE_IRC=1",
 					"ENABLE_XMPP=1",
