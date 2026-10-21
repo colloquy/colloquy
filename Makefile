@@ -8,13 +8,17 @@ ZIP = ditto -c -k --keepParent --sequesterRsrc
 XCODEBUILD = xcodebuild
 
 COMMON_XCODE_OPTIONS = -workspace Colloquy.xcworkspace
-MAC_XCODE_SCHEME_OPTION = -scheme 'Colloquy (Mac)'
+MAC_XCODE_SCHEME_OPTION = -scheme 'Colloquy (Aggregate)'
 IOS_XCODE_SCHEME_OPTION = -scheme 'Colloquy (iOS)'
 DEBUG_XCODE_CONFIG_OPTION = -configuration Debug
-RELEASE_XCODE_CONFIG_OPTION = -configuration Release
+RELEASE_XCODE_CONFIG_OPTION = -configuration Release ONLY_ACTIVE_ARCH=NO
 CLEAN_XCODE_OPTION = clean
+# Chat Core links TCMPortMapper but the workspace often treats them as siblings;
+# build the framework first so Release universal linking can find it.
+TCM_XCODE_SCHEME_OPTION = -scheme TCMPortMapper
 
 all release r:
+	$(XCODEBUILD) $(COMMON_XCODE_OPTIONS) $(TCM_XCODE_SCHEME_OPTION) $(RELEASE_XCODE_CONFIG_OPTION) build
 	$(XCODEBUILD) $(COMMON_XCODE_OPTIONS) $(MAC_XCODE_SCHEME_OPTION) $(RELEASE_XCODE_CONFIG_OPTION)
 
 debug d:
