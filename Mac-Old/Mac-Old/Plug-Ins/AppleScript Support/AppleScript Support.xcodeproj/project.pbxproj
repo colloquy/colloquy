@@ -293,6 +293,7 @@
 					"${COLLOQUY_WORKSPACE_ROOT}/Shared/Models",
 				);
 				INFOPLIST_FILE = Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				OTHER_LDFLAGS = (
 					"-ObjC",
 					"-all_load",
@@ -328,6 +329,7 @@
 					"${COLLOQUY_WORKSPACE_ROOT}/Shared/Models",
 				);
 				INFOPLIST_FILE = Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				OTHER_LDFLAGS = (
 					"-ObjC",
 					"-all_load",

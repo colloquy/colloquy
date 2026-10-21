@@ -16,7 +16,6 @@
 			dependencies = (
 				9295C9DB16784597009F9014 /* PBXTargetDependency */,
 				9295C9D316784593009F9014 /* PBXTargetDependency */,
-				9295C9D516784593009F9014 /* PBXTargetDependency */,
 				9295C9D916784593009F9014 /* PBXTargetDependency */,
 			);
 			name = "Colloquy (Aggregate)";
@@ -1843,7 +1842,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "cp -R \"$CONFIGURATION_BUILD_DIR/AppleScript Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/F-Script Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/JavaScript Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/Python Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/Standard Commands.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"";
+			shellScript = "plugins_dir=\"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns\"\nmkdir -p \"$plugins_dir\"\n# Python/F-Script are optional and often unavailable; remove stale copies so codesign succeeds.\nrm -rf \"$plugins_dir/Python Support.plugin\" \"$plugins_dir/F-Script Support.plugin\"\nfor plugin in \"AppleScript Support.plugin\" \"JavaScript Support.plugin\" \"Standard Commands.plugin\"; do\n\tif [ -d \"$CONFIGURATION_BUILD_DIR/$plugin\" ]; then\n\t\trm -rf \"$plugins_dir/$plugin\"\n\t\tcp -R \"$CONFIGURATION_BUILD_DIR/$plugin\" \"$plugins_dir/\"\n\tfi\ndone\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -2450,7 +2449,7 @@
 				CLANG_ENABLE_OBJC_ARC = NO;
 				GCC_PREFIX_HEADER = Basic.pch;
 				INFOPLIST_FILE = "Mac-Old/StandardCommands/Info-StandardCommands.plist";
-				MACOSX_DEPLOYMENT_TARGET = 11.5;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "info.colloquy.standard-commands";
 				PRODUCT_NAME = "Standard Commands";
 				WRAPPER_EXTENSION = plugin;
@@ -2496,7 +2495,7 @@
 				ARCHS = "$(ARCHS_STANDARD)";
 				COLLOQUY_WORKSPACE_ROOT = "$(SRCROOT)";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
-				MACOSX_DEPLOYMENT_TARGET = 11.5;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -2508,7 +2507,7 @@
 				CLANG_ENABLE_OBJC_ARC = NO;
 				GCC_PREFIX_HEADER = Basic.pch;
 				INFOPLIST_FILE = "Mac-Old/StandardCommands/Info-StandardCommands.plist";
-				MACOSX_DEPLOYMENT_TARGET = 11.5;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "info.colloquy.standard-commands";
 				PRODUCT_NAME = "Standard Commands";
 				WRAPPER_EXTENSION = plugin;
@@ -2560,7 +2559,7 @@
 				ARCHS = "$(ARCHS_STANDARD)";
 				COLLOQUY_WORKSPACE_ROOT = "$(SRCROOT)";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
-				MACOSX_DEPLOYMENT_TARGET = 11.5;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				SDKROOT = macosx;
 			};
 			name = Release;

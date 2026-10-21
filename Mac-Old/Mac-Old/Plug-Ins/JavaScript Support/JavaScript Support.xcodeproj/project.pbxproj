@@ -308,6 +308,7 @@
 					"${COLLOQUY_WORKSPACE_ROOT}/Shared/Models",
 				);
 				INFOPLIST_FILE = Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "info.colloquy.javascript-support";
 				PRODUCT_NAME = "JavaScript Support";
 				WRAPPER_EXTENSION = plugin;
@@ -329,6 +330,7 @@
 					"${COLLOQUY_WORKSPACE_ROOT}/Shared/Models",
 				);
 				INFOPLIST_FILE = Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "info.colloquy.javascript-support";
 				PRODUCT_NAME = "JavaScript Support";
 				WRAPPER_EXTENSION = plugin;

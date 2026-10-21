@@ -343,6 +343,7 @@
 					"$(inherited)",
 					"$(SYSTEM_LIBRARY_DIR)/Frameworks/Python.framework/Versions/2.7/lib/python2.7/config",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "info.colloquy.python-support";
 				PRODUCT_NAME = "Python Support";
 				WRAPPER_EXTENSION = plugin;
@@ -369,6 +370,7 @@
 					"$(inherited)",
 					"$(SYSTEM_LIBRARY_DIR)/Frameworks/Python.framework/Versions/2.7/lib/python2.7/config",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "info.colloquy.python-support";
 				PRODUCT_NAME = "Python Support";
 				WRAPPER_EXTENSION = plugin;
