@@ -19,7 +19,7 @@
 #endif
 
 #ifndef ENABLE_SILC
-#define ENABLE_SILC 1
+#define ENABLE_SILC 0
 #endif
 
 #ifndef ENABLE_ICB

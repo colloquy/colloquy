@@ -172,10 +172,6 @@
 		1CEC004F0A20EF99004C2B86 /* transcriptSchema.sql in Resources */ = {isa = PBXBuildFile; fileRef = 1CEC004D0A20EF95004C2B86 /* transcriptSchema.sql */; };
 		1CEE3F06057AEC0200AD6DE2 /* JVBuddy.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CEE3F04057AEC0200AD6DE2 /* JVBuddy.m */; };
 		1CF79CBF07AC77E600696918 /* JVChatTranscript.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CF79CBD07AC77E600696918 /* JVChatTranscript.m */; };
-		1CF8030E070C893500C9B54C /* libsilc.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1CF8030C070C893500C9B54C /* libsilc.framework */; };
-		1CF8030F070C893500C9B54C /* libsilcclient.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1CF8030D070C893500C9B54C /* libsilcclient.framework */; };
-		1CF80310070C894100C9B54C /* libsilc.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = 1CF8030C070C893500C9B54C /* libsilc.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		1CF80311070C894100C9B54C /* libsilcclient.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = 1CF8030D070C893500C9B54C /* libsilcclient.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		55F7D7D22127844100CED413 /* NSDateAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 9220565D11018298005CD72D /* NSDateAdditions.m */; };
 		891E8467123F0AEF00EC3C0F /* NSCharacterSetAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 891E8466123F0AEF00EC3C0F /* NSCharacterSetAdditions.m */; };
 		891EF3D1106426CB00CCEA35 /* PFMoveApplicationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 891EF3D0106426CB00CCEA35 /* PFMoveApplicationController.m */; };
@@ -297,8 +293,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				1CF80310070C894100C9B54C /* libsilc.framework in Copy Frameworks */,
-				1CF80311070C894100C9B54C /* libsilcclient.framework in Copy Frameworks */,
 				C25750D61F64195B008AE623 /* ChatCore.framework in Copy Frameworks */,
 			);
 			name = "Copy Frameworks";
@@ -574,8 +568,6 @@
 		1CF6511406EA22480073DEA8 /* Colloquy.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Colloquy.pch; sourceTree = "<group>"; };
 		1CF79CBC07AC77E600696918 /* JVChatTranscript.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JVChatTranscript.h; sourceTree = "<group>"; };
 		1CF79CBD07AC77E600696918 /* JVChatTranscript.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JVChatTranscript.m; sourceTree = "<group>"; };
-		1CF8030C070C893500C9B54C /* libsilc.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = libsilc.framework; sourceTree = "<group>"; };
-		1CF8030D070C893500C9B54C /* libsilcclient.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = libsilcclient.framework; sourceTree = "<group>"; };
 		55CFBD9F20B5CB8900AD846B /* nn */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = nn; path = Languages/nn.lproj/Localizable.strings; sourceTree = "<group>"; };
 		891E8465123F0AEF00EC3C0F /* NSCharacterSetAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NSCharacterSetAdditions.h; sourceTree = "<group>"; };
 		891E8466123F0AEF00EC3C0F /* NSCharacterSetAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NSCharacterSetAdditions.m; sourceTree = "<group>"; };
@@ -858,8 +850,6 @@
 				C29FF9661F6532B80044954E /* libxml2.2.dylib in Frameworks */,
 				928FB03613EE64C700A0DF4B /* libicucore.dylib in Frameworks */,
 				C25750D51F641958008AE623 /* ChatCore.framework in Frameworks */,
-				1CF8030E070C893500C9B54C /* libsilc.framework in Frameworks */,
-				1CF8030F070C893500C9B54C /* libsilcclient.framework in Frameworks */,
 				BF6A4BBD73C9B16EFB840A31 /* MASPreferences in Frameworks */,
 				CDE422B0B2A7FE3623C9974A /* Sparkle in Frameworks */,
 			);
@@ -886,7 +876,6 @@
 				1C6A13E608666DDC009EE6D2 /* Settings */,
 				C26F48CE1FB7223700FB8FA6 /* Shared */,
 				1C59A92909FDEBC6000682B8 /* Unit Tests */,
-				C26D0E121F5B0A7700B58261 /* old-mac-binary-frameworks */,
 				089C1671FE841209C02AAC07 /* Frameworks & Libraries */,
 				1CB2C8CC052DDA360094AAA4 /* Products */,
 			);
@@ -1223,15 +1212,6 @@
 			path = "Mac-Old/StandardCommands";
 			sourceTree = "<group>";
 		};
-		C26D0E121F5B0A7700B58261 /* old-mac-binary-frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				1CF8030C070C893500C9B54C /* libsilc.framework */,
-				1CF8030D070C893500C9B54C /* libsilcclient.framework */,
-			);
-			path = "old-mac-binary-frameworks";
-			sourceTree = "<group>";
-		};
 		C26F48CE1FB7223700FB8FA6 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
@@ -1488,7 +1468,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1C041A680854E97700A5A5BA /* Build configuration list for PBXNativeTarget "Colloquy (Application)" */;
 			buildPhases = (
-				1CAF6496099EA9350036A727 /* Unarchive Frameworks */,
 				1CB2CD61052DDC560094AAA4 /* Sources */,
 				1CB2CD78052DDC560094AAA4 /* Frameworks */,
 				1C7C770C07DBA1F700FB5F83 /* Rez */,
@@ -1767,23 +1746,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "if [ -d \"$TARGET_BUILD_DIR/Bouncer.plugin\" ]; then\n\tditto \"$TARGET_BUILD_DIR/Bouncer.plugin\" \"$TARGET_BUILD_DIR/$PLUGINS_FOLDER_PATH/Bouncer.plugin\"\nfi\n";
-			showEnvVarsInLog = 0;
-		};
-		1CAF6496099EA9350036A727 /* Unarchive Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/old-mac-binary-frameworks/frameworks.tar.gz",
-			);
-			name = "Unarchive Frameworks";
-			outputPaths = (
-				"$(SRCROOT)/old-mac-binary-frameworks/Sparkle.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "cd \"$SRCROOT/old-mac-binary-frameworks\"\nrm -rf *.{framework,a}\ntar xzf frameworks.tar.gz\n";
 			showEnvVarsInLog = 0;
 		};
 		9295C9D116784584009F9014 /* ShellScript */ = {

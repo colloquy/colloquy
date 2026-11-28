@@ -248,6 +248,12 @@ static NSMenu *favoritesMenu = nil;
 	[newUsername setObjectValue:NSUserName()];
 	[newRealName setObjectValue:NSFullUserName()];
 
+	// Chat Core gives no default ports for a protocol that it is built without.
+	if( ! [[MVChatConnection defaultServerPortsForType:MVChatConnectionSILCType] count] ) {
+		NSInteger silcIndex = [newType indexOfItemWithTag:2];
+		if( silcIndex != -1 ) [newType removeItemAtIndex:silcIndex];
+	}
+
 	[(NSPanel *)[self window] setFloatingPanel:NO];
 	[[self window] setHidesOnDeactivate:NO];
 	[[self window] setResizeIncrements:NSMakeSize( 1, [connections rowHeight] + [connections intercellSpacing].height - 1. )];

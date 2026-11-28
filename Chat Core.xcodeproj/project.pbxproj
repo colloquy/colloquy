@@ -88,8 +88,6 @@
 		1C3D55C205A4DC1E00F25F5E /* NSMethodSignatureAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C3D55C005A4DC1E00F25F5E /* NSMethodSignatureAdditions.m */; };
 		1C51B483052DE0CB00BB459B /* NSAttributedStringAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = F5E98622018B412B01EE70DE /* NSAttributedStringAdditions.m */; };
 		1C5A1A2506F8F4A000A51F10 /* MVIRCChatConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C5A1A2306F8F4A000A51F10 /* MVIRCChatConnection.m */; };
-		1C5A233F06FA4FEE00A51F10 /* libsilc.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C5A233D06FA4FEE00A51F10 /* libsilc.framework */; };
-		1C5A234006FA4FEE00A51F10 /* libsilcclient.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C5A233E06FA4FEE00A51F10 /* libsilcclient.framework */; };
 		1C5A491E0B50B7C000BC8CAD /* MVDirectChatConnection.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C9C13370B50A7AC005F9F28 /* MVDirectChatConnection.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1C63E9ED086E59D700A40DD4 /* ChatCore.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C63E9EC086E59D700A40DD4 /* ChatCore.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1C668DBA07BF9C4C008400F7 /* NSScannerAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C668DB807BF9C4C008400F7 /* NSScannerAdditions.m */; };
@@ -131,9 +129,6 @@
 		1CE4633C095ECE4F00AB7732 /* MVChatConnectionPrivate.h in Headers */ = {isa = PBXBuildFile; fileRef = 1CE4633B095ECE4F00AB7732 /* MVChatConnectionPrivate.h */; };
 		1CF4E5120698E9E900986498 /* NSDataAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CF4E5100698E9E900986498 /* NSDataAdditions.m */; };
 		1CF6513006EA23300073DEA8 /* MVChatConnection.h in Headers */ = {isa = PBXBuildFile; fileRef = F52D043101873FC401EE70DE /* MVChatConnection.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		1CF6B82D07122670008ABEFA /* MVSILCChatConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C5A230806FA4F2700A51F10 /* MVSILCChatConnection.m */; settings = {COMPILER_FLAGS = "-Wno-varargs"; }; };
-		1CF6B82E07122672008ABEFA /* MVSILCChatRoom.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CF6B4970710894D008ABEFA /* MVSILCChatRoom.m */; };
-		1CF6B82F07122673008ABEFA /* MVSILCChatUser.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CF6B4990710894D008ABEFA /* MVSILCChatUser.m */; };
 		322F54D10B53F6730023AE39 /* ICBPacket.h in Headers */ = {isa = PBXBuildFile; fileRef = 322F54CF0B53F6730023AE39 /* ICBPacket.h */; };
 		322F54D20B53F6730023AE39 /* ICBPacket.m in Sources */ = {isa = PBXBuildFile; fileRef = 322F54D00B53F6730023AE39 /* ICBPacket.m */; };
 		325F167E0B39A22C008C627B /* MVICBChatConnection.h in Headers */ = {isa = PBXBuildFile; fileRef = 325F167C0B39A22C008C627B /* MVICBChatConnection.h */; };
@@ -143,7 +138,6 @@
 		32C46E1A0B3AB37E00B96B27 /* MVICBChatUser.h in Headers */ = {isa = PBXBuildFile; fileRef = 32C46E180B3AB37E00B96B27 /* MVICBChatUser.h */; };
 		32C46E1B0B3AB37E00B96B27 /* MVICBChatUser.m in Sources */ = {isa = PBXBuildFile; fileRef = 32C46E190B3AB37E00B96B27 /* MVICBChatUser.m */; };
 		3CFD33A906255932848E79AF /* CocoaLumberjack in Frameworks */ = {isa = PBXBuildFile; productRef = 2E5F175420CBEE3B96A9D568 /* CocoaLumberjack */; };
-		431261C3072EE37A00720AD1 /* MVSILCFileTransfer.m in Sources */ = {isa = PBXBuildFile; fileRef = 431261C1072EE37A00720AD1 /* MVSILCFileTransfer.m */; };
 		4FEA6DD59846F4D113691E17 /* CocoaAsyncSocket in Frameworks */ = {isa = PBXBuildFile; productRef = 20174E47FB743175260A8946 /* CocoaAsyncSocket */; };
 		899F4EFE12617870003B9D9A /* NSFileManagerAdditions.h in Headers */ = {isa = PBXBuildFile; fileRef = 899F4EFC12617870003B9D9A /* NSFileManagerAdditions.h */; };
 		899F4EFF12617870003B9D9A /* NSFileManagerAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 899F4EFD12617870003B9D9A /* NSFileManagerAdditions.m */; };
@@ -196,8 +190,6 @@
 		1C5A1A2306F8F4A000A51F10 /* MVIRCChatConnection.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MVIRCChatConnection.m; path = "Chat Core/MVIRCChatConnection.m"; sourceTree = "<group>"; };
 		1C5A230706FA4F2700A51F10 /* MVSILCChatConnection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MVSILCChatConnection.h; path = "Chat Core/MVSILCChatConnection.h"; sourceTree = "<group>"; };
 		1C5A230806FA4F2700A51F10 /* MVSILCChatConnection.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MVSILCChatConnection.m; path = "Chat Core/MVSILCChatConnection.m"; sourceTree = "<group>"; };
-		1C5A233D06FA4FEE00A51F10 /* libsilc.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = libsilc.framework; sourceTree = "<group>"; };
-		1C5A233E06FA4FEE00A51F10 /* libsilcclient.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = libsilcclient.framework; sourceTree = "<group>"; };
 		1C5CBF3306FF986E0006C5B1 /* MVChatUser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MVChatUser.h; path = "Chat Core/MVChatUser.h"; sourceTree = "<group>"; };
 		1C5CBF3406FF986E0006C5B1 /* MVChatUser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MVChatUser.m; path = "Chat Core/MVChatUser.m"; sourceTree = "<group>"; };
 		1C5CC07A06FFCB0B0006C5B1 /* MVChatRoom.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MVChatRoom.h; path = "Chat Core/MVChatRoom.h"; sourceTree = "<group>"; };
@@ -291,8 +283,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1C5A234006FA4FEE00A51F10 /* libsilcclient.framework in Frameworks */,
-				1C5A233F06FA4FEE00A51F10 /* libsilc.framework in Frameworks */,
 				4FEA6DD59846F4D113691E17 /* CocoaAsyncSocket in Frameworks */,
 				3CFD33A906255932848E79AF /* CocoaLumberjack in Frameworks */,
 				FAAB64B31AFAAD1B62C1977C /* XMPPFramework in Frameworks */,
@@ -310,7 +300,6 @@
 				F50B0AA10170C89301A84BDE /* Resources */,
 				C24705B920134D4700385F62 /* Resources */,
 				1C9AE8DF086A5218008ED7AD /* Settings */,
-				C26D0E131F5B0B3C00B58261 /* old-mac-binary-frameworks */,
 				C2A2CAB21FC1012C00A68495 /* Source Dependencies */,
 				089C1671FE841209C02AAC07 /* Frameworks & Libraries */,
 				1CB2C8CC052DDA360094AAA4 /* Products */,
@@ -434,15 +423,6 @@
 			);
 			name = Resources;
 			path = "Chat Core/Resources";
-			sourceTree = "<group>";
-		};
-		C26D0E131F5B0B3C00B58261 /* old-mac-binary-frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				1C5A233D06FA4FEE00A51F10 /* libsilc.framework */,
-				1C5A233E06FA4FEE00A51F10 /* libsilcclient.framework */,
-			);
-			path = "old-mac-binary-frameworks";
 			sourceTree = "<group>";
 		};
 		C2A2CAB21FC1012C00A68495 /* Source Dependencies */ = {
@@ -674,7 +654,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 19FEA3CE250EEE1D00892D71 /* Build configuration list for PBXNativeTarget "Chat Core (iOS)" */;
 			buildPhases = (
-				19FEA36B250EEE1D00892D71 /* Unarchive Frameworks */,
 				19FEA36C250EEE1D00892D71 /* Sources */,
 				19FEA392250EEE1D00892D71 /* Frameworks */,
 				19FEA39A250EEE1D00892D71 /* Resources */,
@@ -699,7 +678,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1C041DDA08553AD200A5A5BA /* Build configuration list for PBXNativeTarget "Chat Core (Framework)" */;
 			buildPhases = (
-				1CAF64A8099EAB390036A727 /* Unarchive Frameworks */,
 				1C51B47B052DE0CB00BB459B /* Sources */,
 				1C51B484052DE0CB00BB459B /* Frameworks */,
 				1C51B47A052DE0CB00BB459B /* Resources */,
@@ -786,45 +764,6 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		19FEA36B250EEE1D00892D71 /* Unarchive Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/old-mac-binary-frameworks/frameworks.tar.gz",
-			);
-			name = "Unarchive Frameworks";
-			outputPaths = (
-				"$(SRCROOT)/old-mac-binary-frameworks/libsilc.framework",
-				"$(SRCROOT)/old-mac-binary-frameworks/libsilcclient.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "cd \"$SRCROOT/old-mac-binary-frameworks\"\nrm -rf *.framework\ntar xzf frameworks.tar.gz\n";
-			showEnvVarsInLog = 0;
-		};
-		1CAF64A8099EAB390036A727 /* Unarchive Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/old-mac-binary-frameworks/frameworks.tar.gz",
-			);
-			name = "Unarchive Frameworks";
-			outputPaths = (
-				"$(SRCROOT)/old-mac-binary-frameworks/libsilc.framework",
-				"$(SRCROOT)/old-mac-binary-frameworks/libsilcclient.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "cd \"$SRCROOT/old-mac-binary-frameworks\"\nrm -rf *.framework\ntar xzf frameworks.tar.gz\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
-
 /* Begin PBXSourcesBuildPhase section */
 		19FEA36C250EEE1D00892D71 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -884,10 +823,6 @@
 				1C91405D07051A9100CBA5F1 /* MVChatUser.m in Sources */,
 				1C914B160705BFE100CBA5F1 /* MVIRCChatUser.m in Sources */,
 				1C914D360706148800CBA5F1 /* MVIRCChatRoom.m in Sources */,
-				1CF6B82D07122670008ABEFA /* MVSILCChatConnection.m in Sources */,
-				1CF6B82E07122672008ABEFA /* MVSILCChatRoom.m in Sources */,
-				1CF6B82F07122673008ABEFA /* MVSILCChatUser.m in Sources */,
-				431261C3072EE37A00720AD1 /* MVSILCFileTransfer.m in Sources */,
 				1C668DBA07BF9C4C008400F7 /* NSScannerAdditions.m in Sources */,
 				1C7C776A07DBBA4500FB5F83 /* NSScriptCommandAdditions.m in Sources */,
 				1CD6296709611B9100BD1DD2 /* InterThreadMessaging.m in Sources */,
@@ -989,7 +924,7 @@
 					"ENABLE_AUTO_PORT_MAPPING=1",
 					"ENABLE_SCRIPTING=1",
 					"ENABLE_PLUGINS=1",
-					"ENABLE_SILC=1",
+					"ENABLE_SILC=0",
 					"ENABLE_ICB=1",
 					"ENABLE_IRC=1",
 					"ENABLE_XMPP=1",
@@ -1033,7 +968,7 @@
 					"ENABLE_AUTO_PORT_MAPPING=1",
 					"ENABLE_SCRIPTING=1",
 					"ENABLE_PLUGINS=1",
-					"ENABLE_SILC=1",
+					"ENABLE_SILC=0",
 					"ENABLE_ICB=1",
 					"ENABLE_IRC=1",
 					"ENABLE_XMPP=1",
