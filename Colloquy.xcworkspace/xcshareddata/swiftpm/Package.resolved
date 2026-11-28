@@ -1,0 +1,78 @@
+{
+  "originHash" : "2e618e4d1a6eab18250fe0a1915395e326920a953bc1df2256a956c05325b04b",
+  "pins" : [
+    {
+      "identity" : "cocoaasyncsocket",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/robbiehanson/CocoaAsyncSocket.git",
+      "state" : {
+        "revision" : "dbdc00669c1ced63b27c3c5f052ee4d28f10150c",
+        "version" : "7.6.5"
+      }
+    },
+    {
+      "identity" : "cocoalumberjack",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/CocoaLumberjack/CocoaLumberjack.git",
+      "state" : {
+        "revision" : "80ada1f753b0d53d9b57c465936a7c4169375002",
+        "version" : "3.7.4"
+      }
+    },
+    {
+      "identity" : "kissxml",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/robbiehanson/KissXML.git",
+      "state" : {
+        "revision" : "990cdef080213b5a3f0d9709b845d553bd3ddb97",
+        "version" : "5.3.3"
+      }
+    },
+    {
+      "identity" : "libidn-framework",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/chrisballinger/libidn-framework.git",
+      "state" : {
+        "revision" : "fc2700ce83a279ac121aa9f59eedacfadd24ab5b",
+        "version" : "1.35.1"
+      }
+    },
+    {
+      "identity" : "maspreferences",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/shpakovski/MASPreferences.git",
+      "state" : {
+        "revision" : "56bafeeabffa78a18620f006f74efbbcde3c45e2",
+        "version" : "1.4.1"
+      }
+    },
+    {
+      "identity" : "sparkle",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sparkle-project/Sparkle.git",
+      "state" : {
+        "revision" : "10d96f2b9b9905b0f529f09e517219d4e20125c0",
+        "version" : "1.27.3"
+      }
+    },
+    {
+      "identity" : "swift-log",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-log.git",
+      "state" : {
+        "revision" : "c7413d967b97aae67c46452bf7645bdb7b200e8e",
+        "version" : "1.17.2"
+      }
+    },
+    {
+      "identity" : "xmppframework",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/robbiehanson/XMPPFramework.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "7d4dd1f215f18e9db5bbf1739403583c78afb4e7"
+      }
+    }
+  ],
+  "version" : 3
+}

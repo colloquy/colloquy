@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 48;
+	objectVersion = 52;
 	objects = {
 
 /* Begin PBXAggregateTarget section */
@@ -190,6 +190,7 @@
 		B6310B4D1C6EFA800033E88E /* activityNewImportant.pdf in Resources */ = {isa = PBXBuildFile; fileRef = B6310B4A1C6EFA800033E88E /* activityNewImportant.pdf */; };
 		B6310B561C6F0A300033E88E /* connectedTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = B6310B521C6F0A300033E88E /* connectedTemplate.pdf */; };
 		B6310B581C6F0A300033E88E /* connectingTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = B6310B541C6F0A300033E88E /* connectingTemplate.pdf */; };
+		BF6A4BBD73C9B16EFB840A31 /* MASPreferences in Frameworks */ = {isa = PBXBuildFile; productRef = 93572430AEF8DDD831FCC8B1 /* MASPreferences */; };
 		C23298991C3D98230085CBF7 /* NSWindow+CQMCoordinateSpaceConversion.m in Sources */ = {isa = PBXBuildFile; fileRef = C23298981C3D98230085CBF7 /* NSWindow+CQMCoordinateSpaceConversion.m */; };
 		C236F65C1BDCE8E400E64469 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C236F6551BDCE81200E64469 /* InfoPlist.strings */; };
 		C236F65D1BDCE8E600E64469 /* schema.strings in Resources */ = {isa = PBXBuildFile; fileRef = C236F6581BDCE81F00E64469 /* schema.strings */; };
@@ -197,11 +198,6 @@
 		C25750D41F64194F008AE623 /* ChatCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C3B290706529E720066197C /* ChatCore.framework */; };
 		C25750D51F641958008AE623 /* ChatCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C3B290706529E720066197C /* ChatCore.framework */; };
 		C25750D61F64195B008AE623 /* ChatCore.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = 1C3B290706529E720066197C /* ChatCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		C25750D81F64209D008AE623 /* MASPreferences.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C25750D71F64209D008AE623 /* MASPreferences.framework */; };
-		C25750D91F6420E2008AE623 /* MASPreferences.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = C25750D71F64209D008AE623 /* MASPreferences.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		C26287EE1FC1A4AA0085B19F /* Sparkle.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C26287ED1FC1A45D0085B19F /* Sparkle.framework */; };
-		C26287EF1FC1A5110085B19F /* Sparkle.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = C26287ED1FC1A45D0085B19F /* Sparkle.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		C267EE2C1F7304DC00F3380D /* CocoaAsyncSocket.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = C267EE2B1F7304D000F3380D /* CocoaAsyncSocket.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		C29654101BDB9FE900F28873 /* JVGeneralPreferencesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = C29654121BDB9FE900F28873 /* JVGeneralPreferencesViewController.xib */; };
 		C29654131BDB9FF500F28873 /* JVInterfacePreferencesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = C29654151BDB9FF500F28873 /* JVInterfacePreferencesViewController.xib */; };
 		C29654161BDB9FFD00F28873 /* JVAppearancePreferencesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = C29654181BDB9FFD00F28873 /* JVAppearancePreferencesViewController.xib */; };
@@ -212,10 +208,6 @@
 		C29FF9661F6532B80044954E /* libxml2.2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = C29FF9651F6532B80044954E /* libxml2.2.dylib */; };
 		C29FF9681F6533360044954E /* libxslt.1.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = C29FF9671F6533360044954E /* libxslt.1.dylib */; };
 		C29FF96A1F6533510044954E /* libexslt.0.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = C29FF9691F6533510044954E /* libexslt.0.dylib */; };
-		C29FF96C1F6538790044954E /* KissXML.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = C29FF96B1F6538650044954E /* KissXML.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		C29FF9701F6544EB0044954E /* CocoaLumberjack.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = C29FF96E1F6544D90044954E /* CocoaLumberjack.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		C29FF9711F6544EB0044954E /* libidn.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = C29FF96F1F6544D90044954E /* libidn.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		C29FF9721F6544EB0044954E /* XMPPFramework.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = C29FF96D1F6544BA0044954E /* XMPPFramework.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		C2B6BF501F6F00FC0044C20E /* Mac-Old.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C2A889561F6EFD5300F2C6D4 /* Mac-Old.xcassets */; };
 		C2B92F271FE9538600F3F23D /* smartTranscript.pdf in Resources */ = {isa = PBXBuildFile; fileRef = B6310B3F1C6EF9C80033E88E /* smartTranscript.pdf */; };
 		C2B92F281FE9538600F3F23D /* smartTranscriptActivity.pdf in Resources */ = {isa = PBXBuildFile; fileRef = B6310B401C6EF9C80033E88E /* smartTranscriptActivity.pdf */; };
@@ -226,6 +218,7 @@
 		CBF6855F08201B7300F498FB /* schema.xml in Resources */ = {isa = PBXBuildFile; fileRef = CBF685340820190D00F498FB /* schema.xml */; };
 		CBF6856208201B7A00F498FB /* GetMetadataForFile.m in Sources */ = {isa = PBXBuildFile; fileRef = CBF685310820190D00F498FB /* GetMetadataForFile.m */; };
 		CBF6856308201B7A00F498FB /* main.c in Sources */ = {isa = PBXBuildFile; fileRef = CBF685330820190D00F498FB /* main.c */; };
+		CDE422B0B2A7FE3623C9974A /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 76D5E3D00E83EE0BD79EF934 /* Sparkle */; };
 		DDF034100BD529AE0096B109 /* JVDetailCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CBB23DA04F03CA7000001C8 /* JVDetailCell.m */; };
 /* End PBXBuildFile section */
 
@@ -306,17 +299,10 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				C25750D91F6420E2008AE623 /* MASPreferences.framework in Copy Frameworks */,
 				1CF80310070C894100C9B54C /* libsilc.framework in Copy Frameworks */,
 				1CF80311070C894100C9B54C /* libsilcclient.framework in Copy Frameworks */,
 				1CF5F8DD07D537F70019DC13 /* Growl.framework in Copy Frameworks */,
-				C26287EF1FC1A5110085B19F /* Sparkle.framework in Copy Frameworks */,
 				C25750D61F64195B008AE623 /* ChatCore.framework in Copy Frameworks */,
-				C29FF96C1F6538790044954E /* KissXML.framework in Copy Frameworks */,
-				C29FF9701F6544EB0044954E /* CocoaLumberjack.framework in Copy Frameworks */,
-				C29FF9711F6544EB0044954E /* libidn.framework in Copy Frameworks */,
-				C29FF9721F6544EB0044954E /* XMPPFramework.framework in Copy Frameworks */,
-				C267EE2C1F7304DC00F3380D /* CocoaAsyncSocket.framework in Copy Frameworks */,
 			);
 			name = "Copy Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -747,8 +733,6 @@
 		C25741881C12F53B0069B4C8 /* pt-PT */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = "pt-PT"; path = "pt-PT.lproj/JVInterfacePreferencesViewController.strings"; sourceTree = "<group>"; };
 		C257418A1C12F53E0069B4C8 /* es */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/JVInterfacePreferencesViewController.strings; sourceTree = "<group>"; };
 		C257418C1C12F5410069B4C8 /* zh-Hant */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/JVInterfacePreferencesViewController.strings"; sourceTree = "<group>"; };
-		C25750D71F64209D008AE623 /* MASPreferences.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = MASPreferences.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		C26287ED1FC1A45D0085B19F /* Sparkle.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = Sparkle.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		C26756161C2173CF0039BB6E /* nl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/JVNotificationPreferencesViewController.strings; sourceTree = "<group>"; };
 		C26756181C2173D30039BB6E /* fr */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/JVNotificationPreferencesViewController.strings; sourceTree = "<group>"; };
 		C267561A1C2173E80039BB6E /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/JVNotificationPreferencesViewController.strings; sourceTree = "<group>"; };
@@ -758,7 +742,6 @@
 		C26756221C2173F30039BB6E /* pt-PT */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = "pt-PT"; path = "pt-PT.lproj/JVNotificationPreferencesViewController.strings"; sourceTree = "<group>"; };
 		C26756241C2173F60039BB6E /* es */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/JVNotificationPreferencesViewController.strings; sourceTree = "<group>"; };
 		C26756261C2173F90039BB6E /* zh-Hant */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/JVNotificationPreferencesViewController.strings"; sourceTree = "<group>"; };
-		C267EE2B1F7304D000F3380D /* CocoaAsyncSocket.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = CocoaAsyncSocket.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		C2784FED1C255BA200AE399E /* nl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/JVBehaviorPreferencesViewController.strings; sourceTree = "<group>"; };
 		C2784FEF1C255BA400AE399E /* fr */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/JVBehaviorPreferencesViewController.strings; sourceTree = "<group>"; };
 		C2784FF11C255BA900AE399E /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/JVBehaviorPreferencesViewController.strings; sourceTree = "<group>"; };
@@ -801,10 +784,6 @@
 		C29FF9651F6532B80044954E /* libxml2.2.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libxml2.2.dylib; path = /usr/lib/libxml2.2.dylib; sourceTree = "<absolute>"; };
 		C29FF9671F6533360044954E /* libxslt.1.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libxslt.1.dylib; path = /usr/lib/libxslt.1.dylib; sourceTree = "<absolute>"; };
 		C29FF9691F6533510044954E /* libexslt.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libexslt.0.dylib; path = /usr/lib/libexslt.0.dylib; sourceTree = "<absolute>"; };
-		C29FF96B1F6538650044954E /* KissXML.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = KissXML.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		C29FF96D1F6544BA0044954E /* XMPPFramework.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = XMPPFramework.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		C29FF96E1F6544D90044954E /* CocoaLumberjack.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = CocoaLumberjack.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		C29FF96F1F6544D90044954E /* libidn.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = libidn.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		C2A889561F6EFD5300F2C6D4 /* Mac-Old.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Mac-Old.xcassets"; sourceTree = "<group>"; };
 		C2B9D0EB1C258BA200C2B4C4 /* CQMPreferencesWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CQMPreferencesWindowController.h; sourceTree = "<group>"; };
 		C2B9D0EC1C258BA200C2B4C4 /* CQMPreferencesWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CQMPreferencesWindowController.m; sourceTree = "<group>"; };
@@ -885,9 +864,9 @@
 				C25750D51F641958008AE623 /* ChatCore.framework in Frameworks */,
 				1CF8030E070C893500C9B54C /* libsilc.framework in Frameworks */,
 				1CF8030F070C893500C9B54C /* libsilcclient.framework in Frameworks */,
-				C25750D81F64209D008AE623 /* MASPreferences.framework in Frameworks */,
 				1CF5F8D207D537E50019DC13 /* Growl.framework in Frameworks */,
-				C26287EE1FC1A4AA0085B19F /* Sparkle.framework in Frameworks */,
+				BF6A4BBD73C9B16EFB840A31 /* MASPreferences in Frameworks */,
+				CDE422B0B2A7FE3623C9974A /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -941,13 +920,6 @@
 			children = (
 				928FB03513EE64C700A0DF4B /* libicucore.dylib */,
 				1C3B290706529E720066197C /* ChatCore.framework */,
-				C267EE2B1F7304D000F3380D /* CocoaAsyncSocket.framework */,
-				C29FF96E1F6544D90044954E /* CocoaLumberjack.framework */,
-				C29FF96B1F6538650044954E /* KissXML.framework */,
-				C29FF96F1F6544D90044954E /* libidn.framework */,
-				C25750D71F64209D008AE623 /* MASPreferences.framework */,
-				C29FF96D1F6544BA0044954E /* XMPPFramework.framework */,
-				C26287ED1FC1A45D0085B19F /* Sparkle.framework */,
 			);
 			name = "Linked Frameworks";
 			sourceTree = "<group>";
@@ -1538,6 +1510,10 @@
 			dependencies = (
 			);
 			name = "Colloquy (Application)";
+			packageProductDependencies = (
+				93572430AEF8DDD831FCC8B1 /* MASPreferences */,
+				76D5E3D00E83EE0BD79EF934 /* Sparkle */,
+			);
 			productName = "Massinova (Application)";
 			productReference = 1CB2CD8C052DDC570094AAA4 /* Colloquy.app */;
 			productType = "com.apple.product-type.application";
@@ -1587,6 +1563,10 @@
 				"zh-Hant",
 			);
 			mainGroup = 089C166AFE841209C02AAC07 /* Massinova Menu Extra */;
+			packageReferences = (
+				98493C40C90573CAFAF5B34F /* XCRemoteSwiftPackageReference "MASPreferences" */,
+				22E34397F1690ED50662D310 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			productRefGroup = 089C166AFE841209C02AAC07 /* Massinova Menu Extra */;
 			projectDirPath = "";
 			projectReferences = (
@@ -2603,6 +2583,38 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		22E34397F1690ED50662D310 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.26.0;
+			};
+		};
+		98493C40C90573CAFAF5B34F /* XCRemoteSwiftPackageReference "MASPreferences" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/shpakovski/MASPreferences.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.4.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		76D5E3D00E83EE0BD79EF934 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E34397F1690ED50662D310 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+		93572430AEF8DDD831FCC8B1 /* MASPreferences */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 98493C40C90573CAFAF5B34F /* XCRemoteSwiftPackageReference "MASPreferences" */;
+			productName = MASPreferences;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 089C1669FE841209C02AAC07 /* Project object */;
 }

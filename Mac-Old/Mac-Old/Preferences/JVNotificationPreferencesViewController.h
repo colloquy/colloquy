@@ -1,6 +1,6 @@
 #import <Cocoa/Cocoa.h>
 
-#import <MASPreferences/MASPreferences.h>
+@import MASPreferences;
 
 
 @interface JVNotificationPreferencesViewController : NSViewController <MASPreferencesViewController>

@@ -3,10 +3,11 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 48;
+	objectVersion = 52;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0599A1D00F9E07003A01E5BF /* CocoaAsyncSocket in Frameworks */ = {isa = PBXBuildFile; productRef = 16F3FB4D3F34557EFE53DB0A /* CocoaAsyncSocket */; };
 		19FEA36D250EEE1D00892D71 /* NSAttributedStringAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = F5E98622018B412B01EE70DE /* NSAttributedStringAdditions.m */; };
 		19FEA36E250EEE1D00892D71 /* NSStringAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CD020B305759347000F93B4 /* NSStringAdditions.m */; };
 		19FEA370250EEE1D00892D71 /* NSNumberAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C3D55BA05A4CBBE00F25F5E /* NSNumberAdditions.m */; };
@@ -37,9 +38,6 @@
 		19FEA38F250EEE1D00892D71 /* NSFileManagerAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 899F4EFD12617870003B9D9A /* NSFileManagerAdditions.m */; };
 		19FEA390250EEE1D00892D71 /* MVDelegateLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 922B1FF61692C42F002ECDFD /* MVDelegateLogger.m */; };
 		19FEA391250EEE1D00892D71 /* NSRegularExpressionAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 92FC6D3A16C7C04E00EF6568 /* NSRegularExpressionAdditions.m */; };
-		19FEA396250EEE1D00892D71 /* CocoaAsyncSocket.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2A2CACA1FC110D800A68495 /* CocoaAsyncSocket.framework */; };
-		19FEA397250EEE1D00892D71 /* CocoaLumberjack.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2A2CAB31FC1014000A68495 /* CocoaLumberjack.framework */; };
-		19FEA399250EEE1D00892D71 /* XMPPFramework.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2A2CACC1FC110D800A68495 /* XMPPFramework.framework */; };
 		19FEA39D250EEE1D00892D71 /* BSD License.txt in Resources */ = {isa = PBXBuildFile; fileRef = 1C11B7A009C27AC800789814 /* BSD License.txt */; };
 		19FEA3A0250EEE1D00892D71 /* MVFileTransfer.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C943AA9063C260800618CD9 /* MVFileTransfer.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		19FEA3A1250EEE1D00892D71 /* MVChatConnection.h in Headers */ = {isa = PBXBuildFile; fileRef = F52D043101873FC401EE70DE /* MVChatConnection.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -144,18 +142,18 @@
 		3272C2CA0B3DA84900DF650E /* MVICBChatRoom.m in Sources */ = {isa = PBXBuildFile; fileRef = 3272C2C80B3DA84900DF650E /* MVICBChatRoom.m */; };
 		32C46E1A0B3AB37E00B96B27 /* MVICBChatUser.h in Headers */ = {isa = PBXBuildFile; fileRef = 32C46E180B3AB37E00B96B27 /* MVICBChatUser.h */; };
 		32C46E1B0B3AB37E00B96B27 /* MVICBChatUser.m in Sources */ = {isa = PBXBuildFile; fileRef = 32C46E190B3AB37E00B96B27 /* MVICBChatUser.m */; };
+		3CFD33A906255932848E79AF /* CocoaLumberjack in Frameworks */ = {isa = PBXBuildFile; productRef = 2E5F175420CBEE3B96A9D568 /* CocoaLumberjack */; };
 		431261C3072EE37A00720AD1 /* MVSILCFileTransfer.m in Sources */ = {isa = PBXBuildFile; fileRef = 431261C1072EE37A00720AD1 /* MVSILCFileTransfer.m */; };
+		4FEA6DD59846F4D113691E17 /* CocoaAsyncSocket in Frameworks */ = {isa = PBXBuildFile; productRef = 20174E47FB743175260A8946 /* CocoaAsyncSocket */; };
 		899F4EFE12617870003B9D9A /* NSFileManagerAdditions.h in Headers */ = {isa = PBXBuildFile; fileRef = 899F4EFC12617870003B9D9A /* NSFileManagerAdditions.h */; };
 		899F4EFF12617870003B9D9A /* NSFileManagerAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 899F4EFD12617870003B9D9A /* NSFileManagerAdditions.m */; };
 		922B1FFB1692C42F002ECDFD /* MVDelegateLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 922B1FF51692C42F002ECDFD /* MVDelegateLogger.h */; };
 		922B1FFD1692C42F002ECDFD /* MVDelegateLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 922B1FF61692C42F002ECDFD /* MVDelegateLogger.m */; };
 		92FC6D3B16C7C04E00EF6568 /* NSRegularExpressionAdditions.h in Headers */ = {isa = PBXBuildFile; fileRef = 92FC6D3916C7C04E00EF6568 /* NSRegularExpressionAdditions.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		92FC6D3C16C7C04E00EF6568 /* NSRegularExpressionAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 92FC6D3A16C7C04E00EF6568 /* NSRegularExpressionAdditions.m */; };
+		9BE79ED279721EFBCDFD6743 /* XMPPFramework in Frameworks */ = {isa = PBXBuildFile; productRef = CA993DE2D65CEADE0EEF4E6A /* XMPPFramework */; };
 		C22181D11F649FE300F2E814 /* NSDateAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C22181D01F649FCE00F2E814 /* NSDateAdditions.m */; };
 		C22181D21F649FE600F2E814 /* NSDateAdditions.h in Headers */ = {isa = PBXBuildFile; fileRef = C22181CF1F649FCE00F2E814 /* NSDateAdditions.h */; };
-		C2A2CAB51FC101B400A68495 /* CocoaLumberjack.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2A2CAB31FC1014000A68495 /* CocoaLumberjack.framework */; };
-		C2A2CACE1FC111E100A68495 /* CocoaAsyncSocket.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2A2CACA1FC110D800A68495 /* CocoaAsyncSocket.framework */; };
-		C2A2CAD01FC111E700A68495 /* XMPPFramework.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2A2CACC1FC110D800A68495 /* XMPPFramework.framework */; };
 		DD0A301B0BD8812D0054443A /* MVDirectClientConnection.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C0FE8A80B4F647D00855B9C /* MVDirectClientConnection.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		DD0A301E0BD881560054443A /* MVDirectChatConnectionPrivate.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C9C14170B50B3AB005F9F28 /* MVDirectChatConnectionPrivate.h */; };
 		DD0A30200BD881590054443A /* InterThreadMessaging.h in Headers */ = {isa = PBXBuildFile; fileRef = 1CD6290C096118B900BD1DD2 /* InterThreadMessaging.h */; };
@@ -172,8 +170,10 @@
 		DD0A302C0BD881670054443A /* MVIRCFileTransfer.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C74433A06FE3AB3009AA696 /* MVIRCFileTransfer.h */; };
 		DD0A302D0BD881680054443A /* MVIRCNumerics.h in Headers */ = {isa = PBXBuildFile; fileRef = 1CD62AA10962114500BD1DD2 /* MVIRCNumerics.h */; };
 		DD4741310BD35A2E00D93AB9 /* MVXMPPChatRoom.m in Sources */ = {isa = PBXBuildFile; fileRef = DD47412F0BD35A2E00D93AB9 /* MVXMPPChatRoom.m */; settings = {COMPILER_FLAGS = "-Wno-implicit-retain-self -Wno-pointer-arith"; }; };
+		DD8C9BD93290ECB7681E7E94 /* CocoaLumberjack in Frameworks */ = {isa = PBXBuildFile; productRef = B3C5E48834540856AF82BBCF /* CocoaLumberjack */; };
 		DDF64CE60BD29E41009E8FF6 /* MVXMPPChatConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = DDF64CE40BD29E41009E8FF6 /* MVXMPPChatConnection.m */; settings = {COMPILER_FLAGS = "-Wno-implicit-retain-self -Wno-pointer-arith"; }; };
 		DDF64E1A0BD2CABE009E8FF6 /* MVXMPPChatUser.m in Sources */ = {isa = PBXBuildFile; fileRef = DDF64E180BD2CABE009E8FF6 /* MVXMPPChatUser.m */; settings = {COMPILER_FLAGS = "-Wno-implicit-retain-self -Wno-pointer-arith"; }; };
+		FAAB64B31AFAAD1B62C1977C /* XMPPFramework in Frameworks */ = {isa = PBXBuildFile; productRef = F35685EDB87B14E4B02B1782 /* XMPPFramework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -264,9 +264,6 @@
 		C22181CF1F649FCE00F2E814 /* NSDateAdditions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = NSDateAdditions.h; path = Additions/NSDateAdditions.h; sourceTree = "<group>"; };
 		C22181D01F649FCE00F2E814 /* NSDateAdditions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = NSDateAdditions.m; path = Additions/NSDateAdditions.m; sourceTree = "<group>"; };
 		C29E3BFD1F64A3F400C18D21 /* target.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = target.xcconfig; sourceTree = "<group>"; };
-		C2A2CAB31FC1014000A68495 /* CocoaLumberjack.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = CocoaLumberjack.framework; sourceTree = "<group>"; };
-		C2A2CACA1FC110D800A68495 /* CocoaAsyncSocket.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = CocoaAsyncSocket.framework; sourceTree = "<group>"; };
-		C2A2CACC1FC110D800A68495 /* XMPPFramework.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = XMPPFramework.framework; sourceTree = "<group>"; };
 		DD47412E0BD35A2E00D93AB9 /* MVXMPPChatRoom.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MVXMPPChatRoom.h; path = "Chat Core/MVXMPPChatRoom.h"; sourceTree = "<group>"; };
 		DD47412F0BD35A2E00D93AB9 /* MVXMPPChatRoom.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MVXMPPChatRoom.m; path = "Chat Core/MVXMPPChatRoom.m"; sourceTree = "<group>"; };
 		DDF64CE30BD29E41009E8FF6 /* MVXMPPChatConnection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MVXMPPChatConnection.h; path = "Chat Core/MVXMPPChatConnection.h"; sourceTree = "<group>"; };
@@ -284,9 +281,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				19FEA396250EEE1D00892D71 /* CocoaAsyncSocket.framework in Frameworks */,
-				19FEA397250EEE1D00892D71 /* CocoaLumberjack.framework in Frameworks */,
-				19FEA399250EEE1D00892D71 /* XMPPFramework.framework in Frameworks */,
+				0599A1D00F9E07003A01E5BF /* CocoaAsyncSocket in Frameworks */,
+				DD8C9BD93290ECB7681E7E94 /* CocoaLumberjack in Frameworks */,
+				9BE79ED279721EFBCDFD6743 /* XMPPFramework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -296,9 +293,9 @@
 			files = (
 				1C5A234006FA4FEE00A51F10 /* libsilcclient.framework in Frameworks */,
 				1C5A233F06FA4FEE00A51F10 /* libsilc.framework in Frameworks */,
-				C2A2CACE1FC111E100A68495 /* CocoaAsyncSocket.framework in Frameworks */,
-				C2A2CAB51FC101B400A68495 /* CocoaLumberjack.framework in Frameworks */,
-				C2A2CAD01FC111E700A68495 /* XMPPFramework.framework in Frameworks */,
+				4FEA6DD59846F4D113691E17 /* CocoaAsyncSocket in Frameworks */,
+				3CFD33A906255932848E79AF /* CocoaLumberjack in Frameworks */,
+				FAAB64B31AFAAD1B62C1977C /* XMPPFramework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -451,9 +448,6 @@
 		C2A2CAB21FC1012C00A68495 /* Source Dependencies */ = {
 			isa = PBXGroup;
 			children = (
-				C2A2CACA1FC110D800A68495 /* CocoaAsyncSocket.framework */,
-				C2A2CAB31FC1014000A68495 /* CocoaLumberjack.framework */,
-				C2A2CACC1FC110D800A68495 /* XMPPFramework.framework */,
 			);
 			name = "Source Dependencies";
 			sourceTree = BUILT_PRODUCTS_DIR;
@@ -691,6 +685,11 @@
 			dependencies = (
 			);
 			name = "Chat Core (iOS)";
+			packageProductDependencies = (
+				16F3FB4D3F34557EFE53DB0A /* CocoaAsyncSocket */,
+				B3C5E48834540856AF82BBCF /* CocoaLumberjack */,
+				CA993DE2D65CEADE0EEF4E6A /* XMPPFramework */,
+			);
 			productInstallPath = "@executable_path/../Frameworks";
 			productName = "Chat Core (Framework)";
 			productReference = 19FEA3D1250EEE1D00892D71 /* Chat Core (iOS).framework */;
@@ -711,6 +710,11 @@
 			dependencies = (
 			);
 			name = "Chat Core (Framework)";
+			packageProductDependencies = (
+				20174E47FB743175260A8946 /* CocoaAsyncSocket */,
+				2E5F175420CBEE3B96A9D568 /* CocoaLumberjack */,
+				F35685EDB87B14E4B02B1782 /* XMPPFramework */,
+			);
 			productInstallPath = "@executable_path/../Frameworks";
 			productName = "Chat Core (Framework)";
 			productReference = 1C51B48B052DE0CB00BB459B /* ChatCore.framework */;
@@ -746,6 +750,11 @@
 				nb,
 			);
 			mainGroup = 089C166AFE841209C02AAC07 /* Massinova Menu Extra */;
+			packageReferences = (
+				FE59884E214250AB20C3D7F9 /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */,
+				69C7F9CD2C61B0867FB39E00 /* XCRemoteSwiftPackageReference "CocoaLumberjack" */,
+				8FC18A615C9A41F49CC94B27 /* XCRemoteSwiftPackageReference "XMPPFramework" */,
+			);
 			productRefGroup = 089C166AFE841209C02AAC07 /* Massinova Menu Extra */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -1086,6 +1095,66 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		69C7F9CD2C61B0867FB39E00 /* XCRemoteSwiftPackageReference "CocoaLumberjack" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/CocoaLumberjack/CocoaLumberjack.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 3.7.2;
+			};
+		};
+		8FC18A615C9A41F49CC94B27 /* XCRemoteSwiftPackageReference "XMPPFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/robbiehanson/XMPPFramework.git";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+		FE59884E214250AB20C3D7F9 /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/robbiehanson/CocoaAsyncSocket.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.6.5;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		16F3FB4D3F34557EFE53DB0A /* CocoaAsyncSocket */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FE59884E214250AB20C3D7F9 /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */;
+			productName = CocoaAsyncSocket;
+		};
+		20174E47FB743175260A8946 /* CocoaAsyncSocket */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FE59884E214250AB20C3D7F9 /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */;
+			productName = CocoaAsyncSocket;
+		};
+		2E5F175420CBEE3B96A9D568 /* CocoaLumberjack */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 69C7F9CD2C61B0867FB39E00 /* XCRemoteSwiftPackageReference "CocoaLumberjack" */;
+			productName = CocoaLumberjack;
+		};
+		B3C5E48834540856AF82BBCF /* CocoaLumberjack */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 69C7F9CD2C61B0867FB39E00 /* XCRemoteSwiftPackageReference "CocoaLumberjack" */;
+			productName = CocoaLumberjack;
+		};
+		CA993DE2D65CEADE0EEF4E6A /* XMPPFramework */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FC18A615C9A41F49CC94B27 /* XCRemoteSwiftPackageReference "XMPPFramework" */;
+			productName = XMPPFramework;
+		};
+		F35685EDB87B14E4B02B1782 /* XMPPFramework */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FC18A615C9A41F49CC94B27 /* XCRemoteSwiftPackageReference "XMPPFramework" */;
+			productName = XMPPFramework;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 089C1669FE841209C02AAC07 /* Project object */;
 }

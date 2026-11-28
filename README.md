@@ -2,9 +2,9 @@
 
 ## Dependencies
 
-This repository uses git submodules for some of its dependencies, so you will have to check those out as well. You can do this for example by specifying `--recurse-submodules` when using `git clone`, or by running `git submodule update --init --recursive` after cloning. The latter command is also useful after switching branches.
+This repository uses Swift packages for some of its dependencies. Xcode downloads them when you open `Colloquy.xcworkspace`. The versions in use are recorded in `Colloquy.xcworkspace/xcshareddata/swiftpm/Package.resolved`.
 
-To update these dependencies to newer versions, please refer to the instructions in the [Cartfile](Cartfile) and don't update the submodules manually.
+To update these dependencies to newer versions, use `File > Packages > Update to Latest Package Versions` in Xcode and commit the changed `Package.resolved`.
 
 Additionally, the `Colloquy.xcworkspace` expects the bouncer repository at `../bouncer`. This dependency is not managed, so you have to place it at that location manually. If you do not have access to the bouncer repository, simply ignore the missing reference. The expected behavior is, that Colloquy for Mac builds without errors also in that case.
 
