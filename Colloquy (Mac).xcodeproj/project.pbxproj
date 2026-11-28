@@ -58,43 +58,6 @@
 		8DD76F9C0486AA7600D96B5E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 08FB779EFE84155DC02AAC07 /* Foundation.framework */; };
 		92CAA3581767A576005A2072 /* GCDAsyncSocket.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3561767A576005A2072 /* GCDAsyncSocket.h */; };
 		92CAA3591767A576005A2072 /* GCDAsyncSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA3571767A576005A2072 /* GCDAsyncSocket.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
-		92CAA3881767A5F4005A2072 /* IXSCNotificationManager.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA35B1767A5F4005A2072 /* IXSCNotificationManager.h */; };
-		92CAA3891767A5F4005A2072 /* IXSCNotificationManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA35C1767A5F4005A2072 /* IXSCNotificationManager.m */; };
-		92CAA38A1767A5F4005A2072 /* declspec.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA35E1767A5F4005A2072 /* declspec.h */; };
-		92CAA38B1767A5F4005A2072 /* getgateway.c in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA35F1767A5F4005A2072 /* getgateway.c */; };
-		92CAA38C1767A5F4005A2072 /* getgateway.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3601767A5F4005A2072 /* getgateway.h */; };
-		92CAA38D1767A5F4005A2072 /* natpmp.c in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA3621767A5F4005A2072 /* natpmp.c */; };
-		92CAA38E1767A5F4005A2072 /* natpmp.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3631767A5F4005A2072 /* natpmp.h */; };
-		92CAA3901767A5F4005A2072 /* bsdqueue.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3661767A5F4005A2072 /* bsdqueue.h */; };
-		92CAA3911767A5F4005A2072 /* codelength.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3671767A5F4005A2072 /* codelength.h */; };
-		92CAA3921767A5F4005A2072 /* declspec.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3681767A5F4005A2072 /* declspec.h */; };
-		92CAA3931767A5F4005A2072 /* igd_desc_parse.c in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA3691767A5F4005A2072 /* igd_desc_parse.c */; };
-		92CAA3941767A5F4005A2072 /* igd_desc_parse.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA36A1767A5F4005A2072 /* igd_desc_parse.h */; };
-		92CAA3951767A5F4005A2072 /* minisoap.c in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA36C1767A5F4005A2072 /* minisoap.c */; };
-		92CAA3961767A5F4005A2072 /* minisoap.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA36D1767A5F4005A2072 /* minisoap.h */; };
-		92CAA3971767A5F4005A2072 /* minissdpc.c in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA36E1767A5F4005A2072 /* minissdpc.c */; };
-		92CAA3981767A5F4005A2072 /* minissdpc.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA36F1767A5F4005A2072 /* minissdpc.h */; };
-		92CAA3991767A5F4005A2072 /* miniupnpc.c in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA3701767A5F4005A2072 /* miniupnpc.c */; };
-		92CAA39A1767A5F4005A2072 /* miniupnpc.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3711767A5F4005A2072 /* miniupnpc.h */; };
-		92CAA39C1767A5F4005A2072 /* miniupnpcstrings.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3731767A5F4005A2072 /* miniupnpcstrings.h */; };
-		92CAA39D1767A5F4005A2072 /* miniwget.c in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA3741767A5F4005A2072 /* miniwget.c */; };
-		92CAA39E1767A5F4005A2072 /* miniwget.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3751767A5F4005A2072 /* miniwget.h */; };
-		92CAA39F1767A5F4005A2072 /* minixml.c in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA3761767A5F4005A2072 /* minixml.c */; };
-		92CAA3A01767A5F4005A2072 /* minixml.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3771767A5F4005A2072 /* minixml.h */; };
-		92CAA3A11767A5F4005A2072 /* upnpcommands.c in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA3781767A5F4005A2072 /* upnpcommands.c */; };
-		92CAA3A21767A5F4005A2072 /* upnpcommands.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3791767A5F4005A2072 /* upnpcommands.h */; };
-		92CAA3A31767A5F4005A2072 /* upnperrors.c in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA37A1767A5F4005A2072 /* upnperrors.c */; };
-		92CAA3A41767A5F4005A2072 /* upnperrors.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA37B1767A5F4005A2072 /* upnperrors.h */; };
-		92CAA3A51767A5F4005A2072 /* upnpreplyparse.c in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA37C1767A5F4005A2072 /* upnpreplyparse.c */; };
-		92CAA3A61767A5F4005A2072 /* upnpreplyparse.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA37D1767A5F4005A2072 /* upnpreplyparse.h */; };
-		92CAA3A71767A5F4005A2072 /* NSNotificationCenterThreadingAdditions.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA37E1767A5F4005A2072 /* NSNotificationCenterThreadingAdditions.h */; };
-		92CAA3A81767A5F4005A2072 /* NSNotificationCenterThreadingAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA37F1767A5F4005A2072 /* NSNotificationCenterThreadingAdditions.m */; };
-		92CAA3A91767A5F4005A2072 /* TCMNATPMPPortMapper.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3801767A5F4005A2072 /* TCMNATPMPPortMapper.h */; };
-		92CAA3AA1767A5F4005A2072 /* TCMNATPMPPortMapper.m in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA3811767A5F4005A2072 /* TCMNATPMPPortMapper.m */; };
-		92CAA3AC1767A5F4005A2072 /* TCMPortMapper.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3841767A5F4005A2072 /* TCMPortMapper.h */; };
-		92CAA3AD1767A5F4005A2072 /* TCMPortMapper.m in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA3851767A5F4005A2072 /* TCMPortMapper.m */; };
-		92CAA3AE1767A5F4005A2072 /* TCMUPNPPortMapper.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3861767A5F4005A2072 /* TCMUPNPPortMapper.h */; };
-		92CAA3AF1767A5F4005A2072 /* TCMUPNPPortMapper.m in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA3871767A5F4005A2072 /* TCMUPNPPortMapper.m */; };
 		92CAA3B21767A85B005A2072 /* NSDateAdditions.h in Headers */ = {isa = PBXBuildFile; fileRef = 92CAA3B01767A85B005A2072 /* NSDateAdditions.h */; };
 		92CAA3B31767A85B005A2072 /* NSDateAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 92CAA3B11767A85B005A2072 /* NSDateAdditions.m */; };
 		B6CB75031B8BC0080076ECCD /* DDLog.m in Sources */ = {isa = PBXBuildFile; fileRef = B6CB75011B8BBFF20076ECCD /* DDLog.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
@@ -255,45 +218,6 @@
 		92CAA3561767A576005A2072 /* GCDAsyncSocket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GCDAsyncSocket.h; sourceTree = "<group>"; };
 		92CAA3571767A576005A2072 /* GCDAsyncSocket.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GCDAsyncSocket.m; sourceTree = "<group>"; };
 		92CAA35A1767A588005A2072 /* Colloquy.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = Colloquy.entitlements; sourceTree = "<group>"; };
-		92CAA35B1767A5F4005A2072 /* IXSCNotificationManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = IXSCNotificationManager.h; path = Frameworks/PortMapper/framework/IXSCNotificationManager.h; sourceTree = SOURCE_ROOT; };
-		92CAA35C1767A5F4005A2072 /* IXSCNotificationManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = IXSCNotificationManager.m; path = Frameworks/PortMapper/framework/IXSCNotificationManager.m; sourceTree = SOURCE_ROOT; };
-		92CAA35E1767A5F4005A2072 /* declspec.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = declspec.h; sourceTree = "<group>"; };
-		92CAA35F1767A5F4005A2072 /* getgateway.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = getgateway.c; sourceTree = "<group>"; };
-		92CAA3601767A5F4005A2072 /* getgateway.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = getgateway.h; sourceTree = "<group>"; };
-		92CAA3611767A5F4005A2072 /* LICENCE */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = LICENCE; sourceTree = "<group>"; };
-		92CAA3621767A5F4005A2072 /* natpmp.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = natpmp.c; sourceTree = "<group>"; };
-		92CAA3631767A5F4005A2072 /* natpmp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = natpmp.h; sourceTree = "<group>"; };
-		92CAA3661767A5F4005A2072 /* bsdqueue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = bsdqueue.h; sourceTree = "<group>"; };
-		92CAA3671767A5F4005A2072 /* codelength.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = codelength.h; sourceTree = "<group>"; };
-		92CAA3681767A5F4005A2072 /* declspec.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = declspec.h; sourceTree = "<group>"; };
-		92CAA3691767A5F4005A2072 /* igd_desc_parse.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = igd_desc_parse.c; sourceTree = "<group>"; };
-		92CAA36A1767A5F4005A2072 /* igd_desc_parse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = igd_desc_parse.h; sourceTree = "<group>"; };
-		92CAA36B1767A5F4005A2072 /* LICENCE */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = LICENCE; sourceTree = "<group>"; };
-		92CAA36C1767A5F4005A2072 /* minisoap.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = minisoap.c; sourceTree = "<group>"; };
-		92CAA36D1767A5F4005A2072 /* minisoap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = minisoap.h; sourceTree = "<group>"; };
-		92CAA36E1767A5F4005A2072 /* minissdpc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = minissdpc.c; sourceTree = "<group>"; };
-		92CAA36F1767A5F4005A2072 /* minissdpc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = minissdpc.h; sourceTree = "<group>"; };
-		92CAA3701767A5F4005A2072 /* miniupnpc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = miniupnpc.c; sourceTree = "<group>"; };
-		92CAA3711767A5F4005A2072 /* miniupnpc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = miniupnpc.h; sourceTree = "<group>"; };
-		92CAA3731767A5F4005A2072 /* miniupnpcstrings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = miniupnpcstrings.h; sourceTree = "<group>"; };
-		92CAA3741767A5F4005A2072 /* miniwget.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = miniwget.c; sourceTree = "<group>"; };
-		92CAA3751767A5F4005A2072 /* miniwget.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = miniwget.h; sourceTree = "<group>"; };
-		92CAA3761767A5F4005A2072 /* minixml.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = minixml.c; sourceTree = "<group>"; };
-		92CAA3771767A5F4005A2072 /* minixml.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = minixml.h; sourceTree = "<group>"; };
-		92CAA3781767A5F4005A2072 /* upnpcommands.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = upnpcommands.c; sourceTree = "<group>"; };
-		92CAA3791767A5F4005A2072 /* upnpcommands.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = upnpcommands.h; sourceTree = "<group>"; };
-		92CAA37A1767A5F4005A2072 /* upnperrors.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = upnperrors.c; sourceTree = "<group>"; };
-		92CAA37B1767A5F4005A2072 /* upnperrors.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = upnperrors.h; sourceTree = "<group>"; };
-		92CAA37C1767A5F4005A2072 /* upnpreplyparse.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = upnpreplyparse.c; sourceTree = "<group>"; };
-		92CAA37D1767A5F4005A2072 /* upnpreplyparse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = upnpreplyparse.h; sourceTree = "<group>"; };
-		92CAA37E1767A5F4005A2072 /* NSNotificationCenterThreadingAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = NSNotificationCenterThreadingAdditions.h; path = Frameworks/PortMapper/framework/NSNotificationCenterThreadingAdditions.h; sourceTree = SOURCE_ROOT; };
-		92CAA37F1767A5F4005A2072 /* NSNotificationCenterThreadingAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = NSNotificationCenterThreadingAdditions.m; path = Frameworks/PortMapper/framework/NSNotificationCenterThreadingAdditions.m; sourceTree = SOURCE_ROOT; };
-		92CAA3801767A5F4005A2072 /* TCMNATPMPPortMapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = TCMNATPMPPortMapper.h; path = Frameworks/PortMapper/framework/TCMNATPMPPortMapper.h; sourceTree = SOURCE_ROOT; };
-		92CAA3811767A5F4005A2072 /* TCMNATPMPPortMapper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = TCMNATPMPPortMapper.m; path = Frameworks/PortMapper/framework/TCMNATPMPPortMapper.m; sourceTree = SOURCE_ROOT; };
-		92CAA3841767A5F4005A2072 /* TCMPortMapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = TCMPortMapper.h; path = Frameworks/PortMapper/framework/TCMPortMapper.h; sourceTree = SOURCE_ROOT; };
-		92CAA3851767A5F4005A2072 /* TCMPortMapper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = TCMPortMapper.m; path = Frameworks/PortMapper/framework/TCMPortMapper.m; sourceTree = SOURCE_ROOT; };
-		92CAA3861767A5F4005A2072 /* TCMUPNPPortMapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = TCMUPNPPortMapper.h; path = Frameworks/PortMapper/framework/TCMUPNPPortMapper.h; sourceTree = SOURCE_ROOT; };
-		92CAA3871767A5F4005A2072 /* TCMUPNPPortMapper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = TCMUPNPPortMapper.m; path = Frameworks/PortMapper/framework/TCMUPNPPortMapper.m; sourceTree = SOURCE_ROOT; };
 		92CAA3B01767A85B005A2072 /* NSDateAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = NSDateAdditions.h; path = Additions/NSDateAdditions.h; sourceTree = "<group>"; };
 		92CAA3B11767A85B005A2072 /* NSDateAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = NSDateAdditions.m; path = Additions/NSDateAdditions.m; sourceTree = "<group>"; };
 		B6CB75001B8BBFF20076ECCD /* DDLog.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DDLog.h; path = Logging/DDLog.h; sourceTree = "<group>"; };
@@ -459,32 +383,11 @@
 			path = Additions;
 			sourceTree = "<group>";
 		};
-		1C61A59E13106AC7009DF5DF /* Port Mapping Support */ = {
-			isa = PBXGroup;
-			children = (
-				92CAA35D1767A5F4005A2072 /* libnatpmp */,
-				92CAA3651767A5F4005A2072 /* miniupnpc */,
-				92CAA35C1767A5F4005A2072 /* IXSCNotificationManager.m */,
-				92CAA35B1767A5F4005A2072 /* IXSCNotificationManager.h */,
-				92CAA37F1767A5F4005A2072 /* NSNotificationCenterThreadingAdditions.m */,
-				92CAA37E1767A5F4005A2072 /* NSNotificationCenterThreadingAdditions.h */,
-				92CAA3811767A5F4005A2072 /* TCMNATPMPPortMapper.m */,
-				92CAA3801767A5F4005A2072 /* TCMNATPMPPortMapper.h */,
-				92CAA3851767A5F4005A2072 /* TCMPortMapper.m */,
-				92CAA3841767A5F4005A2072 /* TCMPortMapper.h */,
-				92CAA3871767A5F4005A2072 /* TCMUPNPPortMapper.m */,
-				92CAA3861767A5F4005A2072 /* TCMUPNPPortMapper.h */,
-			);
-			name = "Port Mapping Support";
-			path = "../../Colloquy Bouncer";
-			sourceTree = "<group>";
-		};
 		1C716E6A13100B360088C737 /* Chat Core */ = {
 			isa = PBXGroup;
 			children = (
 				1C716E6B13100B360088C737 /* IRC Support */,
 				1C716E6C13100B360088C737 /* Utility Classes */,
-				1C61A59E13106AC7009DF5DF /* Port Mapping Support */,
 				1C716E6D13100B360088C737 /* ChatCore.h */,
 				1C716E6E13100B360088C737 /* MVAvailability.h */,
 				1C716E6F13100B360088C737 /* MVChatString.h */,
@@ -664,51 +567,6 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
-		92CAA35D1767A5F4005A2072 /* libnatpmp */ = {
-			isa = PBXGroup;
-			children = (
-				92CAA35E1767A5F4005A2072 /* declspec.h */,
-				92CAA35F1767A5F4005A2072 /* getgateway.c */,
-				92CAA3601767A5F4005A2072 /* getgateway.h */,
-				92CAA3611767A5F4005A2072 /* LICENCE */,
-				92CAA3621767A5F4005A2072 /* natpmp.c */,
-				92CAA3631767A5F4005A2072 /* natpmp.h */,
-			);
-			name = libnatpmp;
-			path = Frameworks/PortMapper/framework/libnatpmp;
-			sourceTree = SOURCE_ROOT;
-		};
-		92CAA3651767A5F4005A2072 /* miniupnpc */ = {
-			isa = PBXGroup;
-			children = (
-				92CAA3661767A5F4005A2072 /* bsdqueue.h */,
-				92CAA3671767A5F4005A2072 /* codelength.h */,
-				92CAA3681767A5F4005A2072 /* declspec.h */,
-				92CAA3691767A5F4005A2072 /* igd_desc_parse.c */,
-				92CAA36A1767A5F4005A2072 /* igd_desc_parse.h */,
-				92CAA36B1767A5F4005A2072 /* LICENCE */,
-				92CAA36C1767A5F4005A2072 /* minisoap.c */,
-				92CAA36D1767A5F4005A2072 /* minisoap.h */,
-				92CAA36E1767A5F4005A2072 /* minissdpc.c */,
-				92CAA36F1767A5F4005A2072 /* minissdpc.h */,
-				92CAA3701767A5F4005A2072 /* miniupnpc.c */,
-				92CAA3711767A5F4005A2072 /* miniupnpc.h */,
-				92CAA3731767A5F4005A2072 /* miniupnpcstrings.h */,
-				92CAA3741767A5F4005A2072 /* miniwget.c */,
-				92CAA3751767A5F4005A2072 /* miniwget.h */,
-				92CAA3761767A5F4005A2072 /* minixml.c */,
-				92CAA3771767A5F4005A2072 /* minixml.h */,
-				92CAA3781767A5F4005A2072 /* upnpcommands.c */,
-				92CAA3791767A5F4005A2072 /* upnpcommands.h */,
-				92CAA37A1767A5F4005A2072 /* upnperrors.c */,
-				92CAA37B1767A5F4005A2072 /* upnperrors.h */,
-				92CAA37C1767A5F4005A2072 /* upnpreplyparse.c */,
-				92CAA37D1767A5F4005A2072 /* upnpreplyparse.h */,
-			);
-			name = miniupnpc;
-			path = Frameworks/PortMapper/framework/miniupnpc;
-			sourceTree = SOURCE_ROOT;
-		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
@@ -716,28 +574,7 @@
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				92CAA3A71767A5F4005A2072 /* NSNotificationCenterThreadingAdditions.h in Headers */,
-				92CAA39C1767A5F4005A2072 /* miniupnpcstrings.h in Headers */,
-				92CAA39A1767A5F4005A2072 /* miniupnpc.h in Headers */,
-				92CAA3AC1767A5F4005A2072 /* TCMPortMapper.h in Headers */,
-				92CAA3981767A5F4005A2072 /* minissdpc.h in Headers */,
-				92CAA3961767A5F4005A2072 /* minisoap.h in Headers */,
-				92CAA3911767A5F4005A2072 /* codelength.h in Headers */,
-				92CAA3941767A5F4005A2072 /* igd_desc_parse.h in Headers */,
-				92CAA38E1767A5F4005A2072 /* natpmp.h in Headers */,
-				92CAA38C1767A5F4005A2072 /* getgateway.h in Headers */,
-				92CAA3921767A5F4005A2072 /* declspec.h in Headers */,
-				92CAA3A21767A5F4005A2072 /* upnpcommands.h in Headers */,
-				92CAA38A1767A5F4005A2072 /* declspec.h in Headers */,
-				92CAA39E1767A5F4005A2072 /* miniwget.h in Headers */,
-				92CAA3A01767A5F4005A2072 /* minixml.h in Headers */,
-				92CAA3881767A5F4005A2072 /* IXSCNotificationManager.h in Headers */,
-				92CAA3901767A5F4005A2072 /* bsdqueue.h in Headers */,
-				92CAA3A41767A5F4005A2072 /* upnperrors.h in Headers */,
-				92CAA3A91767A5F4005A2072 /* TCMNATPMPPortMapper.h in Headers */,
-				92CAA3A61767A5F4005A2072 /* upnpreplyparse.h in Headers */,
 				92CAA3581767A576005A2072 /* GCDAsyncSocket.h in Headers */,
-				92CAA3AE1767A5F4005A2072 /* TCMUPNPPortMapper.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -927,32 +764,16 @@
 				1CC42CC713A5EBEF00D6A4F0 /* MVFileTransfer.m in Sources */,
 				1CC42CC813A5EBFA00D6A4F0 /* MVDirectClientConnection.m in Sources */,
 				1CC42CC913A5EBFE00D6A4F0 /* MVDirectChatConnection.m in Sources */,
-				92CAA39F1767A5F4005A2072 /* minixml.c in Sources */,
-				92CAA3931767A5F4005A2072 /* igd_desc_parse.c in Sources */,
 				1CC42CCA13A5EC0200D6A4F0 /* MVChatUserWatchRule.m in Sources */,
-				92CAA3AA1767A5F4005A2072 /* TCMNATPMPPortMapper.m in Sources */,
 				1CC42CCB13A5EC0500D6A4F0 /* MVChatUser.m in Sources */,
 				1CC42CCC13A5EC0900D6A4F0 /* MVChatRoom.m in Sources */,
-				92CAA3A11767A5F4005A2072 /* upnpcommands.c in Sources */,
 				1CC42CCD13A5EC0D00D6A4F0 /* MVChatConnection.m in Sources */,
-				92CAA3A31767A5F4005A2072 /* upnperrors.c in Sources */,
 				1CC42CD113A5EC3800D6A4F0 /* MVIRCFileTransfer.m in Sources */,
 				1CC42CD213A5EC3C00D6A4F0 /* MVIRCChatUser.m in Sources */,
-				92CAA38D1767A5F4005A2072 /* natpmp.c in Sources */,
-				92CAA3991767A5F4005A2072 /* miniupnpc.c in Sources */,
-				92CAA3AF1767A5F4005A2072 /* TCMUPNPPortMapper.m in Sources */,
 				1CC42CD313A5EC3F00D6A4F0 /* MVIRCChatRoom.m in Sources */,
 				1CC42CD413A5EC4300D6A4F0 /* MVIRCChatConnection.m in Sources */,
-				92CAA3A81767A5F4005A2072 /* NSNotificationCenterThreadingAdditions.m in Sources */,
-				92CAA3891767A5F4005A2072 /* IXSCNotificationManager.m in Sources */,
-				92CAA3AD1767A5F4005A2072 /* TCMPortMapper.m in Sources */,
 				1CC42D1B13A6814B00D6A4F0 /* MVChatConnectionAdditions.m in Sources */,
-				92CAA39D1767A5F4005A2072 /* miniwget.c in Sources */,
-				92CAA3971767A5F4005A2072 /* minissdpc.c in Sources */,
-				92CAA3A51767A5F4005A2072 /* upnpreplyparse.c in Sources */,
-				92CAA38B1767A5F4005A2072 /* getgateway.c in Sources */,
 				1CC42D1C13A6815B00D6A4F0 /* CQKeychain.m in Sources */,
-				92CAA3951767A5F4005A2072 /* minisoap.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

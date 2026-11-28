@@ -8,9 +8,8 @@
 #import "MVUtilities.h"
 #import "NSNotificationAdditions.h"
 
-#undef ENABLE_AUTO_PORT_MAPPING
 #if ENABLE(AUTO_PORT_MAPPING)
-#import <TCMPortMapper/TCMPortMapper.h>
+#import <dns_sd.h>
 #endif
 
 #import <arpa/inet.h>
@@ -40,10 +39,24 @@ void MVFindDCCFriendlyAddress( NSString *address, MVStringParameterBlock complet
 - (void) _connect:(NSDictionary *) info;
 - (void) _acceptConnectionOnFirstPortInRange:(NSValue *) portsObject;
 - (void) _sendDelegateAcceptingConnections;
-- (void) _portMappingStatusChanged:(NSNotification *) notification;
+#if ENABLE(AUTO_PORT_MAPPING)
+- (BOOL) _startPortMapping;
+- (void) _stopPortMapping;
+- (void) _portMappingRepliedWithExternalPort:(unsigned short) port;
+#endif
 - (void) _finish;
 - (oneway void) _dccRunloop;
 @end
+
+#pragma mark -
+
+#if ENABLE(AUTO_PORT_MAPPING)
+// Runs on the queue passed to DNSServiceSetDispatchQueue.
+static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint32_t interfaceIndex, DNSServiceErrorType errorCode, uint32_t externalAddress, DNSServiceProtocol protocol, uint16_t internalPort, uint16_t externalPort, uint32_t ttl, void *context ) {
+	MVDirectClientConnection *connection = (__bridge MVDirectClientConnection *) context;
+	[connection _portMappingRepliedWithExternalPort:( errorCode == kDNSServiceErr_NoError ? ntohs( externalPort ) : 0 )];
+}
+#endif
 
 #pragma mark -
 
@@ -52,7 +65,8 @@ void MVFindDCCFriendlyAddress( NSString *address, MVStringParameterBlock complet
 	GCDAsyncSocket *_connection;
 	GCDAsyncSocket *_acceptConnection;
 #if ENABLE(AUTO_PORT_MAPPING)
-	TCMPortMapping *_portMapping;
+	DNSServiceRef _portMapping;
+	BOOL _portMappingReplied;
 #endif
 	NSThread *_connectionThread;
 	dispatch_queue_t _connectionDelegateQueue;
@@ -71,16 +85,6 @@ void MVFindDCCFriendlyAddress( NSString *address, MVStringParameterBlock complet
 
 	[_connection disconnect];
 	[_connection setDelegate:nil];
-
-
-#if ENABLE(AUTO_PORT_MAPPING)
-	if (_portMapping) {
-		[[TCMPortMapper sharedInstance] removePortMapping:_portMapping];
-		if (![[[TCMPortMapper sharedInstance] portMappings] count])
-			[[TCMPortMapper sharedInstance] stop];
-	}
-
-#endif
 }
 
 #pragma mark -
@@ -274,25 +278,11 @@ void MVFindDCCFriendlyAddress( NSString *address, MVStringParameterBlock complet
 	else _port = 0;
 
 #if ENABLE(AUTO_PORT_MAPPING)
-	if( success && [MVFileTransfer isAutoPortMappingEnabled] ) {
-		if (_portMapping) {
-			[[TCMPortMapper sharedInstance] removePortMapping:_portMapping];
-			if (![[[TCMPortMapper sharedInstance] portMappings] count])
-				[[TCMPortMapper sharedInstance] stop];
-
-			[[NSNotificationCenter chatCenter] removeObserver:self name:TCMPortMappingDidChangeMappingStatusNotification object:_portMapping];
-
-			_portMapping = nil;
-		}
-
-		_portMapping = [[TCMPortMapping alloc] initWithLocalPort:port desiredExternalPort:port transportProtocol:TCMPortMappingTransportProtocolTCP userInfo:nil];
-
-		[[NSNotificationCenter chatCenter] addObserver:self selector:@selector(_portMappingStatusChanged:) name:TCMPortMappingDidChangeMappingStatusNotification object:_portMapping];
-
-		[[TCMPortMapper sharedInstance] addPortMapping:_portMapping];
-		[[TCMPortMapper sharedInstance] start];
-	} else
+	// With a port mapping in progress, the delegate is told when the mapping replies.
+	if( success && [MVFileTransfer isAutoPortMappingEnabled] && [self _startPortMapping] )
+		return;
 #endif
+
 	if( success )
 		[self _sendDelegateAcceptingConnections];
 }
@@ -302,23 +292,58 @@ void MVFindDCCFriendlyAddress( NSString *address, MVStringParameterBlock complet
 		[_delegate directClientConnection:self acceptingConnectionsToHost:[_acceptConnection localHost] port:_port];
 }
 
-- (void) _portMappingStatusChanged:(NSNotification *) notification {
+#if ENABLE(AUTO_PORT_MAPPING)
+- (BOOL) _startPortMapping {
+	[self _stopPortMapping];
+
+	_portMappingReplied = NO;
+
+	DNSServiceRef portMapping = NULL;
+	uint16_t port = htons( _port );
+	if( DNSServiceNATPortMappingCreate( &portMapping, 0, kDNSServiceInterfaceIndexAny, kDNSServiceProtocol_TCP, port, port, 0, MVPortMappingReply, (__bridge void *) self ) != kDNSServiceErr_NoError )
+		return NO;
+
+	if( DNSServiceSetDispatchQueue( portMapping, _connectionDelegateQueue ) != kDNSServiceErr_NoError ) {
+		DNSServiceRefDeallocate( portMapping );
+		return NO;
+	}
+
+	_portMapping = portMapping;
+
+	return YES;
+}
+
+- (void) _stopPortMapping {
+	DNSServiceRef portMapping = _portMapping;
+	if( ! portMapping ) return;
+
+	_portMapping = NULL;
+
+	// The reference must be deallocated on the queue it is scheduled on. This is synchronous
+	// because MVPortMappingReply holds an unretained pointer to self.
+	dispatch_sync( _connectionDelegateQueue, ^{
+		DNSServiceRefDeallocate( portMapping );
+	} );
+}
+
+- (void) _portMappingRepliedWithExternalPort:(unsigned short) port {
+	// The mapping can reply again when the network changes, but the peer is told the port only once.
+	if( _portMappingReplied ) return;
+
+	_portMappingReplied = YES;
+
+	// A port of zero means there is no mapping, so the local port stays in use.
+	if( port ) _port = port;
+
 	[self _sendDelegateAcceptingConnections];
 }
+#endif
 
 - (void) _finish {
 	[NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector( _finish ) object:nil];
 
 #if ENABLE(AUTO_PORT_MAPPING)
-	if (_portMapping) {
-		[[TCMPortMapper sharedInstance] removePortMapping:_portMapping];
-		if (![[[TCMPortMapper sharedInstance] portMappings] count])
-			[[TCMPortMapper sharedInstance] stop];
-
-		[[NSNotificationCenter chatCenter] removeObserver:self name:TCMPortMappingDidChangeMappingStatusNotification object:_portMapping];
-
-		_portMapping = nil;
-	}
+	[self _stopPortMapping];
 #endif
 
 	[_acceptConnection setDelegate:nil];

@@ -155,7 +155,6 @@
 		C22181D21F649FE600F2E814 /* NSDateAdditions.h in Headers */ = {isa = PBXBuildFile; fileRef = C22181CF1F649FCE00F2E814 /* NSDateAdditions.h */; };
 		C2A2CAB51FC101B400A68495 /* CocoaLumberjack.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2A2CAB31FC1014000A68495 /* CocoaLumberjack.framework */; };
 		C2A2CACE1FC111E100A68495 /* CocoaAsyncSocket.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2A2CACA1FC110D800A68495 /* CocoaAsyncSocket.framework */; };
-		C2A2CACF1FC111E700A68495 /* TCMPortMapper.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2A2CACB1FC110D800A68495 /* TCMPortMapper.framework */; };
 		C2A2CAD01FC111E700A68495 /* XMPPFramework.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2A2CACC1FC110D800A68495 /* XMPPFramework.framework */; };
 		DD0A301B0BD8812D0054443A /* MVDirectClientConnection.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C0FE8A80B4F647D00855B9C /* MVDirectClientConnection.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		DD0A301E0BD881560054443A /* MVDirectChatConnectionPrivate.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C9C14170B50B3AB005F9F28 /* MVDirectChatConnectionPrivate.h */; };
@@ -267,7 +266,6 @@
 		C29E3BFD1F64A3F400C18D21 /* target.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = target.xcconfig; sourceTree = "<group>"; };
 		C2A2CAB31FC1014000A68495 /* CocoaLumberjack.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = CocoaLumberjack.framework; sourceTree = "<group>"; };
 		C2A2CACA1FC110D800A68495 /* CocoaAsyncSocket.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = CocoaAsyncSocket.framework; sourceTree = "<group>"; };
-		C2A2CACB1FC110D800A68495 /* TCMPortMapper.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = TCMPortMapper.framework; sourceTree = "<group>"; };
 		C2A2CACC1FC110D800A68495 /* XMPPFramework.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = XMPPFramework.framework; sourceTree = "<group>"; };
 		DD47412E0BD35A2E00D93AB9 /* MVXMPPChatRoom.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MVXMPPChatRoom.h; path = "Chat Core/MVXMPPChatRoom.h"; sourceTree = "<group>"; };
 		DD47412F0BD35A2E00D93AB9 /* MVXMPPChatRoom.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MVXMPPChatRoom.m; path = "Chat Core/MVXMPPChatRoom.m"; sourceTree = "<group>"; };
@@ -300,7 +298,6 @@
 				1C5A233F06FA4FEE00A51F10 /* libsilc.framework in Frameworks */,
 				C2A2CACE1FC111E100A68495 /* CocoaAsyncSocket.framework in Frameworks */,
 				C2A2CAB51FC101B400A68495 /* CocoaLumberjack.framework in Frameworks */,
-				C2A2CACF1FC111E700A68495 /* TCMPortMapper.framework in Frameworks */,
 				C2A2CAD01FC111E700A68495 /* XMPPFramework.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -456,7 +453,6 @@
 			children = (
 				C2A2CACA1FC110D800A68495 /* CocoaAsyncSocket.framework */,
 				C2A2CAB31FC1014000A68495 /* CocoaLumberjack.framework */,
-				C2A2CACB1FC110D800A68495 /* TCMPortMapper.framework */,
 				C2A2CACC1FC110D800A68495 /* XMPPFramework.framework */,
 			);
 			name = "Source Dependencies";

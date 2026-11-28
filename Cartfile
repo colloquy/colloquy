@@ -6,7 +6,6 @@
 
 # Mac Dependencies
 
-github "monkeydom/TCMPortMapper" "main"
 github "colloquy/XMPPFramework" "colloquy-patches"
 github "shpakovski/MASPreferences" ~> 1.3
 github "sparkle-project/Sparkle" ~> 1.20
