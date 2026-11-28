@@ -12,6 +12,8 @@ extern NSString *JVPythonErrorDomain;
 	BOOL _firstLoad;
 	BOOL _errorShown;
 }
++ (BOOL) isPythonAvailable;
+
 - (id) initWithScriptAtPath:(NSString *) path withManager:(MVChatPluginManager *) manager;
 
 - (MVChatPluginManager *) pluginManager;

@@ -8,8 +8,6 @@
 - (id) initWithManager:(MVChatPluginManager *) manager {
 	if( ( self = [super init] ) ) {
 		_manager = manager;
-		// Python 2.7 is a weak library. Its symbols are NULL on a system that does not have it.
-		_pyobjcInstalled = ( Py_Initialize != NULL );
 	}
 
 	return self;
@@ -32,7 +30,7 @@
 
 - (BOOL) processUserCommand:(NSString *) command withArguments:(NSAttributedString *) arguments toConnection:(MVChatConnection *) connection inView:(id <JVChatViewController>) view {
 	if( ! [command caseInsensitiveCompare:@"python"] || ! [command caseInsensitiveCompare:@"py"] ) {
-		if( ! _pyobjcInstalled ) {
+		if( ! [JVPythonChatPlugin isPythonAvailable] ) {
 			[self displayInstallationWarning];
 			return YES;
 		}
@@ -109,7 +107,7 @@
 			if( ! [fm fileExistsAtPath:pathExt] ) pathExt = [path stringByAppendingPathExtension:@"pyc"];
 
 			if( [fm fileExistsAtPath:pathExt] ) {
-				if( ! _pyobjcInstalled ) {
+				if( ! [JVPythonChatPlugin isPythonAvailable] ) {
 					[self displayInstallationWarning];
 					return;
 				}
@@ -134,7 +132,7 @@
 	for( NSString *path in [[_manager class] pluginSearchPaths] ) {
 		for( NSString *file in [[NSFileManager defaultManager] contentsOfDirectoryAtPath:path error:nil] ) {
 			if( [[file pathExtension] isEqualToString:@"pyc"] || [[file pathExtension] isEqualToString:@"py"] || [[file pathExtension] isEqualToString:@"pyo"] ) {
-				if( ! _pyobjcInstalled ) {
+				if( ! [JVPythonChatPlugin isPythonAvailable] ) {
 					[self displayInstallationWarning];
 					return;
 				}

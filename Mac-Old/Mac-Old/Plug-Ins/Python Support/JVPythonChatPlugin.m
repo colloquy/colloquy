@@ -27,15 +27,25 @@ static PyObject *LoadArbitraryPythonModule( const char *name, const char *direct
 
 NSString *JVPythonErrorDomain = @"JVPythonErrorDomain";
 
+static BOOL pythonAvailable = NO;
+
 @implementation JVPythonChatPlugin
 + (void) initialize {
 	static BOOL tooLate = NO;
 	// Python 2.7 is a weak library. Its symbols are NULL on a system that does not have it.
 	if( ! tooLate && Py_Initialize != NULL ) {
 		Py_Initialize();
-		PyObjC_ImportAPI( Py_None );
+
+		// A Python 2.7 that is not the system one can be without PyObjC.
+		if( PyObjC_ImportAPI( Py_None ) == 0 && PyObjC_API ) pythonAvailable = YES;
+		else PyErr_Clear();
+
 		tooLate = YES;
 	}
+}
+
++ (BOOL) isPythonAvailable {
+	return pythonAvailable;
 }
 
 - (id) initWithManager:(MVChatPluginManager *) manager {
@@ -49,7 +59,7 @@ NSString *JVPythonErrorDomain = @"JVPythonErrorDomain";
 }
 
 - (id) initWithScriptAtPath:(NSString *) path withManager:(MVChatPluginManager *) manager {
-	if( Py_Initialize == NULL ) {
+	if( ! pythonAvailable ) {
 		[self release];
 		return nil;
 	}

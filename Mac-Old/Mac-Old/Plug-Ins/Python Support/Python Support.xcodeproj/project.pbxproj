@@ -339,6 +339,14 @@
 					Python2,
 				);
 				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					/System/Library/Frameworks,
+					/Library/Frameworks,
+					/usr/local/Frameworks,
+					/opt/homebrew/Frameworks,
+					/opt/local/Library/Frameworks,
+				);
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Python2",
@@ -365,6 +373,14 @@
 					Python2,
 				);
 				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					/System/Library/Frameworks,
+					/Library/Frameworks,
+					/usr/local/Frameworks,
+					/opt/homebrew/Frameworks,
+					/opt/local/Library/Frameworks,
+				);
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Python2",

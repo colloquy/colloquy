@@ -2,8 +2,9 @@
  * Declarations for the part of the CPython 2.7 C API that this plug-in uses.
  *
  * The macOS SDK has no Python 2.7 headers or library. The plug-in links libpython2.7.tbd,
- * which is in this directory, as a weak library. Each symbol declared here is therefore
- * NULL at run time on a system without /System/Library/Frameworks/Python.framework/Versions/2.7.
+ * which is in this directory, as a weak library with a run-path install name. Each symbol
+ * declared here is therefore NULL at run time when no directory in the run-path list of
+ * the plug-in has a usable Python.framework/Versions/2.7.
  *
  * A symbol that is added here must also be added to libpython2.7.tbd.
  */

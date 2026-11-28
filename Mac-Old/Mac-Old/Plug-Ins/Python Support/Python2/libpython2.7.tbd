@@ -1,7 +1,7 @@
 --- !tapi-tbd
 tbd-version:     4
 targets:         [ x86_64-macos, arm64-macos, arm64e-macos ]
-install-name:    '/System/Library/Frameworks/Python.framework/Versions/2.7/Python'
+install-name:    '@rpath/Python.framework/Versions/2.7/Python'
 current-version: 2.7.18
 compatibility-version: 2.7
 exports:
