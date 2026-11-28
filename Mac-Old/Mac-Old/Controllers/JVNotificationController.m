@@ -1,13 +1,10 @@
-#import <Growl/GrowlApplicationBridge.h>
 #import "JVNotificationController.h"
 #import "KABubbleWindowController.h"
 #import "KABubbleWindowView.h"
 
-#define GrowlApplicationBridge NSClassFromString( @"GrowlApplicationBridge" )
-
 static JVNotificationController *sharedInstance = nil;
 
-@interface JVNotificationController (JVNotificationControllerPrivate) <GrowlApplicationBridgeDelegate, KABubbleWindowControllerDelegate>
+@interface JVNotificationController (JVNotificationControllerPrivate) <KABubbleWindowControllerDelegate>
 - (void) _bounceIconOnce;
 - (void) _bounceIconContinuously;
 - (void) _showBubbleForIdentifier:(NSString *) identifier withContext:(NSDictionary *) context andPrefs:(NSDictionary *) eventPrefs;
@@ -28,11 +25,8 @@ static JVNotificationController *sharedInstance = nil;
 		_bubbles = [NSMutableDictionary dictionary];
 		_sounds = [[NSMutableDictionary alloc] init];
 
-		if( floor( NSAppKitVersionNumber ) < NSAppKitVersionNumber10_8 )
-			_useGrowl = ( GrowlApplicationBridge && ! [[[NSUserDefaults standardUserDefaults] objectForKey:@"DisableGrowl"] boolValue] );
-		else [[NSUserNotificationCenter defaultUserNotificationCenter] setDelegate:self];
-
-		if( _useGrowl ) [GrowlApplicationBridge setGrowlDelegate:self];
+		if( floor( NSAppKitVersionNumber ) >= NSAppKitVersionNumber10_8 )
+			[[NSUserNotificationCenter defaultUserNotificationCenter] setDelegate:self];
 	}
 
 	return self;
@@ -116,23 +110,7 @@ static JVNotificationController *sharedInstance = nil;
 
 	if( ! icon ) icon = [[NSApplication sharedApplication] applicationIconImage];
 
-	if( _useGrowl ) {
-		NSString *desc = description;
-		if( [desc isKindOfClass:[NSAttributedString class]] ) desc = [description string];
-		NSString *programName = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleName"];
-		NSDictionary *notification = [NSDictionary dictionaryWithObjectsAndKeys:
-			programName, GROWL_APP_NAME,
-			identifier, GROWL_NOTIFICATION_NAME,
-			title, GROWL_NOTIFICATION_TITLE,
-			desc, GROWL_NOTIFICATION_DESCRIPTION,
-			[icon TIFFRepresentation], GROWL_NOTIFICATION_ICON_DATA,
-			[context objectForKey:@"coalesceKey"], GROWL_NOTIFICATION_IDENTIFIER,
-			// this next key is not guaranteed to be non-nil
-			// make sure it stays last, unless you want to ensure it's non-nil
-			[eventPrefs objectForKey:@"keepBubbleOnScreen"], GROWL_NOTIFICATION_STICKY,
-			nil];
-		[GrowlApplicationBridge notifyWithDictionary:notification];
-	} else if( NSAppKitVersionNumber10_8 > floor( NSAppKitVersionNumber ) ) {
+	if( NSAppKitVersionNumber10_8 > floor( NSAppKitVersionNumber ) ) {
 		if( ( bubble = [_bubbles objectForKey:[context objectForKey:@"coalesceKey"]] ) ) {
 			[(id)bubble setTitle:title];
 			[(id)bubble setText:description];
@@ -198,16 +176,5 @@ static JVNotificationController *sharedInstance = nil;
 
 	[sound play];
 	if( ! [sound isPlaying] ) [sound play];
-}
-
-- (NSDictionary *) registrationDictionaryForGrowl {
-	NSMutableArray *notifications = [NSMutableArray array];
-	for( NSDictionary *info in [NSArray arrayWithContentsOfFile:[[NSBundle mainBundle] pathForResource:@"notifications" ofType:@"plist"]] ) {
-		if( ! [info objectForKey:@"seperator"] )
-			[notifications addObject:[info objectForKey:@"identifier"]];
-		
-	}
-
-	return [NSDictionary dictionaryWithObjectsAndKeys:notifications, GROWL_NOTIFICATIONS_ALL, notifications, GROWL_NOTIFICATIONS_DEFAULT, nil];
 }
 @end

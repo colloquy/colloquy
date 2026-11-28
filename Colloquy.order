@@ -1120,7 +1120,6 @@ _parseXHTMLTreeNode
 -[JVChatController detachViewController:]
 -[JVChatTranscriptPanel(JVChatTranscriptObjectSpecifier) objectSpecifier]
 -[JVTranscriptFindWindowController initWithWindowNibName:]
--[JVNotificationController(JVNotificationControllerPrivate) registrationDictionaryForGrowl]
 -[JVTranscriptFindWindowController windowDidLoad]
 -[JVTranscriptFindWindowController reloadTableView]
 -[JVTranscriptFindWindowController insertObject:inCriterionControllersAtIndex:]
