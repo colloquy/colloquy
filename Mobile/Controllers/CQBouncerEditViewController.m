@@ -8,10 +8,6 @@
 #import "CQPreferencesSwitchCell.h"
 #import "CQPreferencesTextCell.h"
 
-#if !SYSTEM(TV)
-@import OnePasswordExtension;
-#endif
-
 static unsigned short ServerTableSection = 0;
 static unsigned short AuthenticationTableSection = 1;
 static unsigned short PushTableSection = 2;
@@ -174,6 +170,10 @@ NS_ASSUME_NONNULL_BEGIN
 			cell.textField.autocapitalizationType = UITextAutocapitalizationTypeNone;
 			cell.textField.autocorrectionType = UITextAutocorrectionTypeNo;
 			cell.textEditAction = @selector(accountChanged:);
+
+#if !SYSTEM(TV)
+			cell.textField.textContentType = UITextContentTypeUsername;
+#endif
 		} else if (indexPath.row == 1) {
 			cell = [CQPreferencesTextCell reusableTableViewCellInTableView:tableView withIdentifier:@"Secure CQPreferencesTextCell"];
 
@@ -190,20 +190,7 @@ NS_ASSUME_NONNULL_BEGIN
 			cell.accessibilityHint = NSLocalizedString(@"Required", @"Voiceover required label");
 
 #if !SYSTEM(TV)
-			if ([[OnePasswordExtension sharedExtension] isAppExtensionAvailable]) {
-				UIButton *onePasswordButton = [UIButton buttonWithType:UIButtonTypeSystem];
-				[onePasswordButton addTarget:self action:@selector(onePasswordActionForPassword:) forControlEvents:UIControlEventTouchUpInside];
-
-				UIImage *onePasswordImage = [UIImage imageNamed:@"onepassword-toolbar" inBundle:[NSBundle bundleForClass:[OnePasswordExtension class]] compatibleWithTraitCollection:nil];
-				[onePasswordButton setImage:onePasswordImage forState:UIControlStateNormal];
-
-				cell.textField.rightView = onePasswordButton;
-				cell.textField.rightViewMode = UITextFieldViewModeAlways;
-
-				[onePasswordButton sizeToFit];
-
-				onePasswordButton.transform = CGAffineTransformMakeScale(.83, .83);
-			}
+			cell.textField.textContentType = UITextContentTypePassword;
 #endif
 		}
 
@@ -324,31 +311,6 @@ NS_ASSUME_NONNULL_BEGIN
 		[self.navigationController dismissViewControllerAnimated:YES completion:NULL];
 	}]];
 	[self presentViewController:alertController animated:YES completion:nil];
-}
-
-- (void) onePasswordActionForPassword:(id) sender {
-#if !SYSTEM(TV)
-	[[OnePasswordExtension sharedExtension] findLoginForURLString:_settings.server forViewController:self sender:sender completion:^(NSDictionary *loginDictionary, NSError *error) {
-		if (!loginDictionary.count) {
-			if (error.code != AppExtensionErrorCodeCancelledByUser) {
-				UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Error" message:error.localizedDescription preferredStyle:UIAlertControllerStyleAlert];
-				[alert addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"Okay", @"Okay button title") style:UIAlertActionStyleCancel handler:NULL]];
-				[self presentViewController:alert animated:YES completion:nil];
-			}
-
-			return;
-		}
-
-		_settings.password = loginDictionary[AppExtensionPasswordKey];
-		_settings.username = _settings.username.length ? _settings.username : loginDictionary[AppExtensionUsernameKey];
-
-		[self.tableView beginUpdates];
-		[self.tableView reloadSections:[NSIndexSet indexSetWithIndex:AuthenticationTableSection] withRowAnimation:UITableViewRowAnimationAutomatic];
-		[self.tableView endUpdates];
-
-		[self updateConnectButton];
-	}];
-#endif
 }
 @end
 

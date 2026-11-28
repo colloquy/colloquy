@@ -1,4 +1,3 @@
-github "AgileBits/onepassword-extension" "9688a31a369971ab65690a62fb3ff2313cefadf9"
 github "CocoaLumberjack/CocoaLumberjack" "3.7.2"
 github "chrisballinger/libidn-framework" "1.35.1"
 github "colloquy/CocoaAsyncSocket" "c2e3eb3fd2fad74b5962330857a58dd2ce0bff39"

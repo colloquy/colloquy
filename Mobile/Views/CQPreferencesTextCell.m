@@ -21,6 +21,7 @@ NS_ASSUME_NONNULL_BEGIN
 	_textField = [[UITextField alloc] initWithFrame:CGRectZero];
 
 	_textField.delegate = self;
+	[_textField addTarget:self action:@selector(textFieldEditingChanged:) forControlEvents:UIControlEventEditingChanged];
 	_textField.textAlignment = NSTextAlignmentLeft;
 	_textField.contentVerticalAlignment = UIControlContentVerticalAlignmentTop;
 	_textField.font = [UIFont systemFontOfSize:17.];
@@ -76,6 +77,9 @@ NS_ASSUME_NONNULL_BEGIN
 	_textField.textColor = [UIColor colorWithRed:(64. / 255.) green:(118. / 255.) blue:(251. / 255.) alpha:1.];
 	_textField.clearButtonMode = UITextFieldViewModeNever;
 	_textField.enabled = YES;
+#if !SYSTEM(TV)
+	_textField.textContentType = nil;
+#endif
 
 	[_textField endEditing:YES];
 	[_textField resignFirstResponder];
@@ -151,6 +155,12 @@ NS_ASSUME_NONNULL_BEGIN
 	if (currentEditingCell == self) {
 		currentEditingCell = nil;
 	}
+}
+
+- (void) textFieldEditingChanged:(UITextField *) textField {
+	// Password AutoFill can fill a field that is not being edited. No end of editing follows for that field.
+	if (!textField.isFirstResponder)
+		[self textFieldDidEndEditing:textField];
 }
 @end
 

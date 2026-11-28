@@ -47,7 +47,6 @@
 	<string>personal</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
-		<string>org-appextension-feature-password-management</string>
 		<string>pocket-oauth-v1</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
