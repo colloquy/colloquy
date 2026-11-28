@@ -8,7 +8,8 @@
 - (id) initWithManager:(MVChatPluginManager *) manager {
 	if( ( self = [super init] ) ) {
 		_manager = manager;
-		_pyobjcInstalled = ( &PyObjC_ImportAPI != NULL ? YES : NO );
+		// Python 2.7 is a weak library. Its symbols are NULL on a system that does not have it.
+		_pyobjcInstalled = ( Py_Initialize != NULL );
 	}
 
 	return self;

@@ -1,0 +1,19 @@
+--- !tapi-tbd
+tbd-version:     4
+targets:         [ x86_64-macos, arm64-macos, arm64e-macos ]
+install-name:    '/System/Library/Frameworks/Python.framework/Versions/2.7/Python'
+current-version: 2.7.18
+compatibility-version: 2.7
+exports:
+  - targets:         [ x86_64-macos, arm64-macos, arm64e-macos ]
+    symbols:         [ _PyArg_Parse, _PyCObject_AsVoidPtr, _PyCallable_Check, _PyCapsule_GetPointer,
+                       _PyCapsule_New, _PyDict_GetItemString, _PyErr_Clear, _PyErr_Fetch,
+                       _PyErr_GivenExceptionMatches, _PyErr_NormalizeException, _PyErr_Occurred,
+                       _PyErr_Print, _PyErr_Restore, _PyErr_SetString, _PyExc_RuntimeError,
+                       _PyExc_SyntaxError, _PyGILState_Ensure, _PyGILState_Release, _PyImport_Import,
+                       _PyImport_ImportModule, _PyInt_AsLong, _PyModule_GetDict, _PyObject_CallMethod,
+                       _PyObject_CallObject, _PyObject_GetAttrString, _PyObject_Str, _PyString_AsString,
+                       _PyString_FromString, _PyTuple_GetItem, _PyTuple_New, _PyTuple_SetItem,
+                       _PyTuple_Size, _PyTuple_Type, _PyType_IsSubtype, _Py_DecRef, _Py_IncRef,
+                       _Py_Initialize, __Py_NoneStruct ]
+...

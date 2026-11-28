@@ -30,7 +30,8 @@ NSString *JVPythonErrorDomain = @"JVPythonErrorDomain";
 @implementation JVPythonChatPlugin
 + (void) initialize {
 	static BOOL tooLate = NO;
-	if( ! tooLate ) {
+	// Python 2.7 is a weak library. Its symbols are NULL on a system that does not have it.
+	if( ! tooLate && Py_Initialize != NULL ) {
 		Py_Initialize();
 		PyObjC_ImportAPI( Py_None );
 		tooLate = YES;
@@ -48,6 +49,11 @@ NSString *JVPythonErrorDomain = @"JVPythonErrorDomain";
 }
 
 - (id) initWithScriptAtPath:(NSString *) path withManager:(MVChatPluginManager *) manager {
+	if( Py_Initialize == NULL ) {
+		[self release];
+		return nil;
+	}
+
 	if( ( self = [self initWithManager:manager] ) ) {
 		_path = [path copyWithZone:[self zone]];
 		_uniqueModuleName = [[NSString locallyUniqueString] retain];
