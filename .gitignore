@@ -21,6 +21,3 @@ DerivedData
 IDEWorkspaceChecks.plist
 
 .DS_Store
-
-# Colloquy specific
-/old-mac-binary-frameworks/
