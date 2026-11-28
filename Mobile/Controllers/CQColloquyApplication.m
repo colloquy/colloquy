@@ -298,6 +298,13 @@ NSString *CQColloquyApplicationDidRecieveDeviceTokenNotification = @"CQColloquyA
 	_mainWindow.rootViewController = _mainViewController;
 }
 
+- (void) _showMainWindowInWindowScene:(UIWindowScene *) windowScene API_AVAILABLE(ios(13.0), tvos(13.0)) {
+	_mainWindow.windowScene = windowScene;
+	_mainWindow.frame = windowScene.coordinateSpace.bounds;
+
+	[_mainWindow makeKeyAndVisible];
+}
+
 #pragma mark -
 
 - (BOOL) application:(UIApplication *) application willFinishLaunchingWithOptions:(NSDictionary *__nullable) launchOptions {
@@ -763,6 +770,51 @@ NSString *CQColloquyApplicationDidRecieveDeviceTokenNotification = @"CQColloquyA
 		registeredForPush = YES;
 	}
 #endif
+}
+#endif
+@end
+
+#pragma mark -
+
+// UIKit makes the instance. The class name is in UIApplicationSceneManifest in Info.plist.
+// With a scene manifest, UIKit sends these messages and not the related UIApplicationDelegate ones.
+API_AVAILABLE(ios(13.0), tvos(13.0))
+@interface CQSceneDelegate : UIResponder <UIWindowSceneDelegate>
+@end
+
+@implementation CQSceneDelegate
+- (void) scene:(UIScene *) scene willConnectToSession:(UISceneSession *) session options:(UISceneConnectionOptions *) connectionOptions {
+	CQColloquyApplication *application = [CQColloquyApplication sharedApplication];
+	[application _showMainWindowInWindowScene:(UIWindowScene *)scene];
+
+	// On a cold launch, the URLs and the shortcut item come here and not through the methods below.
+	[self scene:scene openURLContexts:connectionOptions.URLContexts];
+
+#if !SYSTEM(TV)
+	if (connectionOptions.shortcutItem)
+		[application application:application performActionForShortcutItem:connectionOptions.shortcutItem completionHandler:^(BOOL succeeded) {}];
+#endif
+}
+
+- (void) scene:(UIScene *) scene openURLContexts:(NSSet <UIOpenURLContext *> *) URLContexts {
+	for (UIOpenURLContext *context in URLContexts)
+		[[CQColloquyApplication sharedApplication] _handleOpenURL:context.URL];
+}
+
+- (void) sceneWillEnterForeground:(UIScene *) scene {
+	CQColloquyApplication *application = [CQColloquyApplication sharedApplication];
+	[application applicationWillEnterForeground:application];
+}
+
+- (void) sceneWillResignActive:(UIScene *) scene {
+	CQColloquyApplication *application = [CQColloquyApplication sharedApplication];
+	[application applicationWillResignActive:application];
+}
+
+#if !SYSTEM(TV)
+- (void) windowScene:(UIWindowScene *) windowScene performActionForShortcutItem:(UIApplicationShortcutItem *) shortcutItem completionHandler:(void(^)(BOOL succeeded)) completionHandler {
+	CQColloquyApplication *application = [CQColloquyApplication sharedApplication];
+	[application application:application performActionForShortcutItem:shortcutItem completionHandler:completionHandler];
 }
 #endif
 @end
