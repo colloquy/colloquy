@@ -859,7 +859,7 @@ static NSRect AIConstrainRectWidth(NSRect rect, CGFloat left, CGFloat right)
 		if(desiredIndex == 0){
 			hover = CUSTOM_TABS_INDENT;
 		}else{
-			hover = NSMaxX([[tabCellArray objectAtIndex:desiredIndex-1] frame]) + CUSTOM_TABS_GAP;
+			hover = NSMaxX([(AICustomTabCell *)[tabCellArray objectAtIndex:desiredIndex-1] frame]) + CUSTOM_TABS_GAP;
 		}
 		return([[self window] cqm_convertPointToScreen:[self convertPoint:NSMakePoint(hover,0) toView:nil]]);
 	}
