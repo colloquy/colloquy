@@ -461,26 +461,22 @@ static BOOL hasSubstring( NSString *str, NSString *substr, NSRange *r ) {
 }
 
 - (void) _sendQueue {
-	@synchronized( _sendQueue ) {
-		if( ! _sendQueue.count ) {
-			_sendQueueProcessing = NO;
-			return;
+	// write each packet before taking the next one, so packets go out in queue order
+	while( YES ) {
+		NSData *data = nil;
+		@synchronized( _sendQueue ) {
+			if( ! _sendQueue.count ) {
+				_sendQueueProcessing = NO;
+				return;
+			}
+
+			data = [[_sendQueue objectAtIndex:0] retain];
+			[_sendQueue removeObjectAtIndex:0];
 		}
+
+		[self _writeDataToServer:data];
+		[data release];
 	}
-
-	NSData *data = nil;
-	@synchronized( _sendQueue ) {
-		data = [[_sendQueue objectAtIndex:0] retain];
-		[_sendQueue removeObjectAtIndex:0];
-
-		if( _sendQueue.count )
-			[self performSelector:@selector( _sendQueue ) withObject:nil];
-		else
-			_sendQueueProcessing = NO;
-	}
-
-	[self _writeDataToServer:data];
-	[data release];
 }
 
 #pragma mark Packet reading and writing
@@ -695,7 +691,8 @@ static BOOL hasSubstring( NSString *str, NSString *substr, NSRange *r ) {
 	ICBPacket *packet = [[ICBPacket alloc] initWithPacketType:'a'];
 	[packet addFields:_username, _nickname, _initialChannel,
 	                  @"login", _password, @"", @"", nil];
-	[self _sendPacket:packet immediately:NO];
+	// skip the queue; anything queued while we were disconnected has to go out after the login
+	[self _sendPacket:packet immediately:YES];
 	[packet release];
 }
 
