@@ -1,6 +1,6 @@
 #import "CQBouncerConnection.h"
 
-@import CocoaAsyncSocket;
+#import <ChatCore/MVSocketConnection.h>
 
 #import "CQBouncerSettings.h"
 
@@ -8,11 +8,11 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface CQBouncerConnection () <GCDAsyncSocketDelegate>
+@interface CQBouncerConnection () <MVSocketConnectionDelegate>
 @end
 
 @implementation CQBouncerConnection {
-	GCDAsyncSocket *_socket;
+	MVSocketConnection *_socket;
 	id <CQBouncerConnectionDelegate> __weak _delegate;
 
 	NSString *_connectionIdentifier;
@@ -93,15 +93,15 @@ NS_ASSUME_NONNULL_BEGIN
 	if (!_settings.server.length || !_settings.serverPort)
 		return;
 
-	_socket = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0)];
-	[_socket connectToHost:_settings.server onPort:_settings.serverPort error:NULL];
+	_socket = [[MVSocketConnection alloc] initWithDelegate:self delegateQueue:dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0)];
+	[_socket connectToHost:_settings.server onPort:_settings.serverPort secure:NO];
 }
 
 - (void) disconnect {
 	[_socket disconnectAfterWriting];
 }
 
-- (void) socket:(GCDAsyncSocket *) sock didConnectToHost:(NSString *) host port:(UInt16)port {
+- (void) socketConnection:(MVSocketConnection *) sock didConnectToHost:(NSString *) host port:(uint16_t) port {
 	_error = nil;
 
 	__strong __typeof__((_delegate)) delegate = _delegate;
@@ -124,11 +124,8 @@ NS_ASSUME_NONNULL_BEGIN
 	[self _readNextMessage];
 }
 
-- (void) socket:(GCDAsyncSocket *) sock willDisconnectWithError:(NSError *) error {
+- (void) socketConnection:(MVSocketConnection *) sock didDisconnectWithError:(nullable NSError *) error {
 	_error = error;
-}
-
-- (void) socketDidDisconnect:(GCDAsyncSocket *) sock {
 	_socket = nil;
 
 	__strong __typeof__((_delegate)) delegate = _delegate;
@@ -139,7 +136,7 @@ NS_ASSUME_NONNULL_BEGIN
 	});
 }
 
-- (void) socket:(GCDAsyncSocket *) sock didWriteDataWithTag:(long) tag {
+- (void) socketConnection:(MVSocketConnection *) sock didWriteDataWithTag:(long) tag {
 	if (tag < 0)
 		[self disconnect];
 }
@@ -152,7 +149,7 @@ static inline NSString *newStringWithBytes(const char *bytes, NSUInteger length)
 	return nil;
 }
 
-- (void) socket:(GCDAsyncSocket *) sock didReadData:(NSData *) data withTag:(long) tag {
+- (void) socketConnection:(MVSocketConnection *) sock didReadData:(NSData *) data withTag:(long) tag {
 	const char *line = (const char *)data.bytes;
 	NSUInteger len = data.length;
 	const char *end = line + len - 2; // minus the line endings
