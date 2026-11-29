@@ -562,7 +562,7 @@ NSString *JVStyleVariantChangedNotification = @"JVStyleVariantChangedNotificatio
 	@synchronized( self ) {
 		if( _XSLStyle ) xsltFreeStylesheet( _XSLStyle );
 		_XSLStyle = ( [[location absoluteString] length] ? xsltParseStylesheetFile( (const xmlChar *)[[location absoluteString] fileSystemRepresentation] ) : NULL );
-		if( _XSLStyle ) ((xsltStylesheetPtr) _XSLStyle) -> indent = 0; // this is done because our whitespace escaping causes problems otherwise
+		if( _XSLStyle ) _XSLStyle -> indent = 0; // this is done because our whitespace escaping causes problems otherwise
 	}
 }
 

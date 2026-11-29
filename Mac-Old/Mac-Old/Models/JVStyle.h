@@ -16,7 +16,7 @@ COLLOQUY_EXPORT
 	NSArray *_styleOptions;
 	NSArray *_variants;
 	NSArray *_userVariants;
-	void *_XSLStyle; /* xsltStylesheet */
+	struct _xsltStylesheet *_XSLStyle;
 }
 + (void) scanForStyles;
 + (NSSet *) styles;

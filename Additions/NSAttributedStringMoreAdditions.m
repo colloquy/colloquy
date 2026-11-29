@@ -271,7 +271,7 @@ static NSMutableAttributedString *parseXHTMLTreeNode( xmlNode *node, NSDictionar
 #pragma mark -
 
 @implementation NSAttributedString (NSAttributedStringXMLAdditions)
-+ (id) attributedStringWithXHTMLTree:(void *) node baseURL:(NSURL *) base defaultAttributes:(NSDictionary *) attributes {
++ (id) attributedStringWithXHTMLTree:(xmlNode *) node baseURL:(NSURL *) base defaultAttributes:(NSDictionary *) attributes {
 	return [[self alloc] initWithXHTMLTree:node baseURL:base defaultAttributes:attributes];
 }
 
@@ -279,11 +279,11 @@ static NSMutableAttributedString *parseXHTMLTreeNode( xmlNode *node, NSDictionar
 	return [[self alloc] initWithXHTMLFragment:fragment baseURL:base defaultAttributes:attributes];
 }
 
-- (id) initWithXHTMLTree:(void *) node baseURL:(NSURL *) base defaultAttributes:(NSDictionary *) attributes {
+- (id) initWithXHTMLTree:(xmlNode *) node baseURL:(NSURL *) base defaultAttributes:(NSDictionary *) attributes {
 	NSMutableDictionary *attrs = (attributes != nil ? [attributes mutableCopy] : [NSMutableDictionary dictionary]);
 	if( ! [attrs objectForKey:NSFontAttributeName] )
 		[attrs setObject:[NSFont userFontOfSize:12.] forKey:NSFontAttributeName];
-	id ret = parseXHTMLTreeNode( (xmlNode *) node, attrs, base, YES );
+	id ret = parseXHTMLTreeNode( node, attrs, base, YES );
 	return [self initWithAttributedString:ret];
 }
 

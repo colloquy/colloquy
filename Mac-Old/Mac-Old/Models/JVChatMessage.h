@@ -35,7 +35,7 @@ typedef NS_ENUM(OSType, JVChatMessageType) {
 	BOOL _senderLoaded;
 	NSMutableDictionary *_attributes;
 }
-- (/* xmlNode */ void *) node;
+- (struct _xmlNode *) node;
 
 - (NSDate *) date;
 

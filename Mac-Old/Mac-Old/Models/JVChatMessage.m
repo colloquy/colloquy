@@ -121,7 +121,7 @@
 
 #pragma mark -
 
-- (void *) node {
+- (xmlNode *) node {
 	if( ! _node ) {
 		NSDictionary *options = [NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithBool:YES], @"IgnoreFonts", [NSNumber numberWithBool:YES], @"IgnoreFontSizes", nil];
 		NSString *htmlMessage = ( [self body] ? [[self body] HTMLFormatWithOptions:options] : @"" );
