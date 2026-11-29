@@ -205,6 +205,8 @@
 
 	for( JVChatTabItem *tab in [tabView tabViewItems] )
 		[_views addObject:[tab chatViewController]];
+
+	[self _persistViewOrder];
 }
 
 - (void) customTabView:(AICustomTabsView *) view closeTabViewItem:(NSTabViewItem *) tabViewItem {
@@ -248,6 +250,8 @@
 
 		if( index > 0 ) [newWindowController insertChatViewController:chatController atIndex:index];
 		else [newWindowController addChatViewController:chatController];
+
+		[newWindowController _persistViewOrder];
 	}
 
 	[self _supressTabBarHiding:NO];

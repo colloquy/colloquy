@@ -194,15 +194,6 @@ NSString *JVChatViewPboardType = @"Colloquy Chat View v1.0 pasteboard type";
 	return [_settings objectForKey:key];
 }
 
-- (void) _persistViewOrder {
-	NSMutableArray *order = [NSMutableArray arrayWithCapacity:[_views count]];
-	for( id <JVChatViewController> controller in _views ) {
-		NSString *identifier = [controller identifier];
-		if( [identifier length] ) [order addObject:identifier];
-	}
-	[self setPreference:order forKey:@"ChatViewOrder"];
-}
-
 #pragma mark -
 
 - (void) showWindow:(id) sender {
@@ -962,6 +953,12 @@ NSString *JVChatViewPboardType = @"Colloquy Chat View v1.0 pasteboard type";
 			[[dragedController windowController] removeChatViewController:dragedController];
 		}
 
+		// A drop on the list itself moves the view to the end. With manual order,
+		// addChatViewController: would put it back at its saved position.
+		NSInteger organizationType = [[NSUserDefaults standardUserDefaults] integerForKey:@"JVChatViewOrganizationType"];
+		if( index == NSOutlineViewDropOnItemIndex && organizationType == JVChatViewOrganizationTypeDefault )
+			index = [_views count];
+
 		if( index == NSOutlineViewDropOnItemIndex )
 			[[dragedController windowController] addChatViewController:dragedController];
 		else [self insertChatViewController:dragedController atIndex:index];
@@ -1170,6 +1167,27 @@ NSString *JVChatViewPboardType = @"Colloquy Chat View v1.0 pasteboard type";
 		[self performSelector:@selector( openViewsDrawer: ) withObject:nil afterDelay:0.0];
 
 	_usesSmallIcons = [[self preferenceForKey:@"small drawer icons"] boolValue];
+}
+
+- (void) _persistViewOrder {
+	NSMutableArray *order = [NSMutableArray arrayWithCapacity:[_views count]];
+	for( id <JVChatViewController> controller in _views ) {
+		NSString *identifier = [controller identifier];
+		if( [identifier length] ) [order addObject:identifier];
+	}
+
+	// A saved view that is not open now keeps its place after the view it followed.
+	NSArray *savedOrder = [self preferenceForKey:@"ChatViewOrder"];
+	if( [savedOrder isKindOfClass:[NSArray class]] ) {
+		NSUInteger insertIndex = 0;
+		for( NSString *identifier in savedOrder ) {
+			NSUInteger index = [order indexOfObject:identifier];
+			if( index == NSNotFound ) [order insertObject:identifier atIndex:insertIndex++];
+			else insertIndex = index + 1;
+		}
+	}
+
+	[self setPreference:order forKey:@"ChatViewOrder"];
 }
 
 - (void) _saveWindowFrame {
