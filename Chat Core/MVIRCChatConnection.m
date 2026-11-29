@@ -32,6 +32,8 @@
 #import <CFNetwork/CFNetwork.h>
 #endif
 
+#import <netdb.h>
+
 NS_ASSUME_NONNULL_BEGIN
 
 #define JVQueueWaitBeforeConnected 120.
@@ -905,7 +907,7 @@ NSString *const MVIRCChatConnectionZNCPluginPlaybackFeature = @"MVIRCChatConnect
 	_failedNicknameCount = 1;
 	_nicknameShortened = NO;
 
-	NSString *server = (_bouncer != MVChatConnectionNoBouncer && _bouncerServer.length ? _bouncerServer : _server);
+	NSString *server = [self _connectionHost];
 	unsigned short serverPort = (_bouncer != MVChatConnectionNoBouncer ? (_bouncerServerPort ? _bouncerServerPort : 6667) : _serverPort);
 
 	if( ! [_chatConnection connectToHost:server onPort:serverPort error:NULL] )
@@ -1928,11 +1930,30 @@ parsingFinished: { // make a scope for this
 
 #pragma mark -
 
+- (NSString *) _connectionHost {
+	return (_bouncer != MVChatConnectionNoBouncer && _bouncerServer.length ? _bouncerServer : _server);
+}
+
+static BOOL isIPAddress( NSString *host ) {
+	struct addrinfo hints = { .ai_flags = AI_NUMERICHOST };
+	struct addrinfo *address = NULL;
+	if( getaddrinfo( host.UTF8String, NULL, &hints, &address ) ) return NO;
+	freeaddrinfo( address );
+	return YES;
+}
+
 - (void) _startTLS {
 	NSMutableDictionary *settings = [NSMutableDictionary dictionary];
 	settings[GCDAsyncSocketSSLSessionOptionSendOneByteRecord] = @(0);
 	settings[GCDAsyncSocketSSLSessionOptionFalseStart] = @(0);
 	settings[GCDAsyncSocketManuallyEvaluateTrust] = @(1);
+
+	// The peer name is sent as the TLS server name (SNI), which must be an ASCII DNS name with no final dot.
+	// The trust evaluation also compares the certificate with it.
+	NSString *host = [self _connectionHost];
+	if( [host hasSuffix:@"."] ) host = [host substringToIndex:( host.length - 1 )];
+	if( host.length && [host canBeConvertedToEncoding:NSASCIIStringEncoding] && ! isIPAddress( host ) )
+		settings[GCDAsyncSocketSSLPeerName] = host;
 
 	[_chatConnection startTLS:settings];
 }
