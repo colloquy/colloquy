@@ -178,6 +178,12 @@ static NSIndexPath * __nullable indexPathForChatController(id <CQChatViewControl
 	if (!controller)
 		return nil;
 
+#if ENABLE(FILE_TRANSFERS)
+	// file transfer controllers don't have a connection, and there aren't any rows for file transfers
+	if ([controller isKindOfClass:[CQFileTransferController class]])
+		return nil;
+#endif
+
 	MVChatConnection *connection = controller.connection;
 	NSUInteger sectionIndex = [[CQChatOrderingController defaultController] sectionIndexForConnection:connection];
 	if (isEditing)
@@ -305,6 +311,13 @@ static NSIndexPath *indexPathForFileTransferController(CQFileTransferController 
 
 - (void) _addedChatViewController:(NSNotification *) notification {
 	id <CQChatViewController> controller = notification.userInfo[@"controller"];
+
+#if ENABLE(FILE_TRANSFERS)
+	// file transfer controllers aren't chat view controllers; no row, and don't show them as a chat
+	if ([controller isKindOfClass:[CQFileTransferController class]])
+		return;
+#endif
+
 	[self chatViewControllerAdded:controller];
 
 	if (![CQChatController defaultController].visibleChatController)
