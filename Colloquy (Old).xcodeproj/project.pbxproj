@@ -1759,7 +1759,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "cp -R \"$CONFIGURATION_BUILD_DIR/AppleScript Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/F-Script Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/JavaScript Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/Python Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/Standard Commands.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"";
+			shellScript = "cp -R \"$CONFIGURATION_BUILD_DIR/AppleScript Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/JavaScript Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/Python Support.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"\ncp -R \"$CONFIGURATION_BUILD_DIR/Standard Commands.plugin\" \"$CONFIGURATION_BUILD_DIR/Colloquy.app/Contents/PlugIns/\"";
 		};
 /* End PBXShellScriptBuildPhase section */
 
