@@ -324,16 +324,19 @@ static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint
 
 	_portMapping = NULL;
 
-	// The reference must be deallocated on the queue it is scheduled on. This is synchronous
-	// because MVPortMappingReply holds an unretained pointer to self.
-	dispatch_sync( _connectionDelegateQueue, ^{
+	// has to be deallocated on the queue it is scheduled on. don't wait for that queue, since a socket
+	// callback on it may be waiting for the connection thread (which is what calls this)
+	// MVPortMappingReply holds an unretained pointer to self, so keep self around until the reference is gone
+	dispatch_async( _connectionDelegateQueue, ^{
 		DNSServiceRefDeallocate( portMapping );
+		(void) self;
 	} );
 }
 
 - (void) _portMappingRepliedWithExternalPort:(unsigned short) port {
 	// The mapping can reply again when the network changes, but the peer is told the port only once.
-	if( _portMappingReplied ) return;
+	// replies can still come in after _stopPortMapping, before the reference is deallocated
+	if( ! _portMapping || _portMappingReplied ) return;
 
 	_portMappingReplied = YES;
 
