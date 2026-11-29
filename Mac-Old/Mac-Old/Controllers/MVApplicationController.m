@@ -491,8 +491,29 @@ static BOOL applicationIsTerminating = NO;
 		[[CQKeychain standardKeychain] setPassword:@"1" forServer:@"MVAskOnInvalidCertificates" area:@"MVSecurePrefs"];
 }
 
+- (void) showApplicationIconInDockTile {
+	// macOS 26 and later draw a gray rounded rectangle behind a Dock icon that does not fill
+	// the standard icon shape. The Dock draws the content view of a Dock tile as it is.
+	if( @available(macOS 26.0, *) ) {
+		NSString *iconFile = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleIconFile"];
+		NSURL *iconURL = [[NSBundle mainBundle] URLForResource:[iconFile stringByDeletingPathExtension] withExtension:@"icns"];
+		NSImage *icon = ( iconURL ? [[NSImage alloc] initWithContentsOfURL:iconURL] : nil );
+		if( ! icon ) return;
+
+		NSDockTile *dockTile = [NSApp dockTile];
+		NSImageView *iconView = [[NSImageView alloc] initWithFrame:NSMakeRect( 0., 0., dockTile.size.width, dockTile.size.height )];
+		iconView.image = icon;
+		iconView.imageScaling = NSImageScaleProportionallyUpOrDown;
+
+		dockTile.contentView = iconView;
+		[dockTile display];
+	}
+}
+
 - (void) applicationDidFinishLaunching:(NSNotification *) notification {
 	_launchDate = [[NSDate alloc] init];
+
+	[self showApplicationIconInDockTile];
 
 	if( [[NSUserDefaults standardUserDefaults] boolForKey:@"JVEnableAutomaticSoftwareUpdateCheck"] && NSAppKitVersionNumber >= NSAppKitVersionNumber10_4 ) {
 		_updater = [[SUUpdater alloc] init];
