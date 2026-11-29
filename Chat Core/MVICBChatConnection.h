@@ -36,7 +36,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@class GCDAsyncSocket;
+@class MVSocketConnection;
 @class MVICBChatRoom;
 
 @interface MVICBChatConnection : MVChatConnection {
@@ -50,7 +50,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 	MVICBChatRoom *_room;
 
-	GCDAsyncSocket *_chatConnection;
+	MVSocketConnection *_chatConnection;
     dispatch_queue_t _connectionDelegateQueue;
 	NSThread *_connectionThread;
 	NSConditionLock *_threadWaitLock;

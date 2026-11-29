@@ -37,8 +37,7 @@
 #import <stdarg.h>
 #import <Foundation/Foundation.h>
 
-@import CocoaAsyncSocket;
-
+#import "MVSocketConnection.h"
 #import "MVChatConnectionPrivate.h"
 #import "MVChatRoomPrivate.h"
 #import "MVChatUserPrivate.h"
@@ -74,7 +73,7 @@ static BOOL hasSubstring( NSString *str, NSString *substr, NSRange *r ) {
 
 #pragma mark -
 
-@interface MVICBChatConnection () <GCDAsyncSocketDelegate>
+@interface MVICBChatConnection () <MVSocketConnectionDelegate>
 @end
 
 @interface MVICBChatConnection (MVICBChatConnectionPrivate)
@@ -427,12 +426,10 @@ static BOOL hasSubstring( NSString *str, NSString *substr, NSRange *r ) {
 	[_chatConnection disconnect];
 	[_chatConnection release];
 
-	_chatConnection = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:_connectionDelegateQueue socketQueue:_connectionDelegateQueue];
+	_chatConnection = [[MVSocketConnection alloc] initWithDelegate:self delegateQueue:_connectionDelegateQueue];
 
-	if( ! [_chatConnection connectToHost:[self server]
-	                       onPort:[self serverPort]
-						   error:NULL] )
-		[self _didNotConnect];
+	// failed connections are reported through socketConnection:didDisconnectWithError:
+	[_chatConnection connectToHost:[self server] onPort:[self serverPort] secure:NO];
 }
 
 #pragma mark Outgoing queue management
@@ -517,15 +514,15 @@ static BOOL hasSubstring( NSString *str, NSString *substr, NSRange *r ) {
 	[data release];
 }
 
-#pragma mark AsyncSocket notifications
+#pragma mark Socket connection notifications
 
-- (void) socket:(GCDAsyncSocket *) sock
-         didConnectToHost:(NSString *) host port:(UInt16) port {
+- (void) socketConnection:(MVSocketConnection *) sock
+         didConnectToHost:(NSString *) host port:(uint16_t) port {
 	[self ctsLoginPacket];
 	[self _readNextMessageFromServer];
 }
 
-- (void) socket:(GCDAsyncSocket *) sock
+- (void) socketConnection:(MVSocketConnection *) sock
          didReadData:(NSData *) data withTag:(long) tag {
 	if( tag == 0 ) {
 		NSAssert( data.length == 1, @"read mismatch" );
@@ -543,8 +540,8 @@ static BOOL hasSubstring( NSString *str, NSString *substr, NSRange *r ) {
 	}
 }
 
-- (void)socketDidDisconnect:(GCDAsyncSocket *)sock
-                  withError:(nullable NSError *)err {
+- (void) socketConnection:(MVSocketConnection *) sock
+         didDisconnectWithError:(nullable NSError *) error {
 	[self _didDisconnect];
 }
 
