@@ -748,6 +748,11 @@ NSString *JVStyleViewDidChangeStylesNotification = @"JVStyleViewDidChangeStylesN
 		return;
 	}
 
+	// WebKit keeps its scroll anchor while the view is out of a window. It then moves the
+	// transcript back to that anchor after each scrollToBottom.
+	[[[_domDocument documentElement] style] setProperty:@"overflow-anchor" value:@"none" priority:@""];
+	[[[_domDocument body] style] setProperty:@"overflow-anchor" value:@"none" priority:@""];
+
 	[self _checkForTransparantStyle];
 
 	[self setPreferencesIdentifier:[[self style] identifier]];

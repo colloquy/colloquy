@@ -116,7 +116,6 @@ NSString *JVChatEventMessageWasProcessedNotification = @"JVChatEventMessageWasPr
 		[(MVApplicationController *)[NSApp delegate] updateDockTile];
 		_cantSendMessages = NO;
 		_isActive = NO;
-		_scrollerIsAtBottom = YES;
 		_forceSplitViewPosition = YES;
 		_historyIndex = 0;
 
@@ -435,12 +434,6 @@ NSString *JVChatEventMessageWasProcessedNotification = @"JVChatEventMessageWasPr
 
 #pragma mark -
 
-- (void) willUnselect {
-	// Cache while the view is still in the window; once swapped out, offsetHeight
-	// becomes 0 and scrolledNearBottom falsely reports "not at bottom".
-	_scrollerIsAtBottom = [display scrolledNearBottom];
-}
-
 - (void) didUnselect {
 	_newMessageCount = 0;
 	_newHighlightMessageCount = 0;
@@ -456,15 +449,9 @@ NSString *JVChatEventMessageWasProcessedNotification = @"JVChatEventMessageWasPr
 }
 
 - (void) didSelect {
-	// Preserve stick-to-bottom across textDidChange:, which re-queries geometry and
-	// would otherwise clear the flag after background messages grew the transcript.
-	BOOL stickToBottom = _scrollerIsAtBottom;
-
 	if( ! [[NSUserDefaults standardUserDefaults] boolForKey:@"JVChatInputAutoResizes"] ) {
 		[(JVSplitView *)[[[send superview] superview] superview] setPositionUsingName:@"JVChatSplitViewPosition"];
 	} else [self textDidChange:nil];
-
-	_scrollerIsAtBottom = stickToBottom;
 
 	_newMessageCount = 0;
 	_newHighlightMessageCount = 0;
@@ -475,9 +462,6 @@ NSString *JVChatEventMessageWasProcessedNotification = @"JVChatEventMessageWasPr
 
 	[_windowController reloadListItem:self andChildren:NO];
 	[[[self view] window] makeFirstResponder:send];
-
-	if( stickToBottom )
-		[display scrollToBottom];
 
 	for (NSDictionary<NSString *, id> *alertDict in _waitingAlerts) {
 		NSString *alertKey = @"alert";
