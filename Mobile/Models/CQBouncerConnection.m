@@ -358,10 +358,7 @@ end:
 
 - (void) _readNextMessage {
 	// IRC messages end in \x0D\x0A, but some non-compliant servers only use \x0A during the connecting phase
-	static NSData *delimiter = nil;
-	if (!delimiter) delimiter = [[NSData alloc] initWithBytes:"\x0A" length:1];
-
-	[_socket readDataToData:delimiter withTimeout:-1. tag:0];
+	[_socket readDataToData:[MVSocketConnection LFData] withTimeout:-1. tag:0];
 }
 @end
 
