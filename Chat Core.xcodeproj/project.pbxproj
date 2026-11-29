@@ -18,6 +18,7 @@
 		19FEA376250EEE1D00892D71 /* NSNotificationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C7B83CA0668D765004F1EFE /* NSNotificationAdditions.m */; };
 		19FEA377250EEE1D00892D71 /* NSDataAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CF4E5100698E9E900986498 /* NSDataAdditions.m */; };
 		19FEA378250EEE1D00892D71 /* MVIRCChatConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C5A1A2306F8F4A000A51F10 /* MVIRCChatConnection.m */; };
+		4CE2508037C3F01AC96E4A25 /* MVSocketConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 3B0D943A2D7BA510E5DC6365 /* MVSocketConnection.m */; };
 		19FEA379250EEE1D00892D71 /* MVIRCFileTransfer.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C74433B06FE3AB3009AA696 /* MVIRCFileTransfer.m */; };
 		19FEA37A250EEE1D00892D71 /* MVChatRoom.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C5CC07B06FFCB0B0006C5B1 /* MVChatRoom.m */; };
 		19FEA37B250EEE1D00892D71 /* MVChatUser.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C5CBF3406FF986E0006C5B1 /* MVChatUser.m */; };
@@ -70,6 +71,7 @@
 		19FEA3BD250EEE1D00892D71 /* MVXMPPChatRoom.h in Headers */ = {isa = PBXBuildFile; fileRef = DD47412E0BD35A2E00D93AB9 /* MVXMPPChatRoom.h */; };
 		19FEA3BE250EEE1D00892D71 /* MVXMPPChatConnection.h in Headers */ = {isa = PBXBuildFile; fileRef = DDF64CE30BD29E41009E8FF6 /* MVXMPPChatConnection.h */; };
 		19FEA3C3250EEE1D00892D71 /* MVIRCChatConnection.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C5A1A2206F8F4A000A51F10 /* MVIRCChatConnection.h */; };
+		439063B90A16FF04D72002E6 /* MVSocketConnection.h in Headers */ = {isa = PBXBuildFile; fileRef = 70BDCC5AEA240ABF25A26B74 /* MVSocketConnection.h */; };
 		19FEA3C4250EEE1D00892D71 /* MVIRCChatRoom.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C914D330706148800CBA5F1 /* MVIRCChatRoom.h */; };
 		19FEA3C5250EEE1D00892D71 /* MVIRCChatUser.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C914B130705BFE100CBA5F1 /* MVIRCChatUser.h */; };
 		19FEA3C6250EEE1D00892D71 /* MVIRCFileTransfer.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C74433A06FE3AB3009AA696 /* MVIRCFileTransfer.h */; };
@@ -88,6 +90,7 @@
 		1C3D55C205A4DC1E00F25F5E /* NSMethodSignatureAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C3D55C005A4DC1E00F25F5E /* NSMethodSignatureAdditions.m */; };
 		1C51B483052DE0CB00BB459B /* NSAttributedStringAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = F5E98622018B412B01EE70DE /* NSAttributedStringAdditions.m */; };
 		1C5A1A2506F8F4A000A51F10 /* MVIRCChatConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C5A1A2306F8F4A000A51F10 /* MVIRCChatConnection.m */; };
+		049D3B7481786EE6EAB68B02 /* MVSocketConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 3B0D943A2D7BA510E5DC6365 /* MVSocketConnection.m */; };
 		1C5A491E0B50B7C000BC8CAD /* MVDirectChatConnection.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C9C13370B50A7AC005F9F28 /* MVDirectChatConnection.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1C63E9ED086E59D700A40DD4 /* ChatCore.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C63E9EC086E59D700A40DD4 /* ChatCore.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1C668DBA07BF9C4C008400F7 /* NSScannerAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C668DB807BF9C4C008400F7 /* NSScannerAdditions.m */; };
@@ -159,6 +162,7 @@
 		DD0A30270BD881620054443A /* MVSILCChatUser.h in Headers */ = {isa = PBXBuildFile; fileRef = 1CF6B4980710894D008ABEFA /* MVSILCChatUser.h */; };
 		DD0A30280BD881630054443A /* MVSILCFileTransfer.h in Headers */ = {isa = PBXBuildFile; fileRef = 431261C0072EE37A00720AD1 /* MVSILCFileTransfer.h */; };
 		DD0A30290BD881650054443A /* MVIRCChatConnection.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C5A1A2206F8F4A000A51F10 /* MVIRCChatConnection.h */; };
+		B16D4FA911417C86269CF67F /* MVSocketConnection.h in Headers */ = {isa = PBXBuildFile; fileRef = 70BDCC5AEA240ABF25A26B74 /* MVSocketConnection.h */; };
 		DD0A302A0BD881650054443A /* MVIRCChatRoom.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C914D330706148800CBA5F1 /* MVIRCChatRoom.h */; };
 		DD0A302B0BD881660054443A /* MVIRCChatUser.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C914B130705BFE100CBA5F1 /* MVIRCChatUser.h */; };
 		DD0A302C0BD881670054443A /* MVIRCFileTransfer.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C74433A06FE3AB3009AA696 /* MVIRCFileTransfer.h */; };
@@ -187,7 +191,9 @@
 		1C51B48A052DE0CB00BB459B /* Info-ChatCore.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info-ChatCore.plist"; path = "Chat Core/Resources/Info-ChatCore.plist"; sourceTree = SOURCE_ROOT; };
 		1C51B48B052DE0CB00BB459B /* ChatCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = ChatCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		1C5A1A2206F8F4A000A51F10 /* MVIRCChatConnection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MVIRCChatConnection.h; path = "Chat Core/MVIRCChatConnection.h"; sourceTree = "<group>"; };
+		70BDCC5AEA240ABF25A26B74 /* MVSocketConnection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MVSocketConnection.h; path = "Chat Core/MVSocketConnection.h"; sourceTree = "<group>"; };
 		1C5A1A2306F8F4A000A51F10 /* MVIRCChatConnection.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MVIRCChatConnection.m; path = "Chat Core/MVIRCChatConnection.m"; sourceTree = "<group>"; };
+		3B0D943A2D7BA510E5DC6365 /* MVSocketConnection.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MVSocketConnection.m; path = "Chat Core/MVSocketConnection.m"; sourceTree = "<group>"; };
 		1C5A230706FA4F2700A51F10 /* MVSILCChatConnection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MVSILCChatConnection.h; path = "Chat Core/MVSILCChatConnection.h"; sourceTree = "<group>"; };
 		1C5A230806FA4F2700A51F10 /* MVSILCChatConnection.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MVSILCChatConnection.m; path = "Chat Core/MVSILCChatConnection.m"; sourceTree = "<group>"; };
 		1C5CBF3306FF986E0006C5B1 /* MVChatUser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MVChatUser.h; path = "Chat Core/MVChatUser.h"; sourceTree = "<group>"; };
@@ -337,7 +343,9 @@
 			isa = PBXGroup;
 			children = (
 				1C5A1A2306F8F4A000A51F10 /* MVIRCChatConnection.m */,
+				3B0D943A2D7BA510E5DC6365 /* MVSocketConnection.m */,
 				1C5A1A2206F8F4A000A51F10 /* MVIRCChatConnection.h */,
+				70BDCC5AEA240ABF25A26B74 /* MVSocketConnection.h */,
 				1C914D340706148800CBA5F1 /* MVIRCChatRoom.m */,
 				1C914D330706148800CBA5F1 /* MVIRCChatRoom.h */,
 				1C914B140705BFE100CBA5F1 /* MVIRCChatUser.m */,
@@ -580,6 +588,7 @@
 				19FEA3BD250EEE1D00892D71 /* MVXMPPChatRoom.h in Headers */,
 				19FEA3BE250EEE1D00892D71 /* MVXMPPChatConnection.h in Headers */,
 				19FEA3C3250EEE1D00892D71 /* MVIRCChatConnection.h in Headers */,
+				439063B90A16FF04D72002E6 /* MVSocketConnection.h in Headers */,
 				19FEA3C4250EEE1D00892D71 /* MVIRCChatRoom.h in Headers */,
 				19FEA3C5250EEE1D00892D71 /* MVIRCChatUser.h in Headers */,
 				19FEA3C6250EEE1D00892D71 /* MVIRCFileTransfer.h in Headers */,
@@ -634,6 +643,7 @@
 				DD0A30270BD881620054443A /* MVSILCChatUser.h in Headers */,
 				DD0A30280BD881630054443A /* MVSILCFileTransfer.h in Headers */,
 				DD0A30290BD881650054443A /* MVIRCChatConnection.h in Headers */,
+				B16D4FA911417C86269CF67F /* MVSocketConnection.h in Headers */,
 				DD0A302A0BD881650054443A /* MVIRCChatRoom.h in Headers */,
 				DD0A302B0BD881660054443A /* MVIRCChatUser.h in Headers */,
 				DD0A302C0BD881670054443A /* MVIRCFileTransfer.h in Headers */,
@@ -779,6 +789,7 @@
 				19FEA376250EEE1D00892D71 /* NSNotificationAdditions.m in Sources */,
 				19FEA377250EEE1D00892D71 /* NSDataAdditions.m in Sources */,
 				19FEA378250EEE1D00892D71 /* MVIRCChatConnection.m in Sources */,
+				4CE2508037C3F01AC96E4A25 /* MVSocketConnection.m in Sources */,
 				19FEA379250EEE1D00892D71 /* MVIRCFileTransfer.m in Sources */,
 				19FEA37A250EEE1D00892D71 /* MVChatRoom.m in Sources */,
 				19FEA37B250EEE1D00892D71 /* MVChatUser.m in Sources */,
@@ -818,6 +829,7 @@
 				1C7B83CC0668D765004F1EFE /* NSNotificationAdditions.m in Sources */,
 				1CF4E5120698E9E900986498 /* NSDataAdditions.m in Sources */,
 				1C5A1A2506F8F4A000A51F10 /* MVIRCChatConnection.m in Sources */,
+				049D3B7481786EE6EAB68B02 /* MVSocketConnection.m in Sources */,
 				1C74433D06FE3AB3009AA696 /* MVIRCFileTransfer.m in Sources */,
 				1C913FA30704FE7D00CBA5F1 /* MVChatRoom.m in Sources */,
 				1C91405D07051A9100CBA5F1 /* MVChatUser.m in Sources */,

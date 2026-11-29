@@ -7,7 +7,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@class GCDAsyncSocket;
+@class MVSocketConnection;
 @class MVChatUser;
 
 extern NSString *const MVIRCChatConnectionZNCEchoMessageFeature;
@@ -21,7 +21,7 @@ extern NSString *const MVIRCChatConnectionZNCPluginPlaybackFeature;
 #pragma mark -
 
 @interface MVChatConnection (MVIRCChatConnectionPrivate)
-@property (readonly, strong) GCDAsyncSocket *_chatConnection;
+@property (readonly, strong) MVSocketConnection *_chatConnection;
 @property (nonatomic, copy, nonnull) NSString *username;
 @property (nonatomic, copy, nonnull) NSString *nickname;
 

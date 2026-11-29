@@ -1,6 +1,6 @@
 #import "MVChatConnection.h"
 
-@import CocoaAsyncSocket;
+#import "MVSocketConnection.h"
 
 #import "MVChatConnectionPrivate.h"
 #import "MVChatRoom.h"

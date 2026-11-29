@@ -63,6 +63,7 @@
 		1C6F6930113C180000514C0C /* CQFileTransferController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9703B21A0F2C0D0E00E623DF /* CQFileTransferController.m */; };
 		1C6F6931113C181600514C0C /* CQFileTransferTableCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 97F85EBD0F2713CA008486E1 /* CQFileTransferTableCell.m */; };
 		1C716EDB13100F220088C737 /* MVIRCChatConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C716ECC13100F220088C737 /* MVIRCChatConnection.m */; };
+		5F31FE2929C5D28DF89186D1 /* MVSocketConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = DEC72F4E61EE3B1C5C9BD13F /* MVSocketConnection.m */; };
 		1C716EDC13100F220088C737 /* MVIRCChatRoom.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C716ECE13100F220088C737 /* MVIRCChatRoom.m */; };
 		1C716EDD13100F220088C737 /* MVIRCChatUser.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C716ED013100F220088C737 /* MVIRCChatUser.m */; };
 		1C716EDE13100F220088C737 /* MVIRCFileTransfer.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C716ED213100F220088C737 /* MVIRCFileTransfer.m */; };
@@ -288,7 +289,9 @@
 		1C716ECA13100F220088C737 /* MVFileTransfer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MVFileTransfer.h; sourceTree = "<group>"; };
 		1C716ECB13100F220088C737 /* MVFileTransferPrivate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MVFileTransferPrivate.h; sourceTree = "<group>"; };
 		1C716ECC13100F220088C737 /* MVIRCChatConnection.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MVIRCChatConnection.m; sourceTree = "<group>"; };
+		DEC72F4E61EE3B1C5C9BD13F /* MVSocketConnection.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MVSocketConnection.m; sourceTree = "<group>"; };
 		1C716ECD13100F220088C737 /* MVIRCChatConnection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MVIRCChatConnection.h; sourceTree = "<group>"; };
+		D4969D8B61387F5E3095CE4D /* MVSocketConnection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MVSocketConnection.h; sourceTree = "<group>"; };
 		1C716ECE13100F220088C737 /* MVIRCChatRoom.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MVIRCChatRoom.m; sourceTree = "<group>"; };
 		1C716ECF13100F220088C737 /* MVIRCChatRoom.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MVIRCChatRoom.h; sourceTree = "<group>"; };
 		1C716ED013100F220088C737 /* MVIRCChatUser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MVIRCChatUser.m; sourceTree = "<group>"; };
@@ -790,7 +793,9 @@
 			isa = PBXGroup;
 			children = (
 				1C716ECC13100F220088C737 /* MVIRCChatConnection.m */,
+				DEC72F4E61EE3B1C5C9BD13F /* MVSocketConnection.m */,
 				1C716ECD13100F220088C737 /* MVIRCChatConnection.h */,
+				D4969D8B61387F5E3095CE4D /* MVSocketConnection.h */,
 				1C716ECE13100F220088C737 /* MVIRCChatRoom.m */,
 				1C716ECF13100F220088C737 /* MVIRCChatRoom.h */,
 				1C716ED013100F220088C737 /* MVIRCChatUser.m */,
@@ -1310,6 +1315,7 @@
 				891E84D4123F0C8C00EC3C0F /* NSCharacterSetAdditions.m in Sources */,
 				B6AEBB441C58592400F7CF66 /* CQGiphyController.m in Sources */,
 				1C716EDB13100F220088C737 /* MVIRCChatConnection.m in Sources */,
+				5F31FE2929C5D28DF89186D1 /* MVSocketConnection.m in Sources */,
 				1C716EDC13100F220088C737 /* MVIRCChatRoom.m in Sources */,
 				1C716EDD13100F220088C737 /* MVIRCChatUser.m in Sources */,
 				1C716EDE13100F220088C737 /* MVIRCFileTransfer.m in Sources */,

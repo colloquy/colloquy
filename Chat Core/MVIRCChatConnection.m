@@ -1,7 +1,6 @@
 #import "MVIRCChatConnection.h"
 
-@import CocoaAsyncSocket;
-
+#import "MVSocketConnection.h"
 #import "MVIRCChatRoom.h"
 #import "MVIRCChatUser.h"
 #import "MVIRCFileTransfer.h"
@@ -31,8 +30,6 @@
 #if defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE
 #import <CFNetwork/CFNetwork.h>
 #endif
-
-#import <netdb.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -129,7 +126,7 @@ static const NSStringEncoding supportedEncodings[] = {
 	0
 };
 
-@interface MVIRCChatConnection () <GCDAsyncSocketDelegate>
+@interface MVIRCChatConnection () <MVSocketConnectionDelegate>
 @end
 
 // znc/self-message could have been better named; while it implies self-message semantics, the situations in which messages are echoed back differ:
@@ -320,7 +317,7 @@ NSString *const MVIRCChatConnectionZNCPluginPlaybackFeature = @"MVIRCChatConnect
 @end
 
 @implementation MVIRCChatConnection {
-	GCDAsyncSocket *_chatConnection;
+	MVSocketConnection *_chatConnection;
 	NSDate *_queueWait;
 	NSDate *_lastCommand;
 	NSMutableArray <NSData *> *_sendQueue;
@@ -886,15 +883,13 @@ NSString *const MVIRCChatConnectionZNCPluginPlaybackFeature = @"MVIRCChatConnect
 #pragma mark -
 
 @implementation MVIRCChatConnection (MVIRCChatConnectionPrivate)
-- (GCDAsyncSocket *) _chatConnection {
+- (MVSocketConnection *) _chatConnection {
 	return _chatConnection;
 }
 
 - (void) _connect {
 	id old = _chatConnection;
-	_chatConnection = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:_connectionQueue socketQueue:_connectionQueue];
-	_chatConnection.IPv6Enabled = YES;
-	_chatConnection.IPv4PreferredOverIPv6 = YES;
+	_chatConnection = [[MVSocketConnection alloc] initWithDelegate:self delegateQueue:_connectionQueue];
 	[old setDelegate:nil];
 	[old disconnect];
 
@@ -907,12 +902,15 @@ NSString *const MVIRCChatConnectionZNCPluginPlaybackFeature = @"MVIRCChatConnect
 	_failedNicknameCount = 1;
 	_nicknameShortened = NO;
 
-	NSString *server = [self _connectionHost];
+	NSString *server = (_bouncer != MVChatConnectionNoBouncer && _bouncerServer.length ? _bouncerServer : _server);
 	unsigned short serverPort = (_bouncer != MVChatConnectionNoBouncer ? (_bouncerServerPort ? _bouncerServerPort : 6667) : _serverPort);
 
-	if( ! [_chatConnection connectToHost:server onPort:serverPort error:NULL] )
-		[self performSelectorOnMainThread:@selector( _didNotConnect ) withObject:nil waitUntilDone:NO];
-	else [self _resetSendQueueInterval];
+	BOOL secure = _secure;
+	if( _bouncer == MVChatConnectionColloquyBouncer )
+		secure = NO; // This should always be YES in the future when the bouncer supports secure connections.
+
+	[_chatConnection connectToHost:server onPort:serverPort secure:secure];
+	[self _resetSendQueueInterval];
 }
 
 - (void) _reconnectForSTS {
@@ -950,7 +948,7 @@ NSString *const MVIRCChatConnectionZNCPluginPlaybackFeature = @"MVIRCChatConnect
 
 #pragma mark -
 
-- (void) socket:(GCDAsyncSocket *) socket didReceiveTrust:(SecTrustRef) trust completionHandler:(void (^)(BOOL shouldTrustPeer))completionHandler {
+- (void) socketConnection:(MVSocketConnection *) socket didReceiveTrust:(SecTrustRef) trust completionHandler:(void (^)(BOOL shouldTrustPeer))completionHandler {
 	if (!trust || !completionHandler)
 		return;
 
@@ -968,14 +966,14 @@ NSString *const MVIRCChatConnectionZNCPluginPlaybackFeature = @"MVIRCChatConnect
 	});
 }
 
-- (void) socketDidDisconnect:(GCDAsyncSocket *) sock withError:(nullable NSError *) error {
+- (void) socketConnection:(MVSocketConnection *) sock didDisconnectWithError:(nullable NSError *) error {
 	if( sock != _chatConnection ) return;
 
 	__strong id me = self;
 
 	MVSafeRetainAssign( _lastError, error );
 
-	GCDAsyncSocket *oldChatConnection = _chatConnection;
+	MVSocketConnection *oldChatConnection = _chatConnection;
 	_chatConnection = nil;
 	[oldChatConnection setDelegate:nil];
 
@@ -1025,7 +1023,7 @@ NSString *const MVIRCChatConnectionZNCPluginPlaybackFeature = @"MVIRCChatConnect
 	me = nil;
 }
 
-- (void) socket:(GCDAsyncSocket *) sock didConnectToHost:(NSString *) host port:(UInt16) port {
+- (void) socketConnection:(MVSocketConnection *) sock didConnectToHost:(NSString *) host port:(uint16_t) port {
 	//	if( [[self proxyServer] length] && [self proxyServerPort] ) {
 	//		if( _proxy == MVChatConnectionHTTPSProxy || _proxy == MVChatConnectionHTTPProxy ) {
 	//			NSMutableDictionary *settings = [[NSMutableDictionary alloc] init];
@@ -1060,19 +1058,7 @@ NSString *const MVIRCChatConnectionZNCPluginPlaybackFeature = @"MVIRCChatConnect
 	//		}
 	//	}
 
-	BOOL secure = _secure;
-	if( _bouncer == MVChatConnectionColloquyBouncer )
-		secure = NO; // This should always be YES in the future when the bouncer supports secure connections.
-
-	if( secure ) {
-//		[self sendRawMessageImmediatelyWithFormat:@"STARTTLS"];
-
-		self.connectedSecurely = YES;
-
-		[self _startTLS];
-    } else {
-        self.connectedSecurely = NO;
-    }
+	self.connectedSecurely = sock.secure;
 
 	NSString *password = _password;
 	NSString *username = ( _username.length ? _username : @"anonymous" );
@@ -1122,7 +1108,7 @@ NSString *const MVIRCChatConnectionZNCPluginPlaybackFeature = @"MVIRCChatConnect
 	[self _readNextMessageFromServer];
 }
 
-- (void) socket:(GCDAsyncSocket *) sock didReadData:(NSData *) data withTag:(long) tag {
+- (void) socketConnection:(MVSocketConnection *) sock didReadData:(NSData *) data withTag:(long) tag {
 	@autoreleasepool {
 		[self _processIncomingMessage:data fromServer:YES];
 
@@ -1388,7 +1374,7 @@ parsingFinished: { // make a scope for this
 
 - (void) _readNextMessageFromServer {
 	// IRC messages end in \x0D\x0A, but some non-compliant servers only use \x0A during the connecting phase
-	[_chatConnection readDataToData:[GCDAsyncSocket LFData] withTimeout:-1. tag:0];
+	[_chatConnection readDataToData:[MVSocketConnection LFData] withTimeout:-1. tag:0];
 }
 
 #pragma mark -
@@ -1929,34 +1915,6 @@ parsingFinished: { // make a scope for this
 }
 
 #pragma mark -
-
-- (NSString *) _connectionHost {
-	return (_bouncer != MVChatConnectionNoBouncer && _bouncerServer.length ? _bouncerServer : _server);
-}
-
-static BOOL isIPAddress( NSString *host ) {
-	struct addrinfo hints = { .ai_flags = AI_NUMERICHOST };
-	struct addrinfo *address = NULL;
-	if( getaddrinfo( host.UTF8String, NULL, &hints, &address ) ) return NO;
-	freeaddrinfo( address );
-	return YES;
-}
-
-- (void) _startTLS {
-	NSMutableDictionary *settings = [NSMutableDictionary dictionary];
-	settings[GCDAsyncSocketSSLSessionOptionSendOneByteRecord] = @(0);
-	settings[GCDAsyncSocketSSLSessionOptionFalseStart] = @(0);
-	settings[GCDAsyncSocketManuallyEvaluateTrust] = @(1);
-
-	// The peer name is sent as the TLS server name (SNI), which must be an ASCII DNS name with no final dot.
-	// The trust evaluation also compares the certificate with it.
-	NSString *host = [self _connectionHost];
-	if( [host hasSuffix:@"."] ) host = [host substringToIndex:( host.length - 1 )];
-	if( host.length && [host canBeConvertedToEncoding:NSASCIIStringEncoding] && ! isIPAddress( host ) )
-		settings[GCDAsyncSocketSSLPeerName] = host;
-
-	[_chatConnection startTLS:settings];
-}
 
 - (void) _handleConnect {
 	MVSafeRetainAssign( _queueWait, [NSDate dateWithTimeIntervalSinceNow:0.5] );
@@ -4568,11 +4526,7 @@ static BOOL isIPAddress( NSString *host ) {
 #pragma mark STARTTLS
 
 - (void) _handle670WithParameters:(NSArray *) parameters fromSender:(id) sender {
-	if( parameters.count == 2) { // STARTTLS start TLS session. nickname :STARTTLS successful, go ahead with TLS handshake
-		[self _startTLS];
-
-		self.connectedSecurely = YES;
-	}
+	// nothing to do; TLS starts with the connection, and we never send STARTTLS
 }
 
 #pragma mark -
