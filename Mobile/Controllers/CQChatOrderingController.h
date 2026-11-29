@@ -9,6 +9,11 @@
 @class MVChatConnection;
 @class MVDirectChatConnection;
 
+#if ENABLE(FILE_TRANSFERS)
+@class CQFileTransferController;
+@class MVFileTransfer;
+#endif
+
 NS_ASSUME_NONNULL_BEGIN
 
 extern NSString *const CQChatOrderingControllerDidChangeOrderingNotification;
@@ -31,6 +36,9 @@ extern NSString *const CQChatOrderingControllerDidChangeOrderingNotification;
 - (CQDirectChatController * __nullable) chatViewControllerForUser:(MVChatUser *) user ifExists:(BOOL) exists;
 
 - (CQChatRoomController * __nullable) chatViewControllerForRoom:(MVChatRoom *) room ifExists:(BOOL) exists;
+#if ENABLE(FILE_TRANSFERS)
+- (CQFileTransferController * __nullable) chatViewControllerForFileTransfer:(MVFileTransfer *) transfer ifExists:(BOOL) exists;
+#endif
 - (NSArray <id <CQChatViewController>> * __nullable) chatViewControllersKindOfClass:(Class) class;
 - (NSArray <id <CQChatViewController>> * __nullable) chatViewControllersOfClass:(Class) class;
 

@@ -464,7 +464,7 @@ static NSIndexPath *indexPathForFileTransferController(CQFileTransferController 
 	if (!transfer)
 		return;
 
-	CQFileTransferController *controller = [[CQChatController defaultController] chatViewControllerForFileTransfer:transfer ifExists:NO];
+	CQFileTransferController *controller = [[CQChatOrderingController defaultController] chatViewControllerForFileTransfer:transfer ifExists:NO];
 	CQFileTransferTableCell *cell = [self _fileTransferCellForController:controller];
 	[self _refreshFileTransferCell:cell withController:controller animated:YES];
 }

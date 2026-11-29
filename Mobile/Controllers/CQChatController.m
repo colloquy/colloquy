@@ -197,7 +197,7 @@ static CQSoundController *fileTransferSound;
 
 	NSString *action = [[CQSettingsController settingsController] stringForKey:@"CQFileDownloadAction"];
 	if ([action isEqualToString:@"Auto-Accept"]) {
-		[self chatViewControllerForFileTransfer:transfer ifExists:NO];
+		[[CQChatOrderingController defaultController] chatViewControllerForFileTransfer:transfer ifExists:NO];
 
 		NSString *filePath = [NSTemporaryDirectory() stringByAppendingPathComponent:transfer.originalFileName];
 		[transfer setDestination:filePath renameIfFileExists:YES];
@@ -208,7 +208,7 @@ static CQSoundController *fileTransferSound;
 		return;
 	}
 
-	[self chatViewControllerForFileTransfer:transfer ifExists:NO];
+	[[CQChatOrderingController defaultController] chatViewControllerForFileTransfer:transfer ifExists:NO];
 
 	NSString *file = transfer.originalFileName;
 	NSString *user = transfer.user.displayName;
@@ -248,7 +248,7 @@ static CQSoundController *fileTransferSound;
 	[data writeToFile:path atomically:NO];
 
 	MVUploadFileTransfer *transfer = [_fileUser sendFile:path passively:YES];
-	[self chatViewControllerForFileTransfer:transfer ifExists:NO];
+	[[CQChatOrderingController defaultController] chatViewControllerForFileTransfer:transfer ifExists:NO];
 	_fileUser = nil;
 }
 #endif
@@ -331,7 +331,7 @@ static CQSoundController *fileTransferSound;
 	} else if (alertView.tag == FileDownloadAlertTag) {
 		MVDownloadFileTransfer *transfer = userInfo;
 		NSString *filePath = [NSTemporaryDirectory() stringByAppendingPathComponent:transfer.originalFileName];
-		[self chatViewControllerForFileTransfer:transfer ifExists:NO];
+		[[CQChatOrderingController defaultController] chatViewControllerForFileTransfer:transfer ifExists:NO];
 		[transfer setDestination:filePath renameIfFileExists:YES];
 		[transfer acceptByResumingIfPossible:YES];
 #endif

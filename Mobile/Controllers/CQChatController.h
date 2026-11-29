@@ -51,10 +51,6 @@ extern NSString *CQChatControllerChangedTotalImportantUnreadCountNotification;
 
 - (void) showConsoleForConnection:(MVChatConnection *) connection;
 
-#if ENABLE(FILE_TRANSFERS)
-- (CQFileTransferController *) chatViewControllerForFileTransfer:(MVFileTransfer *) transfer ifExists:(BOOL) exists;
-#endif
-
 - (void) visibleChatControllerWasHidden;
 
 - (void) closeViewController:(id) controller;
