@@ -99,8 +99,9 @@ NS_ASSUME_NONNULL_BEGIN
 	[(MVIRCChatConnection *)[[self user] connection] _removeDirectClientConnection:self];
 }
 
-- (void) directClientConnection:(MVDirectClientConnection *) connection acceptingConnectionsToHost:(NSString *) host port:(unsigned short) port {
-	MVFindDCCFriendlyAddress( host, ^(NSString *address) {
+- (void) directClientConnection:(MVDirectClientConnection *) connection acceptingConnectionsToHost:(nullable NSString *) host port:(unsigned short) port {
+	dispatch_async( dispatch_get_main_queue(), ^{
+		NSString *address = [(MVIRCChatConnection *)[[self user] connection] _directClientConnectionAddressForHost:host];
 		[self _setPort:port];
 
 		NSString *fileName = [[self source] lastPathComponent];
@@ -306,8 +307,9 @@ NS_ASSUME_NONNULL_BEGIN
 	[(MVIRCChatConnection *)[[self user] connection] _removeDirectClientConnection:self];
 }
 
-- (void) directClientConnection:(MVDirectClientConnection *) connection acceptingConnectionsToHost:(NSString *) host port:(unsigned short) port {
-	MVFindDCCFriendlyAddress( host, ^(NSString *address) {
+- (void) directClientConnection:(MVDirectClientConnection *) connection acceptingConnectionsToHost:(nullable NSString *) host port:(unsigned short) port {
+	dispatch_async( dispatch_get_main_queue(), ^{
+		NSString *address = [(MVIRCChatConnection *)[[self user] connection] _directClientConnectionAddressForHost:host];
 		[self _setPort:port];
 
 		NSString *fileName = [self originalFileName];

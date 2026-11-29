@@ -45,6 +45,7 @@ extern NSString *const MVIRCChatConnectionZNCPluginPlaybackFeature;
 
 - (void) _addDirectClientConnection:(id) connection;
 - (void) _removeDirectClientConnection:(id) connection;
+- (NSString *) _directClientConnectionAddressForHost:(nullable NSString *) host;
 
 - (void) _setCurrentNickname:(NSString *) nickname;
 - (void) _handleConnect;

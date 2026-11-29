@@ -219,8 +219,9 @@ NSString *MVDirectChatConnectionErrorDomain = @"MVDirectChatConnectionErrorDomai
 	[(MVIRCChatConnection *)[[self user] connection] _removeDirectClientConnection:self];
 }
 
-- (void) directClientConnection:(MVDirectClientConnection *) connection acceptingConnectionsToHost:(NSString *) host port:(unsigned short) port {
-	MVFindDCCFriendlyAddress( host, ^(NSString *address) {
+- (void) directClientConnection:(MVDirectClientConnection *) connection acceptingConnectionsToHost:(nullable NSString *) host port:(unsigned short) port {
+	dispatch_async( dispatch_get_main_queue(), ^{
+		NSString *address = [(MVIRCChatConnection *)[[self user] connection] _directClientConnectionAddressForHost:host];
 		[self _setPort:port];
 
 		if( [self isPassive] ) [[self user] sendSubcodeRequest:@"DCC" withArguments:[NSString stringWithFormat:@"CHAT chat %@ %hu %llu", address, [self port], [self _passiveIdentifier]]];

@@ -58,6 +58,7 @@ static NSString *__nullable TLSServerNameForHost( NSString *host ) {
 @interface MVSocketConnection ()
 @property (atomic, readwrite, getter=isConnected) BOOL connected;
 @property (atomic, readwrite, getter=isSecure) BOOL secure;
+@property (atomic, readwrite, copy, nullable) NSString *localHost;
 - (void) _startAcceptedConnection:(nw_connection_t) connection;
 @end
 
@@ -273,6 +274,13 @@ static NSString *__nullable TLSServerNameForHost( NSString *host ) {
 			free( address );
 		}
 
+		nw_endpoint_t local = ( path ? nw_path_copy_effective_local_endpoint( path ) : nil );
+		char *localAddress = ( local ? nw_endpoint_copy_address_string( local ) : NULL );
+		if( localAddress ) {
+			self.localHost = @( localAddress );
+			free( localAddress );
+		}
+
 		id <MVSocketConnectionDelegate> delegate = self.delegate;
 		if( [delegate respondsToSelector:@selector( socketConnection:didConnectToHost:port: )] )
 			[delegate socketConnection:self didConnectToHost:host port:port];
@@ -315,6 +323,7 @@ static NSString *__nullable TLSServerNameForHost( NSString *host ) {
 
 - (void) _didDisconnectWithError:(NSError *__nullable) error {
 	self.connected = NO;
+	self.localHost = nil;
 
 	_error = nil;
 	_cancelled = NO;

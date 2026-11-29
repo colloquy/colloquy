@@ -15,24 +15,6 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-void MVFindDCCFriendlyAddress( NSString *address, MVStringParameterBlock completion ) {
-	NSURL *url = [NSURL URLWithString:@"http://colloquy.info/ip.php"];
-	NSURLRequest *request = [NSURLRequest requestWithURL:url cachePolicy:NSURLRequestReloadIgnoringCacheData timeoutInterval:3.];
-	[[[NSURLSession sharedSession] dataTaskWithRequest:request completionHandler:^(NSData *result, NSURLResponse *response, NSError *error) {
-		NSString *addr = address;
-		
-		if( result.length >= 6 && result.length <= 40 ) // should be a valid IPv4 or IPv6 address
-			addr = [[NSString alloc] initWithData:result encoding:NSASCIIStringEncoding];
-		if( addr && [addr rangeOfString:@"."].location != NSNotFound )
-			addr = [NSString stringWithFormat:@"%u", ntohl( inet_addr( [addr UTF8String] ) )];
-		dispatch_async(dispatch_get_main_queue(), ^{
-			completion(addr);
-		});
-	}] resume];
-}
-
-#pragma mark -
-
 @interface MVDirectClientConnection (MVDirectClientConnectionPrivate) <MVSocketConnectionDelegate, MVSocketListenerDelegate>
 - (void) _setupThread;
 - (void) _connect:(NSDictionary *) info;
@@ -41,7 +23,7 @@ void MVFindDCCFriendlyAddress( NSString *address, MVStringParameterBlock complet
 #if ENABLE(AUTO_PORT_MAPPING)
 - (BOOL) _startPortMapping;
 - (void) _stopPortMapping;
-- (void) _portMappingRepliedWithExternalPort:(unsigned short) port;
+- (void) _portMappingRepliedWithExternalAddress:(struct in_addr) address port:(unsigned short) port;
 #endif
 - (void) _finish;
 - (oneway void) _dccRunloop;
@@ -53,7 +35,8 @@ void MVFindDCCFriendlyAddress( NSString *address, MVStringParameterBlock complet
 // Runs on the queue passed to DNSServiceSetDispatchQueue.
 static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint32_t interfaceIndex, DNSServiceErrorType errorCode, uint32_t externalAddress, DNSServiceProtocol protocol, uint16_t internalPort, uint16_t externalPort, uint32_t ttl, void *context ) {
 	MVDirectClientConnection *connection = (__bridge MVDirectClientConnection *) context;
-	[connection _portMappingRepliedWithExternalPort:( errorCode == kDNSServiceErr_NoError ? ntohs( externalPort ) : 0 )];
+	if( errorCode != kDNSServiceErr_NoError ) externalAddress = externalPort = 0;
+	[connection _portMappingRepliedWithExternalAddress:(struct in_addr){ externalAddress } port:ntohs( externalPort )];
 }
 #endif
 
@@ -68,6 +51,7 @@ static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint
 #if ENABLE(AUTO_PORT_MAPPING)
 	DNSServiceRef _portMapping;
 	BOOL _portMappingReplied;
+	NSString *_externalHost;
 #endif
 	NSThread *_connectionThread;
 	dispatch_queue_t _connectionDelegateQueue;
@@ -292,9 +276,13 @@ static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint
 }
 
 - (void) _sendDelegateAcceptingConnections {
-	// the listener accepts connections on all local addresses
+	NSString *host = nil;
+#if ENABLE(AUTO_PORT_MAPPING)
+	host = _externalHost;
+#endif
+
 	if( [_delegate respondsToSelector:@selector( directClientConnection:acceptingConnectionsToHost:port: )] )
-		[_delegate directClientConnection:self acceptingConnectionsToHost:@"0.0.0.0" port:_port];
+		[_delegate directClientConnection:self acceptingConnectionsToHost:host port:_port];
 }
 
 #if ENABLE(AUTO_PORT_MAPPING)
@@ -333,7 +321,7 @@ static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint
 	} );
 }
 
-- (void) _portMappingRepliedWithExternalPort:(unsigned short) port {
+- (void) _portMappingRepliedWithExternalAddress:(struct in_addr) address port:(unsigned short) port {
 	// The mapping can reply again when the network changes, but the peer is told the port only once.
 	// replies can still come in after _stopPortMapping, before the reference is deallocated
 	if( ! _portMapping || _portMappingReplied ) return;
@@ -341,7 +329,13 @@ static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint
 	_portMappingReplied = YES;
 
 	// A port of zero means there is no mapping, so the local port stays in use.
-	if( port ) _port = port;
+	if( port ) {
+		_port = port;
+
+		char host[INET_ADDRSTRLEN];
+		if( address.s_addr && inet_ntop( AF_INET, &address, host, sizeof( host ) ) )
+			_externalHost = @( host );
+	}
 
 	[self _sendDelegateAcceptingConnections];
 }

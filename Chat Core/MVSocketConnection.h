@@ -43,6 +43,8 @@ typedef NS_ERROR_ENUM( MVSocketConnectionErrorDomain, MVSocketConnectionError ) 
 @property (atomic, weak, nullable) id <MVSocketConnectionDelegate> delegate;
 @property (atomic, readonly, getter=isConnected) BOOL connected;
 @property (atomic, readonly, getter=isSecure) BOOL secure;
+// our address for this connection. nil when not connected
+@property (atomic, readonly, copy, nullable) NSString *localHost;
 
 // if secure, TLS (1.0 - 1.3) starts with the connection.
 // ASCII DNS names are sent as the TLS server name (SNI) and checked against the certificate.

@@ -31,6 +31,8 @@
 #import <CFNetwork/CFNetwork.h>
 #endif
 
+#import <arpa/inet.h>
+
 NS_ASSUME_NONNULL_BEGIN
 
 #define JVQueueWaitBeforeConnected 120.
@@ -2110,6 +2112,18 @@ parsingFinished: { // make a scope for this
 	@synchronized( _directClientConnections ) {
 		if( connection ) [_directClientConnections removeObject:connection];
 	}
+}
+
+- (NSString *) _directClientConnectionAddressForHost:(nullable NSString *) host {
+	// no external address from a port mapping, so offer the local address of our connection to the server
+	if( ! host.length ) host = _chatConnection.localHost;
+
+	// DCC sends IPv4 addresses as a number
+	struct in_addr address;
+	if( host && inet_pton( AF_INET, host.UTF8String, &address ) == 1 )
+		return [NSString stringWithFormat:@"%u", ntohl( address.s_addr )];
+
+	return ( host ?: @"0" );
 }
 
 - (void) _resetSupportedFeatures {

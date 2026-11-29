@@ -10,15 +10,13 @@ NS_ASSUME_NONNULL_BEGIN
 @protocol MVDirectClientConnectionDelegate <NSObject>
 @optional
 - (void) directClientConnection:(MVDirectClientConnection *) connection didConnectToHost:(NSString *) host port:(unsigned short) port;
-- (void) directClientConnection:(MVDirectClientConnection *) connection acceptingConnectionsToHost:(NSString *) host port:(unsigned short) port;
+// host is the external address from the NAT port mapping, or nil if there isn't one (we accept connections on all local addresses)
+- (void) directClientConnection:(MVDirectClientConnection *) connection acceptingConnectionsToHost:(nullable NSString *) host port:(unsigned short) port;
 - (void) directClientConnection:(MVDirectClientConnection *) connection willDisconnectWithError:(NSError *) error;
 - (void) directClientConnectionDidDisconnect:(MVDirectClientConnection *) connection;
 - (void) directClientConnection:(MVDirectClientConnection *) connection didWriteDataWithTag:(long) tag;
 - (void) directClientConnection:(MVDirectClientConnection *) connection didReadData:(NSData *) data withTag:(long) tag;
 @end
-
-typedef void (^MVStringParameterBlock)(NSString *);
-void MVFindDCCFriendlyAddress( NSString *address, MVStringParameterBlock completion );
 
 @interface MVDirectClientConnection : NSObject
 - (void) connectToHost:(NSString *) host onPort:(unsigned short) port;
