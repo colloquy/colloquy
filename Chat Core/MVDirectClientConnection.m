@@ -388,8 +388,18 @@ static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint
 	}
 
 	@autoreleasepool {
-		// make sure the connection has sent all the delegate calls it has scheduled
-		[[NSRunLoop currentRunLoop] runMode:NSDefaultRunLoopMode beforeDate:[NSDate dateWithTimeIntervalSinceNow:1.]];
+		// socket callbacks wait on this thread, so keep it around until any in-progress callbacks finish
+		// no new callbacks start after this point, so a block on the delegate queue runs after the last one
+		[_acceptConnection setDelegate:nil];
+		[_connection setDelegate:nil];
+
+		dispatch_semaphore_t callbacksDone = dispatch_semaphore_create( 0 );
+		dispatch_async( _connectionDelegateQueue, ^{
+			dispatch_semaphore_signal( callbacksDone );
+		} );
+
+		while( dispatch_semaphore_wait( callbacksDone, dispatch_time( DISPATCH_TIME_NOW, 10 * NSEC_PER_MSEC ) ) )
+			[[NSRunLoop currentRunLoop] runMode:NSDefaultRunLoopMode beforeDate:[NSDate date]];
 
 		if( [NSThread currentThread] == _connectionThread )
 			_connectionThread = nil;
