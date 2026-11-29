@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0599A1D00F9E07003A01E5BF /* CocoaAsyncSocket in Frameworks */ = {isa = PBXBuildFile; productRef = 16F3FB4D3F34557EFE53DB0A /* CocoaAsyncSocket */; };
 		19FEA36D250EEE1D00892D71 /* NSAttributedStringAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = F5E98622018B412B01EE70DE /* NSAttributedStringAdditions.m */; };
 		19FEA36E250EEE1D00892D71 /* NSStringAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CD020B305759347000F93B4 /* NSStringAdditions.m */; };
 		19FEA370250EEE1D00892D71 /* NSNumberAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C3D55BA05A4CBBE00F25F5E /* NSNumberAdditions.m */; };
@@ -141,7 +140,6 @@
 		32C46E1A0B3AB37E00B96B27 /* MVICBChatUser.h in Headers */ = {isa = PBXBuildFile; fileRef = 32C46E180B3AB37E00B96B27 /* MVICBChatUser.h */; };
 		32C46E1B0B3AB37E00B96B27 /* MVICBChatUser.m in Sources */ = {isa = PBXBuildFile; fileRef = 32C46E190B3AB37E00B96B27 /* MVICBChatUser.m */; };
 		3CFD33A906255932848E79AF /* CocoaLumberjack in Frameworks */ = {isa = PBXBuildFile; productRef = 2E5F175420CBEE3B96A9D568 /* CocoaLumberjack */; };
-		4FEA6DD59846F4D113691E17 /* CocoaAsyncSocket in Frameworks */ = {isa = PBXBuildFile; productRef = 20174E47FB743175260A8946 /* CocoaAsyncSocket */; };
 		899F4EFE12617870003B9D9A /* NSFileManagerAdditions.h in Headers */ = {isa = PBXBuildFile; fileRef = 899F4EFC12617870003B9D9A /* NSFileManagerAdditions.h */; };
 		899F4EFF12617870003B9D9A /* NSFileManagerAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 899F4EFD12617870003B9D9A /* NSFileManagerAdditions.m */; };
 		922B1FFB1692C42F002ECDFD /* MVDelegateLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 922B1FF51692C42F002ECDFD /* MVDelegateLogger.h */; };
@@ -279,7 +277,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0599A1D00F9E07003A01E5BF /* CocoaAsyncSocket in Frameworks */,
 				DD8C9BD93290ECB7681E7E94 /* CocoaLumberjack in Frameworks */,
 				9BE79ED279721EFBCDFD6743 /* XMPPFramework in Frameworks */,
 			);
@@ -289,7 +286,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4FEA6DD59846F4D113691E17 /* CocoaAsyncSocket in Frameworks */,
 				3CFD33A906255932848E79AF /* CocoaLumberjack in Frameworks */,
 				FAAB64B31AFAAD1B62C1977C /* XMPPFramework in Frameworks */,
 			);
@@ -675,7 +671,6 @@
 			);
 			name = "Chat Core (iOS)";
 			packageProductDependencies = (
-				16F3FB4D3F34557EFE53DB0A /* CocoaAsyncSocket */,
 				B3C5E48834540856AF82BBCF /* CocoaLumberjack */,
 				CA993DE2D65CEADE0EEF4E6A /* XMPPFramework */,
 			);
@@ -699,7 +694,6 @@
 			);
 			name = "Chat Core (Framework)";
 			packageProductDependencies = (
-				20174E47FB743175260A8946 /* CocoaAsyncSocket */,
 				2E5F175420CBEE3B96A9D568 /* CocoaLumberjack */,
 				F35685EDB87B14E4B02B1782 /* XMPPFramework */,
 			);
@@ -739,7 +733,6 @@
 			);
 			mainGroup = 089C166AFE841209C02AAC07 /* Massinova Menu Extra */;
 			packageReferences = (
-				FE59884E214250AB20C3D7F9 /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */,
 				69C7F9CD2C61B0867FB39E00 /* XCRemoteSwiftPackageReference "CocoaLumberjack" */,
 				8FC18A615C9A41F49CC94B27 /* XCRemoteSwiftPackageReference "XMPPFramework" */,
 			);
@@ -1060,27 +1053,9 @@
 				kind = branch;
 			};
 		};
-		FE59884E214250AB20C3D7F9 /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/robbiehanson/CocoaAsyncSocket.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 7.6.5;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		16F3FB4D3F34557EFE53DB0A /* CocoaAsyncSocket */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = FE59884E214250AB20C3D7F9 /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */;
-			productName = CocoaAsyncSocket;
-		};
-		20174E47FB743175260A8946 /* CocoaAsyncSocket */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = FE59884E214250AB20C3D7F9 /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */;
-			productName = CocoaAsyncSocket;
-		};
 		2E5F175420CBEE3B96A9D568 /* CocoaLumberjack */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 69C7F9CD2C61B0867FB39E00 /* XCRemoteSwiftPackageReference "CocoaLumberjack" */;

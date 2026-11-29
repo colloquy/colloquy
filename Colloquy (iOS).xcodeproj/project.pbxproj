@@ -171,7 +171,6 @@
 		92F77F641A3ECAE7005667FE /* CQChatInputStyleViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 92F77F631A3ECAE7005667FE /* CQChatInputStyleViewController.m */; };
 		92F99FB819D14034004A7A22 /* UIViewAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 92F99FB719D14034004A7A22 /* UIViewAdditions.m */; };
 		9717342C0F2D1CA100DA9CDB /* UIImageAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 9717342B0F2D1CA100DA9CDB /* UIImageAdditions.m */; };
-		AF56D068EE60591C345D9348 /* CocoaAsyncSocket in Frameworks */ = {isa = PBXBuildFile; productRef = BF0833D9E2BCCA8B0E1744CA /* CocoaAsyncSocket */; };
 		B6024FF31BCD2D44000A5058 /* CQRootContainerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = B6024FF21BCD2D44000A5058 /* CQRootContainerViewController.m */; };
 		B68725B11B8E3E320003D4F8 /* UIPrintPageRendererAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = B68725B01B8E3E320003D4F8 /* UIPrintPageRendererAdditions.m */; };
 		B68725B41B8E7FF60003D4F8 /* CQPrinterPage.m in Sources */ = {isa = PBXBuildFile; fileRef = B68725B31B8E7FF60003D4F8 /* CQPrinterPage.m */; };
@@ -503,7 +502,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AF56D068EE60591C345D9348 /* CocoaAsyncSocket in Frameworks */,
 				F1EDC079F89A64C86BD05901 /* CocoaLumberjack in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1086,7 +1084,6 @@
 			);
 			name = Colloquy;
 			packageProductDependencies = (
-				BF0833D9E2BCCA8B0E1744CA /* CocoaAsyncSocket */,
 				18DB5C4332BFF82A0003E079 /* CocoaLumberjack */,
 			);
 			productName = "Mobile Colloquy";
@@ -1132,7 +1129,6 @@
 			);
 			mainGroup = 29B97314FDCFA39411CA2CEA /* CustomTemplate */;
 			packageReferences = (
-				A708EDEF8F2FD6D311E40E26 /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */,
 				61FF1F9DED267479FB30725F /* XCRemoteSwiftPackageReference "CocoaLumberjack" */,
 			);
 			projectDirPath = "";
@@ -1590,14 +1586,6 @@
 				minimumVersion = 3.7.2;
 			};
 		};
-		A708EDEF8F2FD6D311E40E26 /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/robbiehanson/CocoaAsyncSocket.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 7.6.5;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1605,11 +1593,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 61FF1F9DED267479FB30725F /* XCRemoteSwiftPackageReference "CocoaLumberjack" */;
 			productName = CocoaLumberjack;
-		};
-		BF0833D9E2BCCA8B0E1744CA /* CocoaAsyncSocket */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A708EDEF8F2FD6D311E40E26 /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */;
-			productName = CocoaAsyncSocket;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
