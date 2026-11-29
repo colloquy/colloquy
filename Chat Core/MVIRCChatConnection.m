@@ -2114,9 +2114,34 @@ parsingFinished: { // make a scope for this
 	}
 }
 
+// private, loopback and link-local addresses are useless to the other side, and nobody else needs to see them
+static BOOL isPublicAddress( NSString *host ) {
+	struct in_addr v4;
+	struct in6_addr v6;
+
+	host = [host componentsSeparatedByString:@"%"].firstObject; // drop the IPv6 scope
+	if( inet_pton( AF_INET6, host.UTF8String, &v6 ) == 1 ) {
+		if( ! IN6_IS_ADDR_V4MAPPED( &v6 ) )
+			return ( v6.s6_addr[0] & 0xe0 ) == 0x20; // 2000::/3, global unicast
+		memcpy( &v4, &v6.s6_addr[12], sizeof( v4 ) );
+	} else if( inet_pton( AF_INET, host.UTF8String, &v4 ) != 1 ) return NO;
+
+	uint32_t address = ntohl( v4.s_addr );
+	uint8_t a = address >> 24, b = ( address >> 16 ) & 0xff;
+	if( a == 0 || a == 10 || a == 127 || a >= 224 ) return NO;
+	if( a == 100 && ( b & 0xc0 ) == 64 ) return NO; // carrier-grade NAT
+	if( a == 169 && b == 254 ) return NO;
+	if( a == 172 && ( b & 0xf0 ) == 16 ) return NO;
+	if( a == 192 && b == 168 ) return NO;
+	return YES;
+}
+
 - (NSString *) _directClientConnectionAddressForHost:(nullable NSString *) host {
 	// no external address from a port mapping, so offer the local address of our connection to the server
 	if( ! host.length ) host = _chatConnection.localHost;
+
+	// only ever send a public address
+	if( host && ! isPublicAddress( host ) ) host = nil;
 
 	// DCC sends IPv4 addresses as a number
 	struct in_addr address;
