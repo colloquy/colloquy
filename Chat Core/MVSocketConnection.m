@@ -58,6 +58,7 @@ static NSString *__nullable TLSServerNameForHost( NSString *host ) {
 @interface MVSocketConnection ()
 @property (atomic, readwrite, getter=isConnected) BOOL connected;
 @property (atomic, readwrite, getter=isSecure) BOOL secure;
+- (void) _startAcceptedConnection:(nw_connection_t) connection;
 @end
 
 @implementation MVSocketConnection {
@@ -136,16 +137,27 @@ static NSString *__nullable TLSServerNameForHost( NSString *host ) {
 
 		nw_parameters_t parameters = nw_parameters_create_secure_tcp( configureTLS, NW_PARAMETERS_DEFAULT_CONFIGURATION );
 		nw_endpoint_t endpoint = nw_endpoint_create_host( host.UTF8String, [NSString stringWithFormat:@"%u", port].UTF8String );
-		nw_connection_t connection = nw_connection_create( endpoint, parameters );
 
-		self->_connection = connection;
-
-		nw_connection_set_queue( connection, queue );
-		nw_connection_set_state_changed_handler( connection, ^( nw_connection_state_t state, nw_error_t __nullable error ) {
-			[weakSelf _stateChangedTo:state error:error host:host port:port];
-		} );
-		nw_connection_start( connection );
+		[self _startConnection:nw_connection_create( endpoint, parameters ) host:host port:port];
 	} );
+}
+
+- (void) _startAcceptedConnection:(nw_connection_t) connection {
+	dispatch_async( _queue, ^{
+		if( self->_connection ) return;
+		[self _startConnection:connection host:@"" port:0];
+	} );
+}
+
+- (void) _startConnection:(nw_connection_t) connection host:(NSString *) host port:(uint16_t) port {
+	_connection = connection;
+
+	__weak __typeof__((self)) weakSelf = self;
+	nw_connection_set_queue( connection, _queue );
+	nw_connection_set_state_changed_handler( connection, ^( nw_connection_state_t state, nw_error_t __nullable error ) {
+		[weakSelf _stateChangedTo:state error:error host:host port:port];
+	} );
+	nw_connection_start( connection );
 }
 
 - (void) disconnect {
@@ -472,6 +484,126 @@ static NSString *__nullable TLSServerNameForHost( NSString *host ) {
 			[strongSelf _processReads];
 		}
 	} );
+}
+@end
+
+#pragma mark -
+
+@implementation MVSocketListener {
+	dispatch_queue_t _delegateQueue;
+	dispatch_queue_t _queue;
+	nw_listener_t __nullable _listener;
+	BOOL _started;
+}
+
+- (instancetype) initWithDelegate:(nullable id <MVSocketListenerDelegate>) delegate delegateQueue:(dispatch_queue_t) delegateQueue {
+	if( ( self = [super init] ) ) {
+		_delegate = delegate;
+		_delegateQueue = delegateQueue;
+		dispatch_queue_attr_t attributes = dispatch_queue_attr_make_with_autorelease_frequency( DISPATCH_QUEUE_SERIAL, DISPATCH_AUTORELEASE_FREQUENCY_WORK_ITEM );
+		_queue = dispatch_queue_create_with_target( "info.colloquy.socket-listener", attributes, delegateQueue );
+	}
+
+	return self;
+}
+
+- (void) dealloc {
+	if( _listener ) nw_listener_cancel( _listener );
+}
+
+#pragma mark -
+
+- (void) startOnPort:(uint16_t) port {
+	dispatch_async( _queue, ^{
+		if( self->_listener ) return;
+
+		nw_parameters_t parameters = nw_parameters_create_secure_tcp( NW_PARAMETERS_DISABLE_PROTOCOL, NW_PARAMETERS_DEFAULT_CONFIGURATION );
+		// like SO_REUSEADDR, lets a port be reused right after the last connection on it
+		nw_parameters_set_reuse_local_address( parameters, true );
+
+		nw_listener_t listener = ( port ? nw_listener_create_with_port( [NSString stringWithFormat:@"%u", port].UTF8String, parameters ) : nw_listener_create( parameters ) );
+		if( ! listener ) {
+			[self _didFailWithError:nil];
+			return;
+		}
+
+		self->_listener = listener;
+		self->_started = NO;
+
+		__weak __typeof__((self)) weakSelf = self;
+		dispatch_queue_t queue = self->_queue;
+
+		nw_listener_set_queue( listener, queue );
+		nw_listener_set_state_changed_handler( listener, ^( nw_listener_state_t state, nw_error_t __nullable error ) {
+			[weakSelf _listener:listener stateChangedTo:state error:error];
+		} );
+		nw_listener_set_new_connection_handler( listener, ^( nw_connection_t connection ) {
+			__strong __typeof__((weakSelf)) strongSelf = weakSelf;
+			if( ! strongSelf || ! [strongSelf _listener:listener didAcceptConnection:connection] ) {
+				nw_connection_set_queue( connection, queue );
+				nw_connection_cancel( connection );
+			}
+		} );
+		nw_listener_start( listener );
+	} );
+}
+
+- (void) stop {
+	dispatch_async( _queue, ^{
+		nw_listener_t listener = self->_listener;
+		if( ! listener ) return;
+
+		self->_listener = nil;
+		nw_listener_cancel( listener );
+	} );
+}
+
+#pragma mark -
+
+- (void) _listener:(nw_listener_t) listener stateChangedTo:(nw_listener_state_t) state error:(nw_error_t __nullable) error {
+	if( listener != _listener ) return;
+
+	switch( state ) {
+	case nw_listener_state_ready: {
+		if( _started ) break;
+		_started = YES;
+
+		id <MVSocketListenerDelegate> delegate = self.delegate;
+		if( [delegate respondsToSelector:@selector( socketListener:didStartOnPort: )] )
+			[delegate socketListener:self didStartOnPort:nw_listener_get_port( listener )];
+		break;
+	}
+
+	// Network.framework can leave a listener waiting when the port isn't available.
+	// callers pick another port, so treat it as a failure
+	case nw_listener_state_waiting:
+	case nw_listener_state_failed:
+		_listener = nil;
+		nw_listener_cancel( listener );
+		[self _didFailWithError:( error ? (__bridge_transfer NSError *) nw_error_copy_cf_error( error ) : nil )];
+		break;
+
+	default:
+		break;
+	}
+}
+
+- (void) _didFailWithError:(NSError *__nullable) error {
+	id <MVSocketListenerDelegate> delegate = self.delegate;
+	if( [delegate respondsToSelector:@selector( socketListener:didFailWithError: )] )
+		[delegate socketListener:self didFailWithError:error];
+}
+
+- (BOOL) _listener:(nw_listener_t) listener didAcceptConnection:(nw_connection_t) accepted {
+	id <MVSocketListenerDelegate> delegate = self.delegate;
+	if( listener != _listener || ! [delegate respondsToSelector:@selector( socketListener:didAcceptConnection: )] )
+		return NO;
+
+	MVSocketConnection *connection = [[MVSocketConnection alloc] initWithDelegate:nil delegateQueue:_delegateQueue];
+	[delegate socketListener:self didAcceptConnection:connection];
+	[connection _startAcceptedConnection:accepted];
+
+	return YES;
 }
 @end
 

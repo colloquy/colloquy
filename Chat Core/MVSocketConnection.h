@@ -69,4 +69,36 @@ typedef NS_ERROR_ENUM( MVSocketConnectionErrorDomain, MVSocketConnectionError ) 
 - (void) disconnectAfterWriting;
 @end
 
+#pragma mark -
+
+@class MVSocketListener;
+
+@protocol MVSocketListenerDelegate <NSObject>
+@optional
+- (void) socketListener:(MVSocketListener *) listener didStartOnPort:(uint16_t) port;
+
+// the listener didn't start (port in use, etc) or stopped because of an error.
+// it can be started again
+- (void) socketListener:(MVSocketListener *) listener didFailWithError:(nullable NSError *) error;
+
+// set the connection's delegate here; socketConnection:didConnectToHost:port: is sent after this returns.
+// connections that aren't kept around are closed
+- (void) socketListener:(MVSocketListener *) listener didAcceptConnection:(MVSocketConnection *) connection;
+@end
+
+// accepts TCP connections on one port, on all local addresses.
+// methods can be called from any queue
+@interface MVSocketListener : NSObject
+- (instancetype) init NS_UNAVAILABLE;
+
+// delegate methods are called on delegateQueue, one at a time. accepted connections use the same queue
+- (instancetype) initWithDelegate:(nullable id <MVSocketListenerDelegate>) delegate delegateQueue:(dispatch_queue_t) delegateQueue NS_DESIGNATED_INITIALIZER;
+
+@property (atomic, weak, nullable) id <MVSocketListenerDelegate> delegate;
+
+// 0 lets the system pick a port
+- (void) startOnPort:(uint16_t) port;
+- (void) stop;
+@end
+
 NS_ASSUME_NONNULL_END

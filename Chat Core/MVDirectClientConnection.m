@@ -1,10 +1,9 @@
 #import "MVDirectClientConnection.h"
 
-@import CocoaAsyncSocket;
-
 #import "InterThreadMessaging.h"
 #import "MVChatConnectionPrivate.h"
 #import "MVFileTransfer.h"
+#import "MVSocketConnection.h"
 #import "MVUtilities.h"
 #import "NSNotificationAdditions.h"
 
@@ -34,7 +33,7 @@ void MVFindDCCFriendlyAddress( NSString *address, MVStringParameterBlock complet
 
 #pragma mark -
 
-@interface MVDirectClientConnection (MVDirectClientConnectionPrivate) <GCDAsyncSocketDelegate>
+@interface MVDirectClientConnection (MVDirectClientConnectionPrivate) <MVSocketConnectionDelegate, MVSocketListenerDelegate>
 - (void) _setupThread;
 - (void) _connect:(NSDictionary *) info;
 - (void) _acceptConnectionOnFirstPortInRange:(NSValue *) portsObject;
@@ -62,8 +61,10 @@ static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint
 
 @implementation MVDirectClientConnection {
 	NSObject <MVDirectClientConnectionDelegate> *_delegate;
-	GCDAsyncSocket *_connection;
-	GCDAsyncSocket *_acceptConnection;
+	MVSocketConnection *_connection;
+	MVSocketListener *_acceptConnection;
+	NSRange _acceptPorts;
+	unsigned short _acceptPort;
 #if ENABLE(AUTO_PORT_MAPPING)
 	DNSServiceRef _portMapping;
 	BOOL _portMappingReplied;
@@ -80,7 +81,7 @@ static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint
 
 	_done = YES;
 
-	[_acceptConnection disconnect];
+	[_acceptConnection stop];
 	[_acceptConnection setDelegate:nil];
 
 	[_connection disconnect];
@@ -119,8 +120,8 @@ static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint
 - (void) disconnectAfterWriting {
 	if( ! _connectionThread ) return;
 
-	[_connection performSelector:@selector( disconnectAfterWriting ) inThread:_connectionThread];
-	[_acceptConnection performSelector:@selector( disconnect ) inThread:_connectionThread];
+	[_connection disconnectAfterWriting];
+	[_acceptConnection stop];
 }
 
 #pragma mark -
@@ -159,16 +160,47 @@ static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint
 
 #pragma mark -
 
-- (void) socket:(GCDAsyncSocket *) sock didAcceptNewSocket:(GCDAsyncSocket *) newSocket {
-	if( ! _connection ) _connection = newSocket;
-	else [newSocket disconnect];
+- (void) socketListener:(MVSocketListener *) listener didStartOnPort:(uint16_t) port {
+	if( listener != _acceptConnection ) return;
+
+	_port = port;
+
+#if ENABLE(AUTO_PORT_MAPPING)
+	// if a port mapping is in progress, the delegate is told once it replies
+	if( [MVFileTransfer isAutoPortMappingEnabled] && [self _startPortMapping] )
+		return;
+#endif
+
+	[self _sendDelegateAcceptingConnections];
+}
+
+- (void) socketListener:(MVSocketListener *) listener didFailWithError:(nullable NSError *) error {
+	// only move on to the next port if the listener never started
+	if( listener != _acceptConnection || _done || _port ) return;
+
+	if( _acceptPort == 0 ) {
+		_port = 0;
+		return;
+	}
+
+	if( ++_acceptPort > NSMaxRange( _acceptPorts ) )
+		_acceptPort = 0; // just use a random port since the user defined range is in use
+
+	[listener startOnPort:_acceptPort];
+}
+
+- (void) socketListener:(MVSocketListener *) listener didAcceptConnection:(MVSocketConnection *) connection {
+	if( ! _connection ) {
+		_connection = connection;
+		[connection setDelegate:self];
+	}
 
 	[_acceptConnection setDelegate:nil];
-	[_acceptConnection disconnect];
+	[_acceptConnection stop];
 	_acceptConnection = nil;
 }
 
-- (void) socket:(GCDAsyncSocket *) sock didConnectToHost:(NSString *) host port:(UInt16) port {
+- (void) socketConnection:(MVSocketConnection *) connection didConnectToHost:(NSString *) host port:(uint16_t) port {
 	SEL selector = @selector( directClientConnection:didConnectToHost:port: );
 	if( [_delegate respondsToSelector:selector] ) {
 		[self performSelector:@selector(_delegateMethodDidConnectToHostAndPort:) onThread:_connectionThread withObject:@{@"host": host, @"port": @(port)} waitUntilDone:YES];
@@ -179,26 +211,27 @@ static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint
 	[_delegate directClientConnection:self didConnectToHost:dictionary[@"host"] port:[dictionary[@"port"] unsignedShortValue]];
 }
 
-- (void) socket:(GCDAsyncSocket *) sock willDisconnectWithError:(NSError *) error {
+- (void) socketConnection:(MVSocketConnection *) connection didDisconnectWithError:(nullable NSError *) error {
+	// the remote end closes the connection once it has everything, so that isn't an error here
+	BOOL closedByPeer = ( [error.domain isEqualToString:MVSocketConnectionErrorDomain] && error.code == MVSocketConnectionClosedByPeerError );
+
 	SEL selector = @selector( directClientConnection:willDisconnectWithError: );
-	if( [_delegate respondsToSelector:selector] ) {
+	if( error && ! closedByPeer && [_delegate respondsToSelector:selector] ) {
 		[self performSelector:@selector(_delegateMethodWillDisconnectWithError:) onThread:_connectionThread withObject:error waitUntilDone:YES];
 	}
-}
 
-- (void) _delegateMethodWillDisconnectWithError:(NSError *)error {
-	[_delegate directClientConnection:self willDisconnectWithError:error];
-}
-
-- (void) socketDidDisconnect:(GCDAsyncSocket *) sock {
-	SEL selector = @selector( directClientConnectionDidDisconnect: );
+	selector = @selector( directClientConnectionDidDisconnect: );
 	if( [_delegate respondsToSelector:selector] ) {
 		[_delegate performSelector:selector onThread:_connectionThread withObject:self waitUntilDone:YES];
 	}
 	_done = YES;
 }
 
-- (void) socket:(GCDAsyncSocket *) sock didWriteDataWithTag:(long) tag {
+- (void) _delegateMethodWillDisconnectWithError:(NSError *)error {
+	[_delegate directClientConnection:self willDisconnectWithError:error];
+}
+
+- (void) socketConnection:(MVSocketConnection *) connection didWriteDataWithTag:(long) tag {
 	SEL selector = @selector( directClientConnection:didWriteDataWithTag: );
 	if( [_delegate respondsToSelector:selector] ) {
 		[self performSelector:@selector(_delegateMethodDidWriteDataWithTag:) onThread:_connectionThread withObject:@(tag) waitUntilDone:YES];
@@ -209,7 +242,7 @@ static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint
 	[_delegate directClientConnection:self didWriteDataWithTag:[tag longValue]];
 }
 
-- (void) socket:(GCDAsyncSocket *) sock didReadData:(NSData *) data withTag:(long) tag {
+- (void) socketConnection:(MVSocketConnection *) connection didReadData:(NSData *) data withTag:(long) tag {
 	SEL selector = @selector( directClientConnection:didReadData:withTag: );
 	if( [_delegate respondsToSelector:selector] ) {
 		[self performSelector:@selector(_delegateMethodDidReadDataWithTag:) onThread:_connectionThread withObject:@{@"data": data, @"tag": @(tag)} waitUntilDone:YES];
@@ -240,56 +273,28 @@ static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint
 - (void) _connect:(NSDictionary *) info {
 	if( _acceptConnection || _connection ) return;
 
-	_connection = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:_connectionDelegateQueue socketQueue:_connectionDelegateQueue];
-
 	NSString *host = info[@"host"];
 	NSNumber *port = info[@"port"];
 
-	if( ! [_connection connectToHost:host onPort:[port unsignedShortValue] error:NULL] ) {
-		NSLog(@"can't connect to DCC %@ on port %d", host, [port unsignedShortValue] );
-		return;
-	}
+	_connection = [[MVSocketConnection alloc] initWithDelegate:self delegateQueue:_connectionDelegateQueue];
+	[_connection connectToHost:host onPort:[port unsignedShortValue] secure:NO];
 }
 
 - (void) _acceptConnectionOnFirstPortInRange:(NSValue *) portsObject {
 	if( _acceptConnection || _connection ) return;
 
-	_acceptConnection = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:_connectionDelegateQueue socketQueue:_connectionDelegateQueue];
+	// if the port is in use, socketListener:didFailWithError: tries the next one
+	_acceptPorts = [portsObject rangeValue];
+	_acceptPort = _acceptPorts.location;
 
-	NSRange ports = [portsObject rangeValue];
-	unsigned short port = ports.location;
-	BOOL success = NO;
-
-	while( ! success ) {
-		if( [_acceptConnection acceptOnPort:port error:NULL] ) {
-			port = [_acceptConnection localPort];
-			success = YES;
-			break;
-		} else {
-			[_acceptConnection disconnect];
-			if( port == 0 ) break;
-			if( ++port > NSMaxRange( ports ) )
-				port = 0; // just use a random port since the user defined range is in use
-		}
-	}
-
-	if( success )
-		_port = port;
-	else _port = 0;
-
-#if ENABLE(AUTO_PORT_MAPPING)
-	// With a port mapping in progress, the delegate is told when the mapping replies.
-	if( success && [MVFileTransfer isAutoPortMappingEnabled] && [self _startPortMapping] )
-		return;
-#endif
-
-	if( success )
-		[self _sendDelegateAcceptingConnections];
+	_acceptConnection = [[MVSocketListener alloc] initWithDelegate:self delegateQueue:_connectionDelegateQueue];
+	[_acceptConnection startOnPort:_acceptPort];
 }
 
 - (void) _sendDelegateAcceptingConnections {
+	// the listener accepts connections on all local addresses
 	if( [_delegate respondsToSelector:@selector( directClientConnection:acceptingConnectionsToHost:port: )] )
-		[_delegate directClientConnection:self acceptingConnectionsToHost:[_acceptConnection localHost] port:_port];
+		[_delegate directClientConnection:self acceptingConnectionsToHost:@"0.0.0.0" port:_port];
 }
 
 #if ENABLE(AUTO_PORT_MAPPING)
@@ -347,7 +352,7 @@ static void MVPortMappingReply( DNSServiceRef sdRef, DNSServiceFlags flags, uint
 #endif
 
 	[_acceptConnection setDelegate:nil];
-	[_acceptConnection disconnect];
+	[_acceptConnection stop];
 	_acceptConnection = nil;
 
 	[_connection setDelegate:nil];

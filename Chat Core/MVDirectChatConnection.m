@@ -1,11 +1,10 @@
 #import "MVDirectChatConnection.h"
 
-@import CocoaAsyncSocket;
-
 #import "MVDirectChatConnectionPrivate.h"
 
 #import "InterThreadMessaging.h"
 #import "MVDirectClientConnection.h"
+#import "MVSocketConnection.h"
 #import "MVIRCChatConnection.h"
 #import "MVFileTransfer.h"
 #import "MVChatUser.h"
@@ -297,7 +296,7 @@ NSString *MVDirectChatConnectionErrorDomain = @"MVDirectChatConnectionErrorDomai
 
 - (void) _readNextMessage {
 	// DCC chat messages end in \x0D\x0A, but some non-compliant clients only use \x0A
-	[_directClientConnection readDataToData:[GCDAsyncSocket LFData] withTimeout:-1. withTag:0];
+	[_directClientConnection readDataToData:[MVSocketConnection LFData] withTimeout:-1. withTag:0];
 }
 
 - (void) _setStatus:(MVDirectChatConnectionStatus) newStatus {
