@@ -310,37 +310,37 @@ end:
 - (void) _handle810WithParameters:(NSArray <NSString *> *) parameters {
 	__strong __typeof__((_delegate)) delegate = _delegate;
 
+	// build this on the socket's queue, before _resetState (and the next lines) change these values
+	NSMutableDictionary *info = [[NSMutableDictionary alloc] initWithCapacity:10];
+
+	if (_connectionIdentifier.length)
+		info[@"connectionIdentifier"] = _connectionIdentifier;
+	if (_serverAddress.length)
+		info[@"serverAddress"] = _serverAddress;
+	if (_serverPort)
+		info[@"serverPort"] = @(_serverPort);
+	if (_secure)
+		info[@"secure"] = @(_secure);
+	if (_username.length)
+		info[@"username"] = _username;
+	if (_realName.length)
+		info[@"realName"] = _realName;
+	if (_password.length)
+		info[@"password"] = _password;
+	if (_nickname.length)
+		info[@"nickname"] = _nickname;
+	if (_nicknamePassword.length)
+		info[@"nicknamePassword"] = _nicknamePassword;
+	if (_alternateNicknames.count)
+		info[@"alternateNicknames"] = _alternateNicknames;
+	if (_connectedTime)
+		info[@"connectedTime"] = @(_connectedTime);
+	if (_encoding)
+		info[@"encoding"] = @(_encoding);
+
 	dispatch_async(dispatch_get_main_queue(), ^{
-		if ([delegate respondsToSelector:@selector(bouncerConnection:didRecieveConnectionInfo:)]) {
-			NSMutableDictionary *info = [[NSMutableDictionary alloc] initWithCapacity:10];
-
-			if (_connectionIdentifier.length)
-				info[@"connectionIdentifier"] = _connectionIdentifier;
-			if (_serverAddress.length)
-				info[@"serverAddress"] = _serverAddress;
-			if (_serverPort)
-				info[@"serverPort"] = @(_serverPort);
-			if (_secure)
-				info[@"secure"] = @(_secure);
-			if (_username.length)
-				info[@"username"] = _username;
-			if (_realName.length)
-				info[@"realName"] = _realName;
-			if (_password.length)
-				info[@"password"] = _password;
-			if (_nickname.length)
-				info[@"nickname"] = _nickname;
-			if (_nicknamePassword.length)
-				info[@"nicknamePassword"] = _nicknamePassword;
-			if (_alternateNicknames.count)
-				info[@"alternateNicknames"] = _alternateNicknames;
-			if (_connectedTime)
-				info[@"connectedTime"] = @(_connectedTime);
-			if (_encoding)
-				info[@"encoding"] = @(_encoding);
-
+		if ([delegate respondsToSelector:@selector(bouncerConnection:didRecieveConnectionInfo:)])
 			[delegate bouncerConnection:self didRecieveConnectionInfo:info];
-		}
 	});
 
 	[self _resetState];
