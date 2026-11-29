@@ -420,7 +420,6 @@
 		925C594B1177CB63001995E0 /* CQModalNavigationController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = CQModalNavigationController.m; path = Mobile/Controllers/CQModalNavigationController.m; sourceTree = "<group>"; };
 		925C59571177D84C001995E0 /* CQAwayStatusController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CQAwayStatusController.h; sourceTree = "<group>"; };
 		925C59581177D84C001995E0 /* CQAwayStatusController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CQAwayStatusController.m; sourceTree = "<group>"; };
-		9261B6FB18419FCA001B14C3 /* HockeySDK.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HockeySDK.framework; path = Shared/Frameworks/HockeySDK.framework; sourceTree = "<group>"; };
 		9261B6FF1841AEA1001B14C3 /* UIApplicationAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = UIApplicationAdditions.h; path = Mobile/Additions/UIApplicationAdditions.h; sourceTree = "<group>"; };
 		9261B7001841AEA1001B14C3 /* UIApplicationAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = UIApplicationAdditions.m; path = Mobile/Additions/UIApplicationAdditions.m; sourceTree = "<group>"; };
 		926678F519BFE22900CCE5BE /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
@@ -481,8 +480,6 @@
 		97F85EBD0F2713CA008486E1 /* CQFileTransferTableCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CQFileTransferTableCell.m; sourceTree = "<group>"; };
 		B6024FF11BCD2D44000A5058 /* CQRootContainerViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = CQRootContainerViewController.h; path = Mobile/Controllers/CQRootContainerViewController.h; sourceTree = "<group>"; };
 		B6024FF21BCD2D44000A5058 /* CQRootContainerViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = CQRootContainerViewController.m; path = Mobile/Controllers/CQRootContainerViewController.m; sourceTree = "<group>"; };
-		B6831CC41BE425C300D3AC1D /* CQUITextChatTranscriptView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CQUITextChatTranscriptView.h; sourceTree = "<group>"; };
-		B6831CC51BE425C300D3AC1D /* CQUITextChatTranscriptView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CQUITextChatTranscriptView.m; sourceTree = "<group>"; };
 		B68725AF1B8E3E320003D4F8 /* UIPrintPageRendererAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = UIPrintPageRendererAdditions.h; path = Mobile/Additions/UIPrintPageRendererAdditions.h; sourceTree = "<group>"; };
 		B68725B01B8E3E320003D4F8 /* UIPrintPageRendererAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = UIPrintPageRendererAdditions.m; path = Mobile/Additions/UIPrintPageRendererAdditions.m; sourceTree = "<group>"; };
 		B68725B21B8E7FF60003D4F8 /* CQPrinterPage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CQPrinterPage.h; sourceTree = "<group>"; };
@@ -826,8 +823,6 @@
 				1C82C1950D83CF1D009ABD9F /* CQChatTableCell.m */,
 				1C82C1960D83CF1D009ABD9F /* CQChatTableCell.h */,
 				926678FC19C041B000CCE5BE /* CQChatTranscriptViewDelegate.h */,
-				B6831CC51BE425C300D3AC1D /* CQUITextChatTranscriptView.m */,
-				B6831CC41BE425C300D3AC1D /* CQUITextChatTranscriptView.h */,
 				926678F819C03C8500CCE5BE /* CQWKChatTranscriptView.m */,
 				926678F719C03C8500CCE5BE /* CQWKChatTranscriptView.h */,
 				922AF5DD1A42BD4B00B2A966 /* CQColorPickerTableCell.m */,
@@ -1012,7 +1007,6 @@
 		29B97323FDCFA39411CA2CEA /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				9261B6FB18419FCA001B14C3 /* HockeySDK.framework */,
 			);
 			fileEncoding = 4;
 			indentWidth = 4;

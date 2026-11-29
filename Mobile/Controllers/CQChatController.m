@@ -57,9 +57,7 @@ static CQSoundController *fileTransferSound;
 #pragma mark -
 
 @interface CQChatController () <CQActionSheetDelegate, CQAlertViewDelegate
-#if !SYSTEM(TV)
 , UIImagePickerControllerDelegate
-#endif
 , UIDocumentPickerDelegate
 >
 @end
@@ -279,7 +277,6 @@ static CQSoundController *fileTransferSound;
 
 	NSString *message = [NSString stringWithFormat:NSLocalizedString(@"You are invited to \"%@\" by \"%@\" on \"%@\".", "Invited to join room alert message"), room.displayName, user.displayName, connection.displayName];
 
-#if !SYSTEM(TV)
 	if ([UIApplication sharedApplication].applicationState == UIApplicationStateBackground) {
 		UNMutableNotificationContent *content = [[UNMutableNotificationContent alloc] init];
 		content.threadIdentifier = connection.uniqueIdentifier;
@@ -293,7 +290,6 @@ static CQSoundController *fileTransferSound;
 
 		return;
 	}
-#endif
 
 	CQAlertView *alert = [[CQAlertView alloc] init];
 	alert.tag = ChatRoomInviteAlertTag;
@@ -394,7 +390,7 @@ static CQSoundController *fileTransferSound;
 			picker.delegate = self;
 			[UIApplication.sharedApplication.keyWindow.rootViewController presentViewController:picker animated:YES completion:nil];
 		}
-#if !SYSTEM(TV) && !SYSTEM(MAC)
+#if !SYSTEM(MAC)
 		if (takeNewPhoto) {
 			UIImagePickerController *picker = [[UIImagePickerController alloc] init];
 			picker.delegate = self;
@@ -459,9 +455,7 @@ static CQSoundController *fileTransferSound;
 
 	_totalImportantUnreadCount = count;
 
-#if !SYSTEM(TV)
 	[UIApplication sharedApplication].applicationIconBadgeNumber = count;
-#endif
 
 	[[NSNotificationCenter chatCenter] postNotificationName:CQChatControllerChangedTotalImportantUnreadCountNotification object:self];
 }
@@ -630,7 +624,7 @@ static CQSoundController *fileTransferSound;
 
 	[sheet addButtonWithTitle:NSLocalizedString(@"Choose File", @"Choose File button title")];
 
-#if !SYSTEM(TV) && !SYSTEM(MAC)
+#if !SYSTEM(MAC)
 	if ([UIImagePickerController isSourceTypeAvailable:UIImagePickerControllerSourceTypeCamera])
 		[sheet addButtonWithTitle:NSLocalizedString(@"Take Photo", @"Take Photo button title")];
 	if ([UIImagePickerController isSourceTypeAvailable:UIImagePickerControllerSourceTypePhotoLibrary])

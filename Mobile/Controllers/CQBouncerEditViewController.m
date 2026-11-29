@@ -171,9 +171,7 @@ NS_ASSUME_NONNULL_BEGIN
 			cell.textField.autocorrectionType = UITextAutocorrectionTypeNo;
 			cell.textEditAction = @selector(accountChanged:);
 
-#if !SYSTEM(TV)
 			cell.textField.textContentType = UITextContentTypeUsername;
-#endif
 		} else if (indexPath.row == 1) {
 			cell = [CQPreferencesTextCell reusableTableViewCellInTableView:tableView withIdentifier:@"Secure CQPreferencesTextCell"];
 
@@ -189,9 +187,7 @@ NS_ASSUME_NONNULL_BEGIN
 			cell.accessibilityLabel = NSLocalizedString(@"Password", @"Voiceover password label");
 			cell.accessibilityHint = NSLocalizedString(@"Required", @"Voiceover required label");
 
-#if !SYSTEM(TV)
 			cell.textField.textContentType = UITextContentTypePassword;
-#endif
 		}
 
 		if (cell)

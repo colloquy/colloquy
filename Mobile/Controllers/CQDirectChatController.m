@@ -21,7 +21,6 @@
 #import "NSDateAdditions.h"
 #import "NSNotificationAdditions.h"
 #import "UIViewAdditions.h"
-#import "CQUITextChatTranscriptView.h"
 #import "CQWKChatTranscriptView.h"
 
 #import <ChatCore/MVChatUser.h>
@@ -29,7 +28,7 @@
 
 #import "Colloquy-Swift.h"
 
-#if !SYSTEM(TV) && !SYSTEM(MARZIPAN)
+#if !SYSTEM(MARZIPAN)
 #import <MediaPlayer/MPMusicPlayerController.h>
 #import <Social/Social.h>
 #import <UserNotifications/UserNotifications.h>
@@ -422,10 +421,8 @@ NS_ASSUME_NONNULL_BEGIN
 	sheet.delegate = self;
 	sheet.tag = InfoActionSheet;
 
-#if !SYSTEM(TV)
 	if (self.traitCollection.verticalSizeClass == UIUserInterfaceSizeClassRegular && self.traitCollection.horizontalSizeClass == UIUserInterfaceSizeClassRegular)
 		sheet.title = self.user.displayName;
-#endif
 
 	[sheet addButtonWithTitle:NSLocalizedString(@"User Information", @"User Information button title")];
 
@@ -644,9 +641,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void) viewDidDisappear:(BOOL) animated {
 	[super viewDidDisappear:animated];
 
-#if !SYSTEM(TV)
 	[UIMenuController sharedMenuController].menuItems = nil;
-#endif
 
 	if (!self.view.window.isFullscreen)
 		[self.chatView.chatInputBar resignFirstResponder];
@@ -703,7 +698,6 @@ NS_ASSUME_NONNULL_BEGIN
 #pragma mark -
 
 - (void) chatInputBarTextDidChange:(CQChatInputBar *) theChatInputBar {
-#if !SYSTEM(TV)
 	if (self.chatView.chatInputBar.textView.text.length || self.chatView.chatInputBar.textView.attributedText.length) {
 		self.chatView.chatInputBar.textView.allowsEditingTextAttributes = YES;
 		[UIMenuController sharedMenuController].menuItems = @[ [[UIMenuItem alloc] initWithTitle:NSLocalizedString(@"Style", @"Style text menu item") action:@selector(style:)] ];
@@ -711,7 +705,6 @@ NS_ASSUME_NONNULL_BEGIN
 		self.chatView.chatInputBar.textView.allowsEditingTextAttributes = NO;
 		[UIMenuController sharedMenuController].menuItems = nil;
 	}
-#endif
 }
 
 - (void) chatInputBarAccessoryButtonPressed:(CQChatInputBar *) theChatInputBar {
@@ -1181,7 +1174,7 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 - (BOOL) handleMusicCommandWithArguments:(MVChatString *) arguments {
-#if !SYSTEM(TV) && !SYSTEM(MARZIPAN)
+#if !SYSTEM(MARZIPAN)
 	MPMusicPlayerController *musicController = [MPMusicPlayerController systemMusicPlayer];
 	MPMediaItem *nowPlayingItem = musicController.nowPlayingItem;
 
@@ -1416,7 +1409,7 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 - (BOOL) handleTweetCommandWithArguments:(MVChatString *) arguments {
-#if !SYSTEM(TV) && !SYSTEM(MAC)
+#if !SYSTEM(MAC)
 	SLComposeViewController *composeViewController = [SLComposeViewController composeViewControllerForServiceType:SLServiceTypeTwitter];
 	NSString *selectedText = self.chatView.chatTranscriptView.selectedText;
 
@@ -1447,7 +1440,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (BOOL) handleSysinfoCommandWithArguments:(MVChatString *) arguments {
 	NSString *version = [[CQSettingsController settingsController] stringForKey:@"CQCurrentVersion"];
-#if !SYSTEM(TV) && !SYSTEM(MARZIPAN)
+#if !SYSTEM(MARZIPAN)
 	NSString *orientation = UIDeviceOrientationIsLandscape([UIDevice currentDevice].orientation) ? NSLocalizedString(@"landscape", @"landscape orientation") : NSLocalizedString(@"portrait", @"portrait orientation");
 #else
 	NSString *orientation = NSLocalizedString(@"landscape", @"landscape orientation");
@@ -1461,17 +1454,13 @@ NS_ASSUME_NONNULL_BEGIN
 	NSString *systemMemory = [NSByteCountFormatter stringFromByteCount:physicalMemory countStyle:NSByteCountFormatterCountStyleBinary];
 
 	NSString *message = nil;
-#if !SYSTEM(TV)
 	BOOL batteryMonitoringEnabled = [UIDevice currentDevice].batteryMonitoringEnabled;
 	[UIDevice currentDevice].batteryMonitoringEnabled = YES;
 	if ([UIDevice currentDevice].batteryState >= UIDeviceBatteryStateUnplugged)
 		message = [NSString stringWithFormat:NSLocalizedString(@"is running Mobile Colloquy %@ in %@ mode on an %@ running iOS %@ with %@ processors, %@ RAM, %.0f%% battery life remaining and a system uptime of %@.", @"System info message with battery level"), version, orientation, model, systemVersion, @(processorsInTotal), systemMemory, [UIDevice currentDevice].batteryLevel * 100., systemUptime];
 	else
-#endif
 		message = [NSString stringWithFormat:NSLocalizedString(@"is running Mobile Colloquy %@ in %@ mode on an %@ running iOS %@ with %@ processors, %@ RAM and a system uptime of %@.", @"System info message"), version, orientation, model, systemVersion, @(processorsInTotal), systemMemory, systemUptime];
-#if !SYSTEM(TV)
 	[UIDevice currentDevice].batteryMonitoringEnabled = batteryMonitoringEnabled;
-#endif
 
 	[self sendMessage:[[NSAttributedString alloc] initWithString:message] asAction:YES];
 
@@ -1561,9 +1550,7 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 - (void) handleResetbadgeCommandWithArguments:(MVChatString *) arguments {
-#if !SYSTEM(TV)
 	[CQColloquyApplication sharedApplication].applicationIconBadgeNumber = 0;
-#endif
 }
 
 #pragma mark -
@@ -1993,7 +1980,6 @@ NS_ASSUME_NONNULL_BEGIN
 #pragma mark -
 
 - (void) _showActivityViewControllerWithItems:(NSArray *) items activities:(NSArray <UIActivity *> *) activities {
-#if !SYSTEM(TV)
 	_showingActivityViewController = YES;
 
 	UIActivityViewController *activityController = [[UIActivityViewController alloc] initWithActivityItems:items applicationActivities:activities];
@@ -2022,7 +2008,6 @@ NS_ASSUME_NONNULL_BEGIN
 		}];
 	} else [self presentViewController:activityController animated:YES completion:nil];
 	self.activityController = activityController;
-#endif
 }
 
 - (void) _endShowingActivityViewControllerWithInputBarAsResponder:(BOOL) inputBarAsResponder {
@@ -2306,7 +2291,6 @@ NS_ASSUME_NONNULL_BEGIN
 	if ([UIApplication sharedApplication].applicationState != UIApplicationStateBackground)
 		return;
 
-#if !SYSTEM(TV)
 	UNMutableNotificationContent *content = [[UNMutableNotificationContent alloc] init];
 	content.threadIdentifier = @"Global";
 	content.userInfo = [self _localNotificationUserInfoForMessage:message];
@@ -2317,7 +2301,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 	UNNotificationRequest *request = [UNNotificationRequest requestWithIdentifier:@"multitasking" content:content trigger:nil];
 	[[UNUserNotificationCenter currentNotificationCenter] addNotificationRequest:request withCompletionHandler:nil];
-#endif
 }
 
 - (void) _processMessageData:(NSData *) messageData target:(id) target action:(SEL) action userInfo:(id) userInfo {

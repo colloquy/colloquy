@@ -360,9 +360,7 @@ static NSString *localizedNameOfStringEncoding(NSStringEncoding encoding) {
 			cell.textField.text = (isDefaultValue(_connection.username) ? @"" : _connection.username);
 			cell.textField.placeholder = [MVChatConnection defaultUsernameWithNickname:currentPreferredNickname(_connection)];
 
-#if !SYSTEM(TV)
 			cell.textField.textContentType = UITextContentTypeUsername;
-#endif
 
 			if (_connection.directConnection) {
 				cell.textField.keyboardType = UIKeyboardTypeASCIICapable;
@@ -382,9 +380,7 @@ static NSString *localizedNameOfStringEncoding(NSStringEncoding encoding) {
 			cell.textField.placeholder = NSLocalizedString(@"Optional", @"Optional connection setting placeholder");
 			cell.textField.secureTextEntry = YES;
 
-#if !SYSTEM(TV)
 			cell.textField.textContentType = UITextContentTypePassword;
-#endif
 
 			if (_connection.directConnection) {
 				cell.textField.keyboardType = UIKeyboardTypeASCIICapable;
@@ -409,9 +405,7 @@ static NSString *localizedNameOfStringEncoding(NSStringEncoding encoding) {
 			cell.textField.autocapitalizationType = UITextAutocapitalizationTypeNone;
 			cell.textField.autocorrectionType = UITextAutocorrectionTypeNo;
 
-#if !SYSTEM(TV)
 			cell.textField.textContentType = UITextContentTypePassword;
-#endif
 
 			cell.accessibilityLabel = NSLocalizedString(@"Nickname password.", @"Voiceover nickname password label");
  			cell.accessibilityHint = NSLocalizedString(@"Optional", @"Voiceover optional label");

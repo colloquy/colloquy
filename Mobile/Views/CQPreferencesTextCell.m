@@ -77,9 +77,7 @@ NS_ASSUME_NONNULL_BEGIN
 	_textField.textColor = [UIColor colorWithRed:(64. / 255.) green:(118. / 255.) blue:(251. / 255.) alpha:1.];
 	_textField.clearButtonMode = UITextFieldViewModeNever;
 	_textField.enabled = YES;
-#if !SYSTEM(TV)
 	_textField.textContentType = nil;
-#endif
 
 	[_textField endEditing:YES];
 	[_textField resignFirstResponder];

@@ -73,12 +73,10 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 - (void) tableView:(UITableView *) tableView performAction:(SEL) action forRowAtIndexPath:(NSIndexPath *) indexPath withSender:(__nullable id) sender {
-#if !SYSTEM(TV)
 	NSString *roomName = _rooms[indexPath.row];
 
 	if (action == @selector(copy:))
 		[UIPasteboard generalPasteboard].string = roomName;
-#endif
 }
 
 #pragma mark -

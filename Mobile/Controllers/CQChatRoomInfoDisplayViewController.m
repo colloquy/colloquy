@@ -159,9 +159,7 @@ NS_ASSUME_NONNULL_BEGIN
 			NSUnderlineStyleAttributeName: @(NSUnderlineStyleSingle)
 		};
 		textViewCell.textView.delegate = self;
-#if !SYSTEM(TV)
 		textViewCell.textView.dataDetectorTypes = UIDataDetectorTypeAll;
-#endif
 
 		return textViewCell;
 	}

@@ -7,7 +7,7 @@
 #import "CQConnectionsController.h"
 #import "CQConnectionsNavigationController.h"
 #import "CQRootContainerViewController.h"
-#if !SYSTEM(TV) && !SYSTEM(MAC)
+#if !SYSTEM(MAC)
 #import "CQWelcomeController.h"
 #endif
 
@@ -16,9 +16,7 @@
 #import "UIApplicationAdditions.h"
 #import "UIFontAdditions.h"
 
-#if !SYSTEM(TV)
 #import <SafariServices/SafariServices.h>
-#endif
 #import <UserNotifications/UserNotifications.h>
 
 static NSMutableArray <NSString *> *highlightWords;
@@ -298,7 +296,7 @@ NSString *CQColloquyApplicationDidRecieveDeviceTokenNotification = @"CQColloquyA
 	_mainWindow.rootViewController = _mainViewController;
 }
 
-- (void) _showMainWindowInWindowScene:(UIWindowScene *) windowScene API_AVAILABLE(ios(13.0), tvos(13.0)) {
+- (void) _showMainWindowInWindowScene:(UIWindowScene *) windowScene API_AVAILABLE(ios(13.0)) {
 	_mainWindow.windowScene = windowScene;
 	_mainWindow.frame = windowScene.coordinateSpace.bounds;
 
@@ -350,9 +348,7 @@ NSString *CQColloquyApplicationDidRecieveDeviceTokenNotification = @"CQColloquyA
 	if ([[CQChatController defaultController] hasPendingChatController])
 		[[CQChatController defaultController] showPendingChatControllerAnimated:NO];
 
-#if !SYSTEM(TV)
 	[self handleNotificationWithUserInfo:launchOptions[UIApplicationLaunchOptionsRemoteNotificationKey]];
-#endif
 
 	[self performSelector:@selector(performDeferredLaunchWork) withObject:nil afterDelay:1.];
 
@@ -360,9 +356,7 @@ NSString *CQColloquyApplicationDidRecieveDeviceTokenNotification = @"CQColloquyA
 }
 
 - (void) applicationWillEnterForeground:(UIApplication *) application {
-#if !SYSTEM(TV)
 	[[UNUserNotificationCenter currentNotificationCenter] removeAllPendingNotificationRequests];
-#endif
 }
 
 - (void) applicationWillResignActive:(UIApplication *) application {
@@ -377,7 +371,6 @@ NSString *CQColloquyApplicationDidRecieveDeviceTokenNotification = @"CQColloquyA
 	completionHandler();
 }
 
-#if !SYSTEM(TV)
 - (void) application:(UIApplication *) application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *) deviceToken {
 	if (!deviceToken.length) {
 		[[CQAnalyticsController defaultController] setObject:nil forKey:@"device-push-token"];
@@ -404,18 +397,15 @@ NSString *CQColloquyApplicationDidRecieveDeviceTokenNotification = @"CQColloquyA
 - (void) application:(UIApplication *) application didFailToRegisterForRemoteNotificationsWithError:(NSError *) error {
 	NSLog(@"Error during remote notification registration. Error: %@", error);
 }
-#endif
 
 - (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
 	return [self _handleOpenURL:url];
 }
 
 - (void) applicationWillTerminate:(UIApplication *) application {
-#if !SYSTEM(TV)
 	[UIApplication sharedApplication].applicationIconBadgeNumber = 0;
 
 	self.appIconOptions = CQAppIconOptionConnect;
-#endif
 
 	[self submitRunTime];
 }
@@ -486,7 +476,7 @@ NSString *CQColloquyApplicationDidRecieveDeviceTokenNotification = @"CQColloquyA
 
 #pragma mark -
 
-#if !SYSTEM(TV) && !SYSTEM(MAC)
+#if !SYSTEM(MAC)
 - (void) setNetworkActivityIndicatorVisible:(BOOL) visible {
 	if (visible) {
 		++_networkIndicatorStack;
@@ -503,7 +493,7 @@ NSString *CQColloquyApplicationDidRecieveDeviceTokenNotification = @"CQColloquyA
 #pragma mark -
 
 - (void) showHelp:(__nullable id) sender {
-#if !SYSTEM(TV) && !SYSTEM(MAC)
+#if !SYSTEM(MAC)
 	CQWelcomeController *welcomeController = [[CQWelcomeController alloc] init];
 	welcomeController.shouldShowOnlyHelpTopics = YES;
 
@@ -512,7 +502,7 @@ NSString *CQColloquyApplicationDidRecieveDeviceTokenNotification = @"CQColloquyA
 }
 
 - (void) showWelcome:(__nullable id) sender {
-#if !SYSTEM(TV) && !SYSTEM(MAC)
+#if !SYSTEM(MAC)
 	CQWelcomeController *welcomeController = [[CQWelcomeController alloc] init];
 
 	[self presentModalViewController:welcomeController animated:YES];
@@ -611,14 +601,12 @@ NSString *CQColloquyApplicationDidRecieveDeviceTokenNotification = @"CQColloquyA
 			return;
 		}
 
-#if !SYSTEM(TV)
 		if ([selectedBrowser isEqualToString:@"Colloquy"]) {
 			SFSafariViewController *safariViewController = [[SFSafariViewController alloc] initWithURL:url];
 			[self.window.rootViewController presentViewController:safariViewController animated:YES completion:nil];
 
 			return;
 		}
-#endif
 
 		NSURL *nextURL = nil;
 		if ([selectedBrowser isEqualToString:@"Chrome"]) {
@@ -695,7 +683,6 @@ NSString *CQColloquyApplicationDidRecieveDeviceTokenNotification = @"CQColloquyA
 
 #pragma mark -
 
-#if !SYSTEM(TV)
 - (void) updateAppShortcuts {
 	CQAppIconOptions options = CQAppIconOptionNone;
 
@@ -771,14 +758,13 @@ NSString *CQColloquyApplicationDidRecieveDeviceTokenNotification = @"CQColloquyA
 	}
 #endif
 }
-#endif
 @end
 
 #pragma mark -
 
 // UIKit makes the instance. The class name is in UIApplicationSceneManifest in Info.plist.
 // With a scene manifest, UIKit sends these messages and not the related UIApplicationDelegate ones.
-API_AVAILABLE(ios(13.0), tvos(13.0))
+API_AVAILABLE(ios(13.0))
 @interface CQSceneDelegate : UIResponder <UIWindowSceneDelegate>
 @end
 
@@ -790,10 +776,8 @@ API_AVAILABLE(ios(13.0), tvos(13.0))
 	// On a cold launch, the URLs and the shortcut item come here and not through the methods below.
 	[self scene:scene openURLContexts:connectionOptions.URLContexts];
 
-#if !SYSTEM(TV)
 	if (connectionOptions.shortcutItem)
 		[application application:application performActionForShortcutItem:connectionOptions.shortcutItem completionHandler:^(BOOL succeeded) {}];
-#endif
 }
 
 - (void) scene:(UIScene *) scene openURLContexts:(NSSet <UIOpenURLContext *> *) URLContexts {
@@ -811,12 +795,10 @@ API_AVAILABLE(ios(13.0), tvos(13.0))
 	[application applicationWillResignActive:application];
 }
 
-#if !SYSTEM(TV)
 - (void) windowScene:(UIWindowScene *) windowScene performActionForShortcutItem:(UIApplicationShortcutItem *) shortcutItem completionHandler:(void(^)(BOOL succeeded)) completionHandler {
 	CQColloquyApplication *application = [CQColloquyApplication sharedApplication];
 	[application application:application performActionForShortcutItem:shortcutItem completionHandler:completionHandler];
 }
-#endif
 @end
 
 NS_ASSUME_NONNULL_END
