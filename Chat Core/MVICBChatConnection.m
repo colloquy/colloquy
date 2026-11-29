@@ -79,6 +79,7 @@ static BOOL hasSubstring( NSString *str, NSString *substr, NSRange *r ) {
 @interface MVICBChatConnection (MVICBChatConnectionPrivate)
 - (oneway void) _runloop;
 - (void) _connect;
+- (void) _setRoom:(MVICBChatRoom * __nullable) room;
 - (void) _startSendQueue;
 - (void) _stopSendQueue;
 - (void) _sendQueue;
@@ -127,6 +128,7 @@ static BOOL hasSubstring( NSString *str, NSString *substr, NSRange *r ) {
 
 - (void) dealloc {
 	[self disconnect];
+	[_room release];
     [super dealloc];
 }
 
@@ -432,6 +434,17 @@ static BOOL hasSubstring( NSString *str, NSString *substr, NSRange *r ) {
 	[_chatConnection connectToHost:[self server] onPort:[self serverPort] secure:NO];
 }
 
+#pragma mark Current room
+
+- (void) _setRoom:(MVICBChatRoom * __nullable) room {
+	// set from both the main thread and the connection queue
+	@synchronized( self ) {
+		id old = _room;
+		_room = [room retain];
+		[old release];
+	}
+}
+
 #pragma mark Outgoing queue management
 
 - (void) _startSendQueue {
@@ -570,11 +583,10 @@ static BOOL hasSubstring( NSString *str, NSString *substr, NSRange *r ) {
 				[[NSNotificationCenter chatCenter]
 				 postNotificationOnMainThreadWithName:MVChatRoomPartedNotification
 				 object:_room];
-				[_room release];
-				_room = nil;
+				[self _setRoom:nil];
 			}
 		} else {
-			_room = (MVICBChatRoom *)[self chatRoomWithUniqueIdentifier:name];
+			[self _setRoom:(MVICBChatRoom *)[self chatRoomWithUniqueIdentifier:name]];
 			[_room _addMemberUser:_localUser];
 
 			[_room _setDateJoined:[NSDate date]];
@@ -916,7 +928,7 @@ static BOOL hasSubstring( NSString *str, NSString *substr, NSRange *r ) {
 	_localUser = [[MVICBChatUser alloc] initLocalUserWithConnection:self];
 	[self _markUserAsOnline:_localUser];
 
-	_room = (MVICBChatRoom *)[self chatRoomWithUniqueIdentifier:_initialChannel];
+	[self _setRoom:(MVICBChatRoom *)[self chatRoomWithUniqueIdentifier:_initialChannel]];
 	[_room _setDateJoined:[NSDate date]];
 	[_room _setDateParted:nil];
 	[_room _clearMemberUsers];
